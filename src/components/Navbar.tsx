@@ -30,17 +30,17 @@ export function Navbar() {
     <>
       <div aria-hidden className="scroll-progress fixed top-0 left-0 z-[11] h-[3px] w-full bg-[#d61f26]" />
       <nav
-        className={`fixed top-0 left-0 z-10 flex w-full items-center justify-between px-5 py-4 transition-colors duration-300 sm:px-8 sm:py-5 md:grid md:grid-cols-[1fr_auto_1fr] md:px-[6vw] md:py-7 ${scrolled ? 'bg-[#f5f1ea]/85 backdrop-blur-md' : ''}`}>
+        className={`fixed top-0 left-0 z-10 flex w-full items-center justify-between px-5 py-4 gutter transition-all duration-300 sm:px-8 sm:py-5 md:grid md:grid-cols-[1fr_auto_1fr] ${scrolled ? 'border-b border-black/10 bg-[#f5f1ea]/85 backdrop-blur-md md:py-4' : 'border-b border-transparent md:py-7'}`}>
         <a href="#" className={`relative z-20 flex items-center gap-3 transition-colors ${open ? 'text-black' : ink}`}>
-          <span className="text-[21px] tracking-tight sm:text-[26px] xl:text-[28px]" style={{ fontFamily: 'var(--font-heading)' }}>
+          <span className="text-[21px] tracking-tight sm:text-[24px]" style={{ fontFamily: 'var(--font-heading)' }}>
             {SITE.brand}®
           </span>
-          <span className="text-[25px] select-none sm:text-[30px]" style={{ letterSpacing: '-0.02em' }}>
+          <span className="text-[22px] select-none sm:text-[25px]" style={{ letterSpacing: '-0.02em' }}>
             ✳︎
           </span>
         </a>
 
-        <div className={`hidden items-center gap-12 text-[18px] md:flex lg:gap-16 xl:text-[20px] ${ink}`}>
+        <div className={`hidden items-center gap-10 text-[16px] md:flex lg:gap-12 ${ink}`}>
           {nav.map((link) => (
             <a key={link.href} href={link.href} className="group relative py-1 transition-opacity hover:opacity-80">
               {link.label}
@@ -49,7 +49,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className={`hidden items-center justify-self-end gap-6 md:flex ${ink}`}>
+        <div className={`hidden items-center justify-self-end gap-5 md:flex ${ink}`}>
           <LangSwitch />
           <a
             href={SITE.links.github}
@@ -57,7 +57,7 @@ export function Navbar() {
             rel="noreferrer"
             aria-label="GitHub"
             className="transition-opacity hover:opacity-60">
-            <GitHubIcon className="h-6 w-6" />
+            <GitHubIcon className="h-5 w-5" />
           </a>
           {SITE.links.linkedin ? (
             <a
@@ -66,10 +66,10 @@ export function Navbar() {
               rel="noreferrer"
               aria-label="LinkedIn"
               className="transition-opacity hover:opacity-60">
-              <LinkedInIcon className="h-[22px] w-[22px]" />
+              <LinkedInIcon className="h-[18px] w-[18px]" />
             </a>
           ) : null}
-          <a href={contact} className={`rounded-full border px-5 py-2 text-[16px] transition-colors xl:text-[18px] ${onVideo ? 'border-white hover:bg-white hover:text-black' : 'border-black hover:bg-black hover:text-white'}`}>
+          <a href={contact} className={`rounded-full border px-5 py-2 text-[15px] transition-colors ${onVideo ? 'border-white hover:bg-white hover:text-black' : 'border-black hover:bg-black hover:text-white'}`}>
             {t.nav.getInTouch}
           </a>
         </div>

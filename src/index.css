@@ -188,3 +188,48 @@ body {
     animation: none;
   }
 }
+
+/* Les bords du bandeau se fondent dans le fond. */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  animation-duration: 48s;
+}
+
+/* Marge latérale commune à la barre de navigation, au hero et aux sections :
+   tout s'aligne sur la même verticale, avec une largeur utile de 1680 px max. */
+@media (min-width: 768px) {
+  .gutter {
+    padding-inline: max(6vw, calc((100vw - 1680px) / 2));
+  }
+}
+
+/* Repère de défilement du hero : un trait parcouru par un éclat. */
+@keyframes cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+.scroll-cue {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  animation: cue 1.8s var(--ease) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue::after {
+    animation: none;
+  }
+}

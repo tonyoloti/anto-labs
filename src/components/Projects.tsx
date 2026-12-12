@@ -82,8 +82,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 export function Projects() {
   const { t } = useLang();
   return (
-    <section id="projects" className="relative z-[2] rounded-t-[32px] bg-[#f5f1ea] px-5 py-24 text-black sm:px-8 md:rounded-t-[48px] md:px-10 md:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="projects" className="relative z-[2] rounded-t-[32px] bg-[#f5f1ea] px-5 py-24 text-black sm:px-8 md:rounded-t-[48px] gutter md:py-32">
+      <div className="mx-auto">
         <div data-reveal className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
           <div>
             <p className="mb-3 text-[14px] tracking-[0.18em] text-[#d61f26] uppercase">{t.projects.eyebrow}</p>
@@ -91,6 +91,9 @@ export function Projects() {
               className="text-[44px] leading-[1.02] tracking-tight sm:text-[64px]"
               style={{ fontFamily: 'var(--font-heading)' }}>
               {t.projects.title}
+              <sup className="ml-2 align-super text-[15px] tracking-normal text-black/40 sm:text-[18px]">
+                {String(PROJECTS.length).padStart(2, '0')}
+              </sup>
             </h2>
           </div>
           <a

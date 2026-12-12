@@ -6,8 +6,8 @@ import { useLang } from '../i18n';
 export function About() {
   const { t } = useLang();
   return (
-    <section id="about" className="relative z-[2] bg-white px-5 py-24 text-black sm:px-8 md:px-10 md:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_1.4fr] md:gap-20">
+    <section id="about" className="relative z-[2] bg-white px-5 py-24 text-black sm:px-8 gutter md:py-32">
+      <div className="mx-auto grid gap-12 md:grid-cols-[1fr_1.4fr] md:gap-20">
         <div data-reveal>
           <p className="mb-3 text-[14px] tracking-[0.18em] text-[#d61f26] uppercase">{t.about.eyebrow}</p>
           <h2
@@ -21,7 +21,7 @@ export function About() {
 
         <div data-reveal style={{ '--d': '0.12s' } as CSSProperties}>
           {t.about.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="mb-5 text-[19px] leading-relaxed text-black/75 sm:text-[21px]">
+            <p key={paragraph} className="mb-5 max-w-[36em] text-[19px] leading-relaxed text-black/75 sm:text-[21px]">
               {paragraph}
             </p>
           ))}
