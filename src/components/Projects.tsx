@@ -1,11 +1,17 @@
+import type { CSSProperties } from 'react';
+
 import { PROJECTS, SITE, type Project } from '../config';
 import { useLang } from '../i18n';
+import { resetPointer, trackPointer } from '../pointer';
 import { ArrowIcon, GitHubIcon } from './Icons';
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { lang, t } = useLang();
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_1px_0_rgba(0,0,0,0.04),0_12px_40px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-1">
+    <article
+      onMouseMove={trackPointer}
+      onMouseLeave={resetPointer}
+      className="spot tilt group flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_1px_0_rgba(0,0,0,0.04),0_12px_40px_rgba(0,0,0,0.06)] hover:-translate-y-1">
       <div
         className="relative aspect-[2/1] overflow-hidden"
         style={{ background: project.color ?? '#ece6dc' }}>
@@ -76,9 +82,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 export function Projects() {
   const { t } = useLang();
   return (
-    <section id="projects" className="relative z-[2] bg-[#f5f1ea] px-5 py-24 text-black sm:px-8 md:px-10 md:py-32">
+    <section id="projects" className="relative z-[2] rounded-t-[32px] bg-[#f5f1ea] px-5 py-24 text-black sm:px-8 md:rounded-t-[48px] md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+        <div data-reveal className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
           <div>
             <p className="mb-3 text-[14px] tracking-[0.18em] text-[#d61f26] uppercase">{t.projects.eyebrow}</p>
             <h2
@@ -99,7 +105,9 @@ export function Projects() {
 
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
           {PROJECTS.map((project, index) => (
-            <ProjectCard key={project.name} project={project} index={index} />
+            <div key={project.name} data-reveal style={{ '--d': `${index * 0.12}s` } as CSSProperties}>
+              <ProjectCard project={project} index={index} />
+            </div>
           ))}
         </div>
       </div>
