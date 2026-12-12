@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 
 import { SITE } from '../config';
 import { useLang } from '../i18n';
+import { trackPointer } from '../pointer';
 import { GitHubIcon, MailIcon, LinkedInIcon } from './Icons';
 
 export function Contact() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -19,16 +20,27 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative z-[2] bg-[#d61f26] px-5 py-24 text-white sm:px-8 md:px-10 md:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section
+      id="contact"
+      onMouseMove={trackPointer}
+      className="spot z-[2] overflow-hidden bg-[#d61f26] px-5 py-24 text-white sm:px-8 md:px-10 md:py-32"
+      style={{ '--spot': 'rgba(255, 255, 255, 0.16)', '--spot-size': '640px' } as CSSProperties}>
+      <div className="relative z-[1] mx-auto max-w-6xl">
         <p className="mb-3 text-[14px] tracking-[0.18em] text-white/70 uppercase">{t.contact.eyebrow}</p>
         <h2
           className="max-w-4xl text-[48px] leading-[1] tracking-tight sm:text-[84px]"
-          style={{ fontFamily: 'var(--font-heading)' }}>
-          {t.contact.title}
+          style={{ fontFamily: 'var(--font-heading)' }}
+          data-reveal="words"
+          aria-label={t.contact.title}>
+          {t.contact.title.split(' ').map((word, index) => (
+            <span key={`${lang}-${index}`} aria-hidden className="blur-word" style={{ animationDelay: `${index * 0.09}s` }}>
+              {word}
+              {' '}
+            </span>
+          ))}
         </h2>
 
-        <div className="mt-12 flex flex-wrap items-center gap-3">
+        <div data-reveal style={{ '--d': '0.35s' } as CSSProperties} className="mt-12 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${SITE.email}`}
             className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-[17px] text-black transition-colors hover:bg-black hover:text-white">

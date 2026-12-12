@@ -49,3 +49,142 @@ body {
     opacity: 1;
   }
 }
+
+/* ---------- Finitions et effets ---------- */
+
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --red: #d61f26;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Apparition au défilement : `data-in` est posé par useReveal quand le bloc
+   entre dans l'écran. `--d` décale les blocs voisins. */
+[data-reveal]:not([data-reveal='words']) {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(8px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease),
+    filter 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+[data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* Variante « words » : les mots .blur-word attendent l'entrée dans l'écran. */
+[data-reveal='words']:not([data-in]) .blur-word {
+  animation-play-state: paused;
+}
+
+/* Reflet qui suit la souris (--mx / --my posés par trackPointer). */
+.spot {
+  position: relative;
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(var(--spot-size, 420px) circle at var(--mx, 50%) var(--my, 50%), var(--spot, rgba(255, 255, 255, 0.28)), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.spot:hover::after {
+  opacity: 1;
+}
+
+/* Légère inclinaison 3D de la carte vers la souris. */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    translate 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.tilt:hover {
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 28px 60px rgba(0, 0, 0, 0.14);
+}
+
+/* Bandeau défilant. La piste contient deux fois la liste : -50 % = une boucle. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Effets liés au défilement, en CSS pur : ignorés par les navigateurs qui ne
+   les gèrent pas. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .scroll-progress {
+    display: block;
+    transform-origin: left;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Le texte du hero s'efface et recule quand on quitte le premier écran. */
+    @keyframes hero-out {
+      to {
+        opacity: 0;
+        transform: translateY(-48px) scale(0.96);
+        filter: blur(6px);
+      }
+    }
+    .hero-fade {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 75vh;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal]:not([data-reveal='words']) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .tilt {
+    transform: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

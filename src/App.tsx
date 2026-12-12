@@ -7,10 +7,13 @@ import { Projects } from './components/Projects';
 import { ScrubScene } from './components/ScrubScene';
 import { ScrubVideo } from './components/ScrubVideo';
 import { SITE } from './config';
+import { Marquee } from './components/Marquee';
+import { useReveal } from './hooks/useReveal';
 import { useSmoothAnchors } from './hooks/useSmoothAnchors';
 
 export default function App() {
   useSmoothAnchors();
+  useReveal();
   return (
     <>
       {SITE.heroVideo ? <ScrubVideo src={`./${SITE.heroVideo}`} /> : <ScrubScene />}
@@ -27,6 +30,7 @@ export default function App() {
       <main>
         <Hero />
         <Projects />
+        <Marquee />
         <About />
         <Contact />
       </main>

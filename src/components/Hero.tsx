@@ -50,7 +50,7 @@ export function Hero() {
 
   return (
     <section className="relative z-[1] flex h-screen flex-col justify-end overflow-hidden px-5 pb-12 sm:px-8 md:justify-center md:pb-0 md:pl-[6vw] md:pr-0">
-      <div className="relative z-10 w-full md:max-w-[46vw]">
+      <div className="hero-fade relative z-10 w-full md:max-w-[46vw]">
         {/* Étiquette */}
         <div className="blur-word mb-5 sm:mb-7" style={{ animationDelay: '0.05s' }}>
           <p

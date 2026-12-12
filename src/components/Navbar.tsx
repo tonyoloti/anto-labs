@@ -28,6 +28,7 @@ export function Navbar() {
 
   return (
     <>
+      <div aria-hidden className="scroll-progress fixed top-0 left-0 z-[11] h-[3px] w-full bg-[#d61f26]" />
       <nav
         className={`fixed top-0 left-0 z-10 flex w-full items-center justify-between px-5 py-4 transition-colors duration-300 sm:px-8 sm:py-5 md:grid md:grid-cols-[1fr_auto_1fr] md:px-[6vw] md:py-7 ${scrolled ? 'bg-[#f5f1ea]/85 backdrop-blur-md' : ''}`}>
         <a href="#" className={`relative z-20 flex items-center gap-3 transition-colors ${open ? 'text-black' : ink}`}>
