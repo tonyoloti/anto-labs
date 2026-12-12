@@ -1,177 +1,587 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bluevolt Technology — Mobile apps</title>
-    <meta name="description" content="Bluevolt Technology is a French software company that designs and publishes mobile apps, including Mapdex." />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
-    <!--
-      Site de la société, en HTML statique (aucun script, aucune police
-      externe). Publié par Cloudflare Pages depuis le dossier `bluevolt/`.
-    -->
-    <style>
-      :root {
-        --bg: #f7f8fb;
-        --surface: #ffffff;
-        --ink: #0d1424;
-        --muted: #4f5a70;
-        --line: #e3e7ef;
-        --accent: #1f5eff;
-        --accent-ink: #ffffff;
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluevolt Technology, AI engineering studio and app publisher</title>
+<meta name="description" content="Bluevolt Technology is the studio of Antoine Mardon, independent AI engineer: agents, RAG, MCP servers, LLM evaluation and security, and mobile apps such as Mapdex.">
+<meta property="og:title" content="Bluevolt Technology">
+<meta property="og:description" content="AI engineering studio and mobile app publisher. France.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bluevolt.fr/">
+<link rel="canonical" href="https://bluevolt.fr/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232e6bff'/><path d='M18 4 8 18h7l-1.5 10L24 14h-7z' fill='%23fff'/></svg>">
+<!--
+  Site de la société, en HTML statique sans étape de build. Tout est dans ce
+  fichier : style, textes (français et anglais) et script.
+  Publié par Cloudflare Pages depuis le dossier `bluevolt/`.
+  Les textes existent en deux versions : lang="fr" et lang="en". Pour modifier
+  une phrase, la changer dans les deux langues.
+-->
+<script>
+/* Langue : choix précédent, sinon celle du navigateur. Fait ici pour éviter un flash. */
+(function(){var l;try{l=localStorage.getItem('bv-lang')}catch(e){}
+if(l!=='fr'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';
+document.documentElement.lang=l;document.documentElement.classList.add('js')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --night:#060913;--night2:#0b1122;--dline:#1b2540;--dmute:#93a0bd;
+  --paper:#f3f5fa;--card:#fff;--ink:#0a0f1e;--mute:#566077;--line:#dde3ef;
+  --blue:#2e6bff;--blue2:#7ea4ff;--volt:#d6ff3f;
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html[lang=fr] [lang=en],html[lang=en] [lang=fr]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1.02}
+h2{font-size:clamp(34px,4.8vw,68px)}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
+h1 em,h2 em{font-style:normal;color:var(--blue)}
+.dark h1 em,.dark h2 em{color:var(--volt)}
+p{margin:0 0 1em}
+a{color:inherit}
+::selection{background:var(--volt);color:#000}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;color:#000;padding:10px 14px;border-radius:8px}
+.skip:focus{left:8px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+section{padding:clamp(76px,10vw,140px) 0}
+.dark{background:var(--night);color:#eef2fb}
+.lead{font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:var(--mute);max-width:58ch;margin:24px 0 0}
+.dark .lead{color:var(--dmute)}
+.eye{display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 24px}
+.eye::before{content:"";width:8px;height:8px;background:var(--blue);border-radius:2px;rotate:45deg}
+.dark .eye{color:var(--dmute)}
+.dark .eye::before{background:var(--volt)}
+.head{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head .lead{margin:0}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:12px;border:1px solid transparent;font:600 15.5px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s var(--ease),box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 8px 30px -8px rgba(46,107,255,.7)}
+.btn.p:hover{background:#4a7fff}
+.btn.o{border-color:#2a3760;color:inherit;background:rgba(255,255,255,.03)}
+.btn.o:hover{border-color:var(--blue2)}
+.btn.sm{height:40px;padding:0 16px;font-size:14.5px;border-radius:10px;box-shadow:none}
+
+/* barre de navigation */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;border-bottom:1px solid transparent;transition:background .3s,border-color .3s,translate .45s var(--ease)}
+.nav.solid{background:rgba(6,9,19,.78);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-color:rgba(255,255,255,.08)}
+.nav.hide{translate:0 -100%}
+.nav .wrap{display:flex;align-items:center;gap:10px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;font:700 17px var(--sans);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo span{color:var(--dmute);font-weight:500}
+.nav nav{display:flex;gap:2px}
+.nav nav a{padding:8px 13px;border-radius:8px;font-size:14.5px;text-decoration:none;color:#c3cbe0;transition:color .2s,background .2s}
+.nav nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.lang{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:0;background:none;color:#7d89a6;font:500 12.5px var(--mono);cursor:pointer}
+.lang b{font-weight:500}
+html[lang=fr] .lang .f,html[lang=en] .lang .e{color:#fff}
+#menu{display:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:none;color:#fff;cursor:pointer;font-size:17px}
+@media(max-width:900px){
+  .nav nav{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;padding:10px;border-radius:16px;background:rgba(6,9,19,.97);border:1px solid rgba(255,255,255,.1)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:13px 14px;font-size:16px}
+  #menu{display:block}
+  .nav .btn{display:none}
+  .head{grid-template-columns:1fr}
+}
+@media(max-width:420px){.logo span{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;overflow:hidden;
+  background:radial-gradient(70% 60% at 74% 48%,#101c44 0,transparent 70%),var(--night)}
+#circuit{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.3) 34%,#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.3) 34%,#000 62%)}
+.hero .wrap{position:relative;width:100%;margin-top:auto}
+.hero h1{font-size:clamp(42px,5.3vw,84px);max-width:11.5em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l>span{display:inline-block}
+.js .hero h1 .l>span{animation:up 1s var(--ease) both;animation-delay:calc(var(--i)*120ms + 150ms)}
+@keyframes up{from{transform:translateY(105%)}}
+.hero .lead{max-width:50ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.js .hero .eye,.js .hero .lead,.js .hero .cta{animation:fade 1s var(--ease) both;animation-delay:.55s}
+.js .hero .eye{animation-delay:.05s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.tape{position:relative;width:100%;margin-top:auto;border-top:1px solid var(--dline);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tape ul{display:flex;width:max-content;margin:0;padding:18px 0;list-style:none;animation:tape 38s linear infinite}
+.tape li{display:flex;align-items:center;gap:28px;padding-right:28px;font:400 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dmute);white-space:nowrap}
+.tape li::after{content:"";width:5px;height:5px;background:var(--blue);rotate:45deg}
+@keyframes tape{to{transform:translateX(-50%)}}
+.hero .wrap{padding-bottom:clamp(40px,7vh,90px)}
+@media(max-width:900px){
+  .hero{padding-top:112px;background:radial-gradient(90% 40% at 50% 76%,#101c44 0,transparent 70%),var(--night)}
+  .hero .wrap{margin-top:0;padding-bottom:310px}
+  #circuit{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,rgba(0,0,0,.25) 40%,#000 66%);mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,rgba(0,0,0,.25) 40%,#000 66%)}
+}
+
+/* services : grille à filets */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cell{background:var(--card);padding:clamp(24px,2.6vw,38px);display:flex;flex-direction:column;min-height:270px;transition:background .3s}
+.cell:hover{background:#fafbfe}
+.cell .n{font:500 12.5px var(--mono);color:var(--blue);margin-bottom:auto;padding-bottom:44px}
+.cell h3{margin-bottom:10px}
+.cell p{margin:0;color:var(--mute);font-size:15.5px}
+.cell.call,.cell.call:hover{background:var(--ink);color:#fff}
+.cell.call p{color:var(--dmute)}
+.cell.call .n{color:var(--volt)}
+.cell.call a{margin-top:20px;font-weight:600;color:#fff;text-decoration:none;border-bottom:1px solid var(--volt);align-self:flex-start;padding-bottom:2px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.cell{min-height:0}.cell .n{padding-bottom:28px}}
+
+/* projets */
+.glow{position:relative;border:1px solid var(--dline);border-radius:20px;background:var(--night2);overflow:hidden;transition:border-color .3s}
+.glow::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),rgba(46,107,255,.2),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.glow:hover{border-color:#2a3a66}
+.glow:hover::before{opacity:1}
+.glow>*{position:relative}
+.feat{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(24px,3.4vw,48px);margin-bottom:16px}
+.feat img{width:clamp(84px,10vw,132px);height:auto;border-radius:24%;box-shadow:0 24px 60px -16px rgba(0,0,0,.8)}
+.feat h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.035em;margin-bottom:10px}
+.feat p{color:var(--dmute);max-width:62ch;margin-bottom:16px}
+.feat .side{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.feat .side small{font:400 12.5px var(--mono);color:var(--dmute);text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font:400 12px var(--mono);padding:5px 10px;border-radius:6px;border:1px solid var(--dline);color:#b7c2dc}
+.labs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.lab{padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:14px}
+.lab .k{font:500 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}
+.lab h3{font-size:26px;letter-spacing:-.03em}
+.lab p{margin:0;color:var(--dmute);font-size:15.5px}
+.lab .tags{margin-top:auto;padding-top:8px}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat .side{align-items:flex-start}.labs{grid-template-columns:1fr}}
+
+/* méthode */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--ink);padding-top:22px}
+.steps li::before{content:"0" counter(s);font:500 12.5px var(--mono);color:var(--blue)}
+.steps h3{margin:38px 0 10px;font-size:24px;letter-spacing:-.03em}
+.steps p{color:var(--mute);margin:0;font-size:15.5px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}.steps h3{margin-top:18px}}
+
+/* société */
+.co{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
+.co .facts p{color:var(--mute);margin:0 0 22px;max-width:46ch}
+.co .facts strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+dl{margin:0;border-top:1px solid var(--line);font-size:15px}
+dl div{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+dt{font:400 12.5px/1.9 var(--mono);color:var(--mute)}
+dd{margin:0}
+@media(max-width:860px){.co{grid-template-columns:1fr}dl div{grid-template-columns:1fr;gap:0}}
+
+/* contact et pied de page */
+.mail{display:inline-block;margin-top:36px;font:600 clamp(26px,5.4vw,76px)/1.1 var(--sans);letter-spacing:-.04em;text-decoration:none;background:linear-gradient(var(--volt),var(--volt)) 0 100%/0 3px no-repeat;transition:background-size .5s var(--ease);overflow-wrap:anywhere}
+.mail:hover{background-size:100% 3px}
+footer{background:var(--night);color:var(--dmute);padding:48px 0 0;overflow:hidden;font-size:14.5px;border-top:1px solid var(--dline)}
+footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .lk{display:flex;flex-wrap:wrap;gap:8px 22px}
+.mark{font:700 clamp(84px,22vw,340px)/.74 var(--sans);letter-spacing:-.07em;margin:44px 0 -.07em -.04em;user-select:none;color:transparent;-webkit-text-stroke:1px #1c2747}
+
+/* apparition au défilement */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{.js .rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bluevolt Technology">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2e6bff"/><path d="M18 4 8 18h7l-1.5 10L24 14h-7z" fill="#fff"/></svg>
+      Bluevolt <span>Technology</span>
+    </a>
+    <nav id="links" aria-label="Navigation">
+      <a href="#services">Services</a>
+      <a href="#projets"><span lang="fr">Projets</span><span lang="en">Work</span></a>
+      <a href="#methode"><span lang="fr">Méthode</span><span lang="en">Method</span></a>
+      <a href="#societe"><span lang="fr">Société</span><span lang="en">Company</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Changer de langue / Switch language"><b class="f">FR</b>/<b class="e">EN</b></button>
+    <a class="btn p sm" href="mailto:contact@bluevolt.fr"><span lang="fr">Parler d'un projet</span><span lang="en">Start a project</span></a>
+    <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero dark" id="top">
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eye"><span lang="fr">Studio d'ingénierie IA · France</span><span lang="en">AI engineering studio · France</span></p>
+    <h1 lang="fr"><span class="l" style="--i:0"><span>Systèmes IA <em>mesurés.</em></span></span><span class="l" style="--i:1"><span>Apps <em>publiées.</em></span></span></h1>
+    <h1 lang="en"><span class="l" style="--i:0"><span>AI systems, <em>measured.</em></span></span><span class="l" style="--i:1"><span>Apps, <em>shipped.</em></span></span></h1>
+    <p class="lead" lang="fr">Bluevolt Technology est le studio d'Antoine Mardon, ingénieur IA indépendant. Agents, RAG, serveurs MCP, évaluation et sécurité des LLM pour vos équipes. Et nos propres apps mobiles, de l'idée à la sortie sur les stores.</p>
+    <p class="lead" lang="en">Bluevolt Technology is the studio of Antoine Mardon, independent AI engineer. Agents, RAG, MCP servers, LLM evaluation and security for your teams. Plus our own mobile apps, from first idea to store release.</p>
+    <div class="cta">
+      <a class="btn p" href="mailto:contact@bluevolt.fr"><span lang="fr">Parler d'un projet</span><span lang="en">Start a project</span> <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn o" href="#projets"><span lang="fr">Voir les projets</span><span lang="en">See the work</span></a>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true">
+    <ul id="tape"><li>Python</li><li>TypeScript</li><li>LLM &amp; agents</li><li>RAG</li><li>MCP</li><li>Fine-tuning</li><li>n8n</li><li>React</li><li>React Native / Expo</li><li>Node.js</li></ul>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eye rv">Services</p>
+        <h2 class="rv" lang="fr">De l'IA utile, <em>prête à servir.</em></h2>
+        <h2 class="rv" lang="en">Useful AI, <em>ready to work.</em></h2>
+      </div>
+      <p class="lead rv" lang="fr">De l'idée à la mise en production. Un seul interlocuteur, qui conçoit et qui code.</p>
+      <p class="lead rv" lang="en">From first idea to production. One person to talk to, who both designs and builds.</p>
+    </div>
+    <div class="grid rv">
+      <article class="cell">
+        <span class="n">01</span>
+        <h3 lang="fr">Agents et serveurs MCP</h3><h3 lang="en">Agents and MCP servers</h3>
+        <p lang="fr">Brancher un assistant IA sur vos données et vos outils : des outils pensés pour un LLM, des réponses compactes, des erreurs que le modèle sait corriger seul.</p>
+        <p lang="en">Connect an AI assistant to your data and tools: tools designed for an LLM, compact answers, errors the model can fix on its own.</p>
+      </article>
+      <article class="cell">
+        <span class="n">02</span>
+        <h3 lang="fr">RAG et recherche documentaire</h3><h3 lang="en">RAG and document search</h3>
+        <p lang="fr">Un assistant qui répond en citant ses sources. Découpage, recherche, reranking : chaque choix est comparé avec des chiffres avant la mise en production.</p>
+        <p lang="en">An assistant that answers and cites its sources. Chunking, retrieval, reranking: every choice is compared with numbers before going live.</p>
+      </article>
+      <article class="cell">
+        <span class="n">03</span>
+        <h3 lang="fr">Évaluation et sécurité des LLM</h3><h3 lang="en">LLM evaluation and security</h3>
+        <p lang="fr">Bancs d'évaluation et red-teaming : injections de prompt, fuites de données, hallucinations. On attaque, on mesure, on corrige.</p>
+        <p lang="en">Evaluation benches and red-teaming: prompt injection, data leaks, hallucinations. Attack, measure, fix.</p>
+      </article>
+      <article class="cell">
+        <span class="n">04</span>
+        <h3 lang="fr">Petits modèles spécialisés</h3><h3 lang="en">Small specialised models</h3>
+        <p lang="fr">Fine-tuning (LoRA) de modèles open source sur une tâche précise et répétée en grand volume, y compris pour tourner en local.</p>
+        <p lang="en">Fine-tuning (LoRA) of open-source models on one narrow, high-volume task, including to run on local hardware.</p>
+      </article>
+      <article class="cell">
+        <span class="n">05</span>
+        <h3 lang="fr">Apps mobiles</h3><h3 lang="en">Mobile apps</h3>
+        <p lang="fr">Conception et publication d'apps iPhone et Android avec React Native et Expo : simples, rapides, utilisables hors ligne, sans traceur.</p>
+        <p lang="en">Design and release of iPhone and Android apps with React Native and Expo: simple, fast, usable offline, with no tracking.</p>
+      </article>
+      <article class="cell call">
+        <span class="n" aria-hidden="true">→</span>
+        <h3 lang="fr">Un autre besoin ?</h3><h3 lang="en">Something else in mind?</h3>
+        <p lang="fr">Automatisation, prototype, audit d'un système existant : décrivez le problème, on vous dit franchement si on peut aider.</p>
+        <p lang="en">Automation, a prototype, a review of an existing system: describe the problem and get a straight answer on whether we can help.</p>
+        <a href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="projets">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eye rv"><span lang="fr">Projets</span><span lang="en">Work</span></p>
+        <h2 class="rv" lang="fr">Ce qu'on <em>construit.</em></h2>
+        <h2 class="rv" lang="en">What we <em>build.</em></h2>
+      </div>
+      <p class="lead rv" lang="fr">Une app publiée sous notre nom, et quatre projets d'ingénierie IA.</p>
+      <p class="lead rv" lang="en">One app published under our own name, and four AI engineering projects.</p>
+    </div>
+
+    <article class="glow feat rv" id="mapdex">
+      <img src="mapdex-icon.png" alt="" width="132" height="132" loading="lazy">
+      <div>
+        <h3>Mapdex</h3>
+        <p lang="fr">Un guide compagnon non officiel pour les jeux en monde ouvert : personnages, catégories, astuces et compte à rebours avant la sortie, avec une carte interactive qui arrivera avec le jeu. Fonctionne hors ligne, sans compte, sans publicité et sans traceur.</p>
+        <p lang="en">An unofficial companion guide for open-world games: characters, categories, tips and a countdown to release, with an interactive map coming with the game. Works offline, with no account, no ads and no tracking.</p>
+        <ul class="tags">
+          <li>Android</li>
+          <li><span lang="fr">iOS (bientôt)</span><span lang="en">iOS (coming soon)</span></li>
+          <li><span lang="fr">Hors ligne</span><span lang="en">Offline</span></li>
+          <li><span lang="fr">Sans traceur</span><span lang="en">No tracking</span></li>
+          <li>React Native</li><li>Expo</li>
+        </ul>
+      </div>
+      <div class="side">
+        <a class="btn p" href="https://play.google.com/store/apps/details?id=com.bluevolt.mapdex" rel="noopener">Google Play <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn o" href="privacy.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy policy</span></a>
+        <small><span lang="fr">App Store : bientôt</span><span lang="en">App Store: coming soon</span></small>
+      </div>
+    </article>
+
+    <div class="labs">
+      <article class="glow lab rv">
+        <span class="k"><span lang="fr">Serveur MCP</span><span lang="en">MCP server</span></span>
+        <h3>Registre MCP</h3>
+        <p lang="fr">Donne à un assistant IA un accès fiable aux entreprises françaises : identité, dirigeants, établissements, annonces légales et signaux de risque, à partir des données publiques SIRENE et BODACC. Avec un banc d'évaluation qui vérifie que l'assistant choisit le bon outil.</p>
+        <p lang="en">Gives an AI assistant reliable access to French companies: identity, directors, sites, legal notices and risk signals, from the public SIRENE and BODACC data. Comes with an evaluation bench that checks the assistant picks the right tool.</p>
+        <ul class="tags"><li>MCP</li><li>Python</li><li>SIRENE</li><li>BODACC</li></ul>
+      </article>
+      <article class="glow lab rv" style="--i:1">
+        <span class="k">RAG</span>
+        <h3 lang="fr">RAG juridique évalué</h3><h3 lang="en">Evaluated legal RAG</h3>
+        <p lang="fr">Un assistant qui répond aux questions sur le Code de la consommation en citant ses sources. Les méthodes de découpage, de recherche et de reranking sont comparées avec des chiffres : rappel, fidélité, coût et latence.</p>
+        <p lang="en">An assistant that answers questions on the French Consumer Code and cites its sources. Chunking, retrieval and reranking methods are compared with numbers: recall, faithfulness, cost and latency.</p>
+        <ul class="tags"><li>RAG</li><li>pgvector</li><li>FastAPI</li><li>Python</li></ul>
+      </article>
+      <article class="glow lab rv">
+        <span class="k"><span lang="fr">Sécurité LLM</span><span lang="en">LLM security</span></span>
+        <h3>Sentinelle</h3>
+        <p lang="fr">Red-teaming automatisé de chatbots LLM : des centaines d'attaques (injections de prompt, extraction des instructions système, fuites de données, hallucinations provoquées) et un rapport de vulnérabilités chiffré. Un outil défensif, pour tester ses propres systèmes.</p>
+        <p lang="en">Automated red-teaming for LLM chatbots: hundreds of attacks (prompt injection, system prompt extraction, data leaks, induced hallucinations) and a scored vulnerability report. A defensive tool, for testing your own systems.</p>
+        <ul class="tags"><li>Red-teaming</li><li>OWASP LLM Top 10</li></ul>
+      </article>
+      <article class="glow lab rv" style="--i:1">
+        <span class="k">Fine-tuning</span>
+        <h3>Greffier</h3>
+        <p lang="fr">Un petit modèle open source, spécialisé par fine-tuning (LoRA), pour extraire des données structurées des annonces légales du BODACC et tourner sur un ordinateur portable.</p>
+        <p lang="en">A small open-source model, specialised by fine-tuning (LoRA), built to extract structured data from BODACC legal notices and run on a laptop.</p>
+        <ul class="tags"><li>LoRA</li><li>Ollama</li><li>BODACC</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eye rv"><span lang="fr">Méthode</span><span lang="en">Method</span></p>
+        <h2 class="rv" lang="fr">Mesurer <em>avant</em> d'affirmer.</h2>
+        <h2 class="rv" lang="en">Measure <em>before</em> you claim.</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="rv">
+        <h3 lang="fr">Des chiffres, pas des impressions</h3><h3 lang="en">Numbers, not impressions</h3>
+        <p lang="fr">Un système IA se livre avec son banc d'évaluation : qualité des réponses, coût par requête, latence. Les décisions se prennent sur un tableau de résultats.</p>
+        <p lang="en">An AI system ships with its evaluation bench: answer quality, cost per request, latency. Decisions are made from a results table.</p>
+      </li>
+      <li class="rv" style="--i:1">
+        <h3 lang="fr">Attaqué avant d'être exposé</h3><h3 lang="en">Attacked before it is exposed</h3>
+        <p lang="fr">Injections de prompt, fuites de données, sorties de périmètre : on cherche les failles avant vos utilisateurs, et on vérifie les corrections.</p>
+        <p lang="en">Prompt injection, data leaks, off-scope answers: we look for the flaws before your users do, then verify the fixes.</p>
+      </li>
+      <li class="rv" style="--i:2">
+        <h3 lang="fr">Sobre par défaut</h3><h3 lang="en">Lean by default</h3>
+        <p lang="fr">Le plus petit modèle qui fait le travail, le moins de données possible. Hors ligne et sans traceur chaque fois que c'est faisable.</p>
+        <p lang="en">The smallest model that does the job, the least data possible. Offline and tracker-free whenever it can be.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="societe" style="padding-top:0">
+  <div class="wrap">
+    <p class="eye rv"><span lang="fr">Société</span><span lang="en">Company</span></p>
+    <div class="co">
+      <div class="facts rv">
+        <h2 lang="fr" style="margin-bottom:32px">Indépendant, <em>français.</em></h2>
+        <h2 lang="en" style="margin-bottom:32px">Independent, <em>French.</em></h2>
+        <p lang="fr"><strong>Qui</strong>Bluevolt Technology a été fondée en 2025 par Antoine Mardon, ingénieur IA et développeur d'apps.</p>
+        <p lang="en"><strong>Who</strong>Bluevolt Technology was founded in 2025 by Antoine Mardon, AI engineer and app developer.</p>
+        <p lang="fr"><strong>Quoi</strong>Ingénierie IA pour les entreprises, et développement et édition d'apps mobiles.</p>
+        <p lang="en"><strong>What</strong>AI engineering for companies, plus mobile app development and publishing.</p>
+        <p lang="fr"><strong>Où</strong>Montesson, Île-de-France, France.</p>
+        <p lang="en"><strong>Where</strong>Montesson, Île-de-France, France.</p>
+      </div>
+      <dl class="rv" id="legal">
+        <div><dt><span lang="fr">Dénomination</span><span lang="en">Company name</span></dt><dd>BLUEVOLT TECHNOLOGY</dd></div>
+        <div><dt><span lang="fr">Forme juridique</span><span lang="en">Legal form</span></dt><dd><span lang="fr">SASU (société par actions simplifiée unipersonnelle), capital social de 1 €</span><span lang="en">SASU (société par actions simplifiée unipersonnelle), share capital €1</span></dd></div>
+        <div><dt>SIREN</dt><dd>944 798 545, RCS Versailles</dd></div>
+        <div><dt><span lang="fr">N° de TVA</span><span lang="en">VAT number</span></dt><dd>FR66 944 798 545</dd></div>
+        <div><dt>D-U-N-S</dt><dd>284618507</dd></div>
+        <div><dt><span lang="fr">Siège social</span><span lang="en">Registered office</span></dt><dd>12 rue des Bas Sablons, 78360 Montesson, France</dd></div>
+        <div><dt><span lang="fr">Directeur de la publication</span><span lang="en">Publication director</span></dt><dd><span lang="fr">Antoine Mardon, président</span><span lang="en">Antoine Mardon, President</span></dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a></dd></div>
+        <div><dt><span lang="fr">Hébergement</span><span lang="en">Hosting</span></dt><dd>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="contact">
+  <div class="wrap">
+    <p class="eye rv">Contact</p>
+    <h2 class="rv" lang="fr">Un projet en tête ? <em>Parlons-en.</em></h2>
+    <h2 class="rv" lang="en">Got a project in mind? <em>Let's talk.</em></h2>
+    <p class="lead rv" lang="fr">Mission, question, support ou partenariat : un e-mail suffit.</p>
+    <p class="lead rv" lang="en">Project, question, support or partnership: one email is enough.</p>
+    <a class="mail rv" href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a>
+    <div class="cta rv">
+      <a class="btn o" href="https://www.linkedin.com/in/antoine-mardon/" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn o" href="https://github.com/tonyoloti" rel="noopener">GitHub <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span>© 2026 BLUEVOLT TECHNOLOGY</span>
+      <span class="lk">
+        <a href="#legal"><span lang="fr">Mentions légales</span><span lang="en">Legal information</span></a>
+        <a href="privacy.html"><span lang="fr">Confidentialité Mapdex</span><span lang="en">Mapdex privacy policy</span></a>
+      </span>
+      <span><span lang="fr">Ce site n'utilise aucun cookie ni mesure d'audience.</span><span lang="en">This site uses no cookies and no analytics.</span></span>
+    </div>
+    <div class="mark" aria-hidden="true">bluevolt</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc=document.documentElement, $=function(s){return document.querySelector(s)};
+  var TITLES={fr:"Bluevolt Technology, studio d'ingénierie IA et éditeur d'apps",en:'Bluevolt Technology, AI engineering studio and app publisher'};
+  function setLang(l){doc.lang=l;document.title=TITLES[l];try{localStorage.setItem('bv-lang',l)}catch(e){}}
+  document.title=TITLES[doc.lang]||TITLES.en;
+  $('#lang').addEventListener('click',function(){setLang(doc.lang==='fr'?'en':'fr')});
+
+  /* menu mobile */
+  var menu=$('#menu'),links=$('#links');
+  function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+  menu.addEventListener('click',function(){toggle(!links.classList.contains('open'))});
+  links.addEventListener('click',function(){toggle(false)});
+
+  /* barre : fond au défilement, masquée quand on descend */
+  var nav=$('#nav'),lastY=0;
+  addEventListener('scroll',function(){
+    var y=scrollY;
+    nav.classList.toggle('solid',y>20);
+    nav.classList.toggle('hide',y>lastY&&y>600&&!links.classList.contains('open'));
+    lastY=y;
+  },{passive:true});
+
+  /* apparition au défilement */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* halo qui suit le curseur sur les cartes */
+  document.querySelectorAll('.glow').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')});
+  });
+
+  /* bandeau défilant : la liste est doublée pour boucler sans saut */
+  var tape=$('#tape');tape.innerHTML+=tape.innerHTML;
+
+  /* ---- visuel du hero : une puce d'où partent des pistes de circuit parcourues d'impulsions ---- */
+  var cv=$('#circuit'),g=cv.getContext('2d'),hero=cv.parentElement;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,chip,traces,visible=true,prev=0,lastSpawn=0;
+  var BOLT=new Path2D('M18 4 8 18h7l-1.5 10L24 14h-7z');
+
+  function build(){
+    var seed=7;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296} // tirage fixe : même dessin à chaque redimensionnement
+    var d=Math.min(devicePixelRatio||1,2);
+    W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+    var wide=W>900,s=wide?Math.max(120,Math.min(170,W*.115)):96;
+    chip={x:wide?W*.74:W*.5,y:wide?H*.46:H-205,s:s,glow:0};
+    traces=[];
+    var n=wide?8:6,gap=s*.78/(n-1),step=wide?46:26;
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(dir){
+      var dx=dir[0],dy=dir[1],px=-dy,py=dx;
+      for(var i=0;i<n;i++){
+        var o=(i-(n-1)/2)*gap,k=Math.floor(Math.abs(i-(n-1)/2)),sg=o<0?-1:1,max=n/2-1;
+        // les broches extérieures tournent plus tôt et vont plus loin : les pistes s'écartent en éventail sans se croiser
+        var l1=22+(max-k)*20,l2=(18+k*step+rnd()*step*.4)*Math.SQRT1_2,l3=rnd()<.4?50+rnd()*260:4000;
+        var p=[[chip.x+dx*s/2+px*o,chip.y+dy*s/2+py*o]];
+        p.push([p[0][0]+dx*l1,p[0][1]+dy*l1]);
+        p.push([p[1][0]+(dx+px*sg)*l2,p[1][1]+(dy+py*sg)*l2]);
+        p.push([p[2][0]+dx*l3,p[2][1]+dy*l3]);
+        traces.push({p:p,seg:[l1,l2*Math.SQRT2,l3],len:l1+l2*Math.SQRT2+Math.min(l3,Math.max(W,H)),end:l3<4000,pulses:[]});
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0b0f19;
-          --surface: #131a29;
-          --ink: #eef2fa;
-          --muted: #a3adc2;
-          --line: #232c40;
-          --accent: #5b8bff;
-          --accent-ink: #0b0f19;
+    });
+    if(still)draw(0);
+  }
+  function at(t,dist){ // point situé à `dist` pixels du départ de la piste
+    for(var i=0;i<3;i++){
+      var L=t.seg[i];
+      if(dist<=L||i===2){var a=t.p[i],b=t.p[i+1],f=dist/L;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+      dist-=L;
+    }
+  }
+  function draw(dt){
+    g.clearRect(0,0,W,H);
+    g.lineWidth=1;g.lineJoin='round';
+    traces.forEach(function(t){
+      g.strokeStyle='rgba(126,164,255,.26)';
+      g.beginPath();g.moveTo(t.p[0][0],t.p[0][1]);for(var i=1;i<4;i++)g.lineTo(t.p[i][0],t.p[i][1]);g.stroke();
+      g.fillStyle='rgba(126,164,255,.6)';
+      g.fillRect(t.p[0][0]-2,t.p[0][1]-2,4,4);
+      if(t.end){g.beginPath();g.arc(t.p[3][0],t.p[3][1],3,0,7);g.fillStyle='#060913';g.fill();g.strokeStyle='rgba(126,164,255,.7)';g.stroke()}
+      for(var j=t.pulses.length-1;j>=0;j--){
+        var q=t.pulses[j];q.d+=q.v*dt;
+        if(q.d<0){chip.glow=1;t.pulses.splice(j,1);continue}
+        if(q.d>t.len){t.pulses.splice(j,1);continue}
+        var col=q.volt?'214,255,63':'126,164,255';
+        for(var m=9;m>=0;m--){ // traînée
+          var dd=q.d-(q.v<0?-1:1)*m*7;if(dd<0||dd>t.len)continue;
+          var pt=at(t,dd);g.fillStyle='rgba('+col+','+(1-m/10)*.9+')';
+          g.beginPath();g.arc(pt[0],pt[1],m?1.3:2.4,0,7);g.fill();
         }
       }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      }
-      a { color: inherit; }
-      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-      header { border-bottom: 1px solid var(--line); background: var(--surface); }
-      header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-      .logo { font-weight: 700; letter-spacing: 0.04em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-      .logo-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 16px; }
-      nav { display: flex; gap: 24px; font-size: 15px; }
-      nav a { text-decoration: none; color: var(--muted); }
-      nav a:hover { color: var(--ink); }
-      .hero { padding-top: 88px; padding-bottom: 72px; }
-      .eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-      h1 { margin: 0 0 20px; font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.025em; max-width: 14em; }
-      .lead { margin: 0; font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 36em; }
-      .btn { display: inline-block; margin-top: 32px; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; }
-      section { padding: 64px 0; border-top: 1px solid var(--line); }
-      h2 { margin: 0 0 28px; font-size: clamp(26px, 3.5vw, 34px); letter-spacing: -0.02em; }
-      .card { display: flex; gap: 24px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
-      .card img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
-      .card h3 { margin: 0 0 6px; font-size: 22px; }
-      .card p { margin: 0 0 14px; color: var(--muted); }
-      .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-      .tag { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-      .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 15px; }
-      .links a { font-weight: 600; color: var(--accent); text-decoration: none; }
-      .links span { color: var(--muted); }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-      .grid p { margin: 0; color: var(--muted); }
-      .grid strong { display: block; color: var(--ink); margin-bottom: 4px; }
-      dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; }
-      dt { color: var(--muted); }
-      dd { margin: 0; }
-      footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
-      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-      @media (max-width: 600px) {
-        nav { gap: 16px; font-size: 14px; }
-        .card { flex-direction: column; }
-        dl { grid-template-columns: 1fr; gap: 2px; }
-        dd { margin-bottom: 10px; }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="wrap">
-        <a class="logo" href="./"><span class="logo-mark">⚡</span>BLUEVOLT TECHNOLOGY</a>
-        <nav>
-          <a href="#apps">Apps</a>
-          <a href="#company">Company</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <div class="wrap hero">
-        <p class="eyebrow">Software company · France</p>
-        <h1>We design and publish mobile apps.</h1>
-        <p class="lead">
-          Bluevolt Technology is an independent French software company. We build simple, fast and privacy-friendly
-          apps for iPhone and Android, from the first idea to the store release.
-        </p>
-        <a class="btn" href="#apps">See our apps</a>
-      </div>
-
-      <section id="apps">
-        <div class="wrap">
-          <h2>Our apps</h2>
-          <article class="card">
-            <img src="mapdex-icon.png" alt="Mapdex app icon" width="96" height="96" />
-            <div>
-              <h3>Mapdex</h3>
-              <p>
-                An unofficial companion guide for open-world games: characters, categories, tips and a countdown to
-                release, with an interactive map coming with the game. Works offline, with no account, no ads and no
-                tracking.
-              </p>
-              <div class="tags">
-                <span class="tag">Android</span>
-                <span class="tag">iOS (coming soon)</span>
-                <span class="tag">Offline</span>
-                <span class="tag">No tracking</span>
-              </div>
-              <div class="links">
-                <a href="https://play.google.com/store/apps/details?id=com.bluevolt.mapdex">Google Play →</a>
-                <a href="privacy.html">Privacy policy →</a>
-                <span>App Store: coming soon</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="company">
-        <div class="wrap">
-          <h2>Company</h2>
-          <div class="grid">
-            <p><strong>Who we are</strong>Bluevolt Technology was founded in 2025 by Antoine Mardon, AI engineer and app developer.</p>
-            <p><strong>What we do</strong>Mobile app development and publishing, with a focus on clean design, offline use and AI-powered features.</p>
-            <p><strong>Where we are</strong>Montesson, Île-de-France, France.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="wrap">
-          <h2>Contact</h2>
-          <p class="lead">Questions, support or partnership requests: <a href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a></p>
-        </div>
-      </section>
-
-      <section id="legal">
-        <div class="wrap">
-          <h2>Legal information</h2>
-          <dl>
-            <dt>Company name</dt><dd>BLUEVOLT TECHNOLOGY</dd>
-            <dt>Legal form</dt><dd>SASU (société par actions simplifiée unipersonnelle), share capital €1</dd>
-            <dt>SIREN</dt><dd>944 798 545 — RCS Versailles</dd>
-            <dt>VAT number</dt><dd>FR66 944 798 545</dd>
-            <dt>D-U-N-S</dt><dd>284618507</dd>
-            <dt>Registered office</dt><dd>12 rue des Bas Sablons, 78360 Montesson, France</dd>
-            <dt>Publication director</dt><dd>Antoine Mardon, President</dd>
-            <dt>Contact</dt><dd><a href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a></dd>
-            <dt>Hosting</dt><dd>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA</dd>
-          </dl>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <span>© 2026 BLUEVOLT TECHNOLOGY</span>
-        <span>This site uses no cookies and collects no personal data.</span>
-      </div>
-    </footer>
-  </body>
+    });
+    /* la puce */
+    var s=chip.s,x=chip.x-s/2,y=chip.y-s/2,gl=chip.glow;
+    g.save();
+    g.shadowColor='rgba(46,107,255,'+(.55+gl*.45)+')';g.shadowBlur=40+gl*50;
+    g.fillStyle='#0b1226';g.strokeStyle='rgba(126,164,255,.9)';g.lineWidth=1.5;
+    g.beginPath();g.roundRect(x,y,s,s,s*.16);g.fill();g.stroke();
+    g.restore();
+    g.strokeStyle='rgba(126,164,255,.25)';g.lineWidth=1;
+    g.beginPath();g.roundRect(x+s*.11,y+s*.11,s*.78,s*.78,s*.1);g.stroke();
+    g.save();g.translate(chip.x-s*.25,chip.y-s*.25);g.scale(s/64,s/64);
+    g.shadowColor='rgba(214,255,63,.9)';g.shadowBlur=gl*30;
+    g.fillStyle='rgb('+Math.round(255-41*gl)+',255,'+Math.round(255-192*gl)+')';
+    g.fill(BOLT);g.restore();
+  }
+  function frame(now){
+    if(!visible)return;
+    var dt=Math.min((now-prev)/1000,.05);prev=now;
+    chip.glow=Math.max(0,chip.glow-dt*1.6);
+    traces.forEach(function(t){
+      if(t.pulses.length<3&&Math.random()<dt*.22){var inward=Math.random()<.5;t.pulses.push({d:inward?t.len:0,v:(inward?-1:1)*(170+Math.random()*170),volt:Math.random()<.3})}
+    });
+    draw(dt);
+    requestAnimationFrame(frame);
+  }
+  build();
+  var rz;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){if(hero.clientWidth!==W||Math.abs(hero.clientHeight-H)>80)build()})});
+  if(!still){
+    new IntersectionObserver(function(es){
+      var was=visible;visible=es[0].isIntersecting;
+      if(visible&&!was){prev=performance.now();requestAnimationFrame(frame)}
+    }).observe(hero);
+    prev=performance.now();requestAnimationFrame(frame);
+    /* le curseur envoie des impulsions vers la puce depuis la piste la plus proche */
+    hero.addEventListener('pointermove',function(e){
+      if(e.timeStamp-lastSpawn<110)return;lastSpawn=e.timeStamp;
+      var r=hero.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,best,bd=1e9;
+      traces.forEach(function(t){var a=t.p[2],d=(a[0]-mx)*(a[0]-mx)+(a[1]-my)*(a[1]-my);if(d<bd){bd=d;best=t}});
+      if(best&&best.pulses.length<6)best.pulses.push({d:Math.min(best.len,best.seg[0]+best.seg[1]+60),v:-300,volt:true});
+    });
+  }
+})();
+</script>
+</body>
 </html>
