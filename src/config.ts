@@ -28,8 +28,6 @@ export const SITE = {
   /** Liens du hero (les libellés sont dans TEXTS). */
   actions: [
     { key: 'projects', href: '#projects' },
-    { key: 'github', href: 'https://github.com/tonyoloti' },
-    { key: 'linkedin', href: 'https://www.linkedin.com/in/antoine-mardon/' },
   ] as const,
 
   skills: ['Python', 'TypeScript', 'LLMs & agents', 'RAG', 'n8n', 'React', 'React Native / Expo', 'Node.js'],
@@ -48,7 +46,8 @@ export const TEXTS = {
       role: 'AI engineer · LLMs, agents & automation',
       title: "Hey there, I'm Anto.",
       typewriter: 'I build AI products and apps people actually use. So, what are we building?',
-      actions: { projects: 'See my projects', github: 'GitHub', linkedin: 'LinkedIn' },
+      actions: { projects: 'See my projects' },
+      scroll: 'Scroll',
       reachMe: 'Reach me:',
       copied: 'Copied!',
     },
@@ -64,7 +63,7 @@ export const TEXTS = {
       toolbox: 'Toolbox',
     },
     contact: { eyebrow: 'Contact', title: "Got a project in mind? Let's talk.", copy: 'Copy email', copied: 'Copied!' },
-    footer: { location: 'Paris, France', legal: 'Legal notice' },
+    footer: { location: 'Paris, France', legal: 'Legal notice', top: 'Back to top' },
   },
   fr: {
     nav: { projects: 'Projets', about: 'À propos', contact: 'Contact', getInTouch: 'Me contacter', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', switchLang: 'Switch the site to English' },
@@ -72,7 +71,8 @@ export const TEXTS = {
       role: 'Ingénieur IA · LLM, agents & automatisation',
       title: "Salut, moi c'est Anto.",
       typewriter: 'Je conçois des produits IA et des apps que les gens utilisent vraiment. Alors, on construit quoi ?',
-      actions: { projects: 'Voir mes projets', github: 'GitHub', linkedin: 'LinkedIn' },
+      actions: { projects: 'Voir mes projets' },
+      scroll: 'Défiler',
       reachMe: 'Écrivez-moi :',
       copied: 'Copié !',
     },
@@ -87,7 +87,7 @@ export const TEXTS = {
       toolbox: 'Boîte à outils',
     },
     contact: { eyebrow: 'Contact', title: 'Un projet en tête ? Parlons-en.', copy: "Copier l'e-mail", copied: 'Copié !' },
-    footer: { location: 'Paris, France', legal: 'Mentions légales' },
+    footer: { location: 'Paris, France', legal: 'Mentions légales', top: 'Haut de page' },
   },
 };
 

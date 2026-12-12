@@ -3,9 +3,10 @@ import { useEffect, useState } from 'react';
 import { SITE } from '../config';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { useLang } from '../i18n';
+import { ArrowIcon } from './Icons';
 
 const PILL =
-  'inline-flex items-center justify-center rounded-full text-[14px] sm:text-[16px] xl:text-[18px] px-5 xl:px-6 py-[0.5em] whitespace-nowrap transition-colors duration-200';
+  'inline-flex items-center justify-center rounded-full text-[14px] sm:text-[16px] xl:text-[18px] px-5 xl:px-6 py-[0.55em] whitespace-nowrap transition-colors duration-200';
 
 function CopyIcon() {
   return (
@@ -49,7 +50,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative z-[1] flex h-screen flex-col justify-end overflow-hidden px-5 pb-12 sm:px-8 md:justify-center md:pb-0 md:pl-[6vw] md:pr-0">
+    <section className="relative z-[1] flex h-screen flex-col justify-end overflow-hidden px-5 pb-12 sm:px-8 gutter md:justify-center md:pb-0">
       <div className="hero-fade relative z-10 w-full md:max-w-[46vw]">
         {/* Étiquette */}
         <div className="blur-word mb-5 sm:mb-7" style={{ animationDelay: '0.05s' }}>
@@ -106,8 +107,9 @@ export function Hero() {
               key={action.key}
               href={action.href}
               {...(action.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-              className={`${PILL} border border-black/10 bg-white text-black hover:bg-black hover:text-white`}>
+              className={`${PILL} group gap-2.5 border border-black/10 bg-white text-black hover:bg-black hover:text-white`}>
               {h.actions[action.key]}
+              <ArrowIcon className="rotate-[135deg] transition-transform duration-300 group-hover:translate-y-0.5" />
             </a>
           ))}
           {/* Pastille « contour » : blanche sur fond sombre, noire sur fond
@@ -127,6 +129,15 @@ export function Hero() {
           </button>
         </div>
       </div>
+
+      {/* Repère de défilement, en bas à gauche sur grand écran. */}
+      <a
+        href="#projects"
+        className={`hero-fade gutter absolute bottom-9 left-0 hidden items-center gap-4 text-[12px] tracking-[0.22em] uppercase transition-opacity duration-500 md:flex ${dark ? 'text-white/80 hover:text-white' : 'text-black/70 hover:text-black'}`}
+        style={{ opacity: showActions ? 1 : 0 }}>
+        <span className="scroll-cue" />
+        {h.scroll}
+      </a>
     </section>
   );
 }

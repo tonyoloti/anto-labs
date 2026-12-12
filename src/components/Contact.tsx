@@ -23,9 +23,9 @@ export function Contact() {
     <section
       id="contact"
       onMouseMove={trackPointer}
-      className="spot z-[2] overflow-hidden bg-[#d61f26] px-5 py-24 text-white sm:px-8 md:px-10 md:py-32"
+      className="spot z-[2] overflow-hidden bg-[#d61f26] px-5 py-24 text-white sm:px-8 gutter md:py-32"
       style={{ '--spot': 'rgba(255, 255, 255, 0.16)', '--spot-size': '640px' } as CSSProperties}>
-      <div className="relative z-[1] mx-auto max-w-6xl">
+      <div className="relative z-[1] mx-auto">
         <p className="mb-3 text-[14px] tracking-[0.18em] text-white/70 uppercase">{t.contact.eyebrow}</p>
         <h2
           className="max-w-4xl text-[48px] leading-[1] tracking-tight sm:text-[84px]"
