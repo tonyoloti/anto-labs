@@ -50,7 +50,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--blue2);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;color:#000;padding:10px 14px;border-radius:6px}
 .skip:focus{left:8px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
 section{padding:clamp(72px,9vw,128px) 0}
 .dark{background:var(--night);color:#eef0f5}
 .lead{font-size:clamp(17px,1.35vw,19px);line-height:1.6;color:var(--mute);max-width:56ch;margin:20px 0 0}
@@ -102,44 +102,25 @@ html[lang=fr] .lang .f,html[lang=en] .lang .e{color:#fff}
 @media(max-width:420px){.logo small{display:none}}
 
 /* hero */
-.hero{position:relative;padding:clamp(120px,15vh,170px) 0 0;
-  background:linear-gradient(var(--night),transparent 30%,transparent 70%,var(--night)),
-    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 50% 0/88px 100%,var(--night)}
-.hero .cols{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:clamp(96px,12vh,130px) 0 0;overflow:hidden}
+#circuit{position:absolute;inset:0 0 auto 0;width:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.38) 36%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.38) 36%,#000 60%)}
+.hero .wrap{position:relative;width:100%;flex:1;display:flex;align-items:center;padding-bottom:clamp(24px,4vh,48px)}
+.hero .cols{width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+#chipbox{min-height:460px}
 .hero h1{font-size:clamp(38px,4.5vw,64px);letter-spacing:-.035em;max-width:13em}
 .hero h1 span{color:#8892a8}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .js .hero .cols>div>*{animation:fade .9s var(--ease) both;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
-
-/* fenêtre : appel réel d'un outil */
-.term{border:1px solid var(--dline);border-radius:10px;background:#0e121d;overflow:hidden}
-.term .bar{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--dline);font:400 12px var(--mono);color:var(--dmute)}
-.term .bar i{font-style:normal;color:#5fd39a}
-.term .body{padding:18px 16px 20px;font:400 13px/1.75 var(--mono);color:#c5ccdb;min-height:300px}
-.term .ln{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
-.js .term .ln{opacity:0;transition:opacity .25s}
-.js .term .ln.on{opacity:1}
-.term .q{color:#fff;margin-bottom:12px}
-.term .q::before{content:"› ";color:var(--blue2)}
-.term .call{color:var(--blue2);margin-bottom:12px}
-.term .ok{color:#5fd39a;margin-top:12px}
-.term .dim{color:#6f7890}
-.term .cap{padding:10px 16px;border-top:1px solid var(--dline);font:400 11.5px var(--mono);color:#6f7890}
-
-.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(56px,8vw,96px) 0 0;border-top:1px solid var(--dline)}
-.facts div{padding:20px 20px 26px 0;border-right:1px solid var(--dline)}
-.facts div+div{padding-left:20px}
-.facts div:last-child{border-right:0}
-.facts dt{font:400 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6f7890;margin-bottom:6px}
-.facts dd{margin:0;font-size:15px;color:#dfe3ec}
+.tape{position:relative;border-top:1px solid var(--dline);overflow:hidden;background:var(--night);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.tape ul{display:flex;width:max-content;margin:0;padding:22px 0;list-style:none;animation:tape 46s linear infinite}
+.tape li{display:flex;align-items:center;gap:44px;padding-right:44px;font-size:18px;color:#aab2c5;white-space:nowrap}
+.tape li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue2)}
+@keyframes tape{to{transform:translateX(-50%)}}
 @media(max-width:900px){
-  .hero .cols{grid-template-columns:1fr}
-  .facts{grid-template-columns:1fr 1fr}
-  .facts div:nth-child(2){border-right:0}
-  .facts div:nth-child(n+3){border-top:1px solid var(--dline)}
-  .facts div:nth-child(3){padding-left:0}
-  .term .body{min-height:0}
+  .hero .cols{grid-template-columns:1fr;gap:0}
+  #chipbox{min-height:340px}
+  #circuit{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.14) 0,rgba(0,0,0,.3) 44%,#000 64%);mask-image:linear-gradient(180deg,rgba(0,0,0,.14) 0,rgba(0,0,0,.3) 44%,#000 64%)}
 }
 
 /* services : lignes */
@@ -220,9 +201,9 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 22px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .js .rv,.js .term .ln{opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none}
 }
-@media print{.js .rv,.js .term .ln{opacity:1!important;transform:none!important}}
+@media print{.js .rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -249,6 +230,7 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 22px}
 
 <main id="main">
 <section class="hero dark" id="top">
+  <canvas id="circuit" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="cols">
       <div>
@@ -263,30 +245,12 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 22px}
         </div>
       </div>
 
-      <div class="term" id="term" style="--i:4">
-        <div class="bar"><span>registre-mcp</span><span><i>●</i> <span lang="fr">connecté</span><span lang="en">connected</span></span></div>
-        <div class="body">
-          <span class="ln q" lang="fr">Fais-moi la fiche de l'entreprise 944 798 545.</span>
-          <span class="ln q" lang="en">Give me the company profile for 944 798 545.</span>
-          <span class="ln call">→ fiche_entreprise(identifiant="944798545")</span>
-          <span class="ln">BLUEVOLT TECHNOLOGY · SIREN 944798545</span>
-          <span class="ln">Statut : active · créée le 2025-05-22 · SAS</span>
-          <span class="ln">Établissements ouverts : 1</span>
-          <span class="ln">Dirigeants : Président de SAS : A. MARDON</span>
-          <span class="ln ok">✓ source : SIRENE, API Recherche d'entreprises</span>
-          <span class="ln dim" lang="fr">5 outils disponibles · données publiques, sans clé</span>
-          <span class="ln dim" lang="en">5 tools available · public data, no API key</span>
-        </div>
-        <div class="cap"><span lang="fr">Réponse réelle de notre serveur Registre MCP, abrégée.</span><span lang="en">Actual response from our Registre MCP server, shortened.</span></div>
-      </div>
+      <div id="chipbox" aria-hidden="true"></div>
     </div>
 
-    <dl class="facts">
-      <div><dt><span lang="fr">Siège</span><span lang="en">Based in</span></dt><dd>Île-de-France, France</dd></div>
-      <div><dt><span lang="fr">Création</span><span lang="en">Founded</span></dt><dd>2025</dd></div>
-      <div><dt><span lang="fr">Domaines</span><span lang="en">Focus</span></dt><dd><span lang="fr">LLM, agents, RAG, MCP, fine-tuning</span><span lang="en">LLMs, agents, RAG, MCP, fine-tuning</span></dd></div>
-      <div><dt><span lang="fr">App publiée</span><span lang="en">Published app</span></dt><dd>Mapdex, Google Play</dd></div>
-    </dl>
+  </div>
+  <div class="tape" aria-hidden="true">
+    <ul id="tape"><li>Agents</li><li>RAG</li><li>MCP</li><li>LLM</li><li>Red-teaming</li><li>Fine-tuning</li><li>LoRA</li><li>Python</li><li>TypeScript</li><li>React Native</li><li>Expo</li><li>n8n</li></ul>
   </div>
 </section>
 
@@ -598,10 +562,185 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 22px}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
-  /* fenêtre du hero : les lignes de la réponse s'affichent une à une, une seule fois */
-  var lines=document.querySelectorAll('#term .ln');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){lines.forEach(function(l){l.classList.add('on')})}
-  else lines.forEach(function(l,i){setTimeout(function(){l.classList.add('on')},900+i*(i<3?450:170))});
+  /* bandeau défilant : la liste est doublée pour boucler sans saut */
+  var tape=$('#tape');tape.innerHTML+=tape.innerHTML;
+
+  /* ---- visuel du hero : une puce posée sur un quadrillage de points, d'où partent des pistes parcourues d'impulsions ---- */
+  var cv=$('#circuit'),g=cv.getContext('2d'),hero=cv.parentElement,box=$('#chipbox'),facts=$('.tape');
+  var layer=document.createElement('canvas'),lg=layer.getContext('2d'); // tout ce qui ne bouge pas est dessiné une seule fois ici
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,chip,traces,visible=true,prev=0,lastSpawn=0,ptr=null,GRID=24;
+  var BOLT=new Path2D('M18 4 8 18h7l-1.5 10L24 14h-7z');
+  var LABELS=['RAG','MCP','EVAL','LLM','LORA','API','AGENT','SIRENE','BODACC','PGVECTOR','GGUF','OWASP','TOOLS','JSON'];
+  var MONO="'JetBrains Mono',ui-monospace,Consolas,monospace";
+
+  function build(){
+    var seed=11;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296} // tirage fixe : même dessin à chaque redimensionnement
+    var d=Math.min(devicePixelRatio||1,2),hr=hero.getBoundingClientRect(),b=box.getBoundingClientRect();
+    W=hero.clientWidth;H=Math.round(facts.getBoundingClientRect().top-hr.top);
+    cv.style.height=H+'px';
+    [cv,layer].forEach(function(c){c.width=W*d;c.height=H*d});
+    g.setTransform(d,0,0,d,0,0);lg.setTransform(d,0,0,d,0,0);
+    var wide=W>900,s=wide?Math.max(128,Math.min(200,W*.12)):108;
+    // la puce est centrée sur la colonne de droite (ou sous le texte sur mobile), calée sur le quadrillage
+    chip={x:Math.round((b.left-hr.left+b.width/2)/GRID)*GRID,y:Math.round((b.top-hr.top+b.height/2)/GRID)*GRID,s:s,glow:0};
+    traces=[];
+    var n=wide?8:6,gap=s*.74/(n-1),step=wide?46:24,li=0;
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(dir){
+      var dx=dir[0],dy=dir[1],px=-dy,py=dx;
+      for(var i=0;i<n;i++){
+        var o=(i-(n-1)/2)*gap,k=Math.floor(Math.abs(i-(n-1)/2)),sg=o<0?-1:1,max=n/2-1;
+        // les broches extérieures tournent plus tôt et vont plus loin : les pistes s'écartent en éventail sans se croiser
+        var l1=26+(max-k)*20,l2=(18+k*step+rnd()*step*.4)*Math.SQRT1_2,l3=rnd()<.45?46+rnd()*(wide?250:90):4000;
+        var p=[[chip.x+dx*(s/2+7)+px*o,chip.y+dy*(s/2+7)+py*o]];
+        p.push([p[0][0]+dx*l1,p[0][1]+dy*l1]);
+        p.push([p[1][0]+(dx+px*sg)*l2,p[1][1]+(dy+py*sg)*l2]);
+        p.push([p[2][0]+dx*l3,p[2][1]+dy*l3]);
+        var end=l3<4000,hidden=wide?dx<0:dy<0; // pas d'étiquette du côté du texte
+        traces.push({p:p,dir:dir,seg:[l1,l2*Math.SQRT2,l3],len:l1+l2*Math.SQRT2+Math.min(l3,Math.max(W,H)),end:end,label:end&&!hidden&&p[3][1]>100&&p[3][1]<H-24&&p[3][0]<W-70?LABELS[li++%LABELS.length]:'',pulses:[]});
+      }
+    });
+    drawLayer();
+    if(still)draw(0);
+  }
+
+  function drawLayer(){
+    var c=lg,x,y,i,j;
+    c.clearRect(0,0,W,H);
+    // lueur douce autour de la puce
+    var rg=c.createRadialGradient(chip.x,chip.y,0,chip.x,chip.y,Math.max(420,W*.36));
+    rg.addColorStop(0,'rgba(29,78,216,.34)');rg.addColorStop(.45,'rgba(29,78,216,.1)');rg.addColorStop(1,'rgba(29,78,216,0)');
+    c.fillStyle=rg;c.fillRect(0,0,W,H);
+    // quadrillage : un point par maille, plus dense près de la puce, une croix toutes les quatre mailles
+    var ox=chip.x%GRID,oy=chip.y%GRID;
+    for(x=ox,i=Math.round((ox-chip.x)/GRID);x<W;x+=GRID,i++)for(y=oy,j=Math.round((oy-chip.y)/GRID);y<H;y+=GRID,j++){
+      var near=Math.max(0,1-Math.hypot(x-chip.x,y-chip.y)/560);
+      if(i%4===0&&j%4===0){c.fillStyle='rgba(143,176,255,'+(.16+near*.3)+')';c.fillRect(x-3.5,y-.5,7,1);c.fillRect(x-.5,y-3.5,1,7)}
+      else{c.fillStyle='rgba(143,176,255,'+(.09+near*.24)+')';c.fillRect(x-.6,y-.6,1.2,1.2)}
+    }
+    // pistes, pastilles de coude, broches, terminaisons et étiquettes
+    c.lineWidth=1;c.lineJoin='round';c.font='500 9.5px '+MONO;c.textBaseline='middle';
+    traces.forEach(function(t){
+      var p=t.p,dx=t.dir[0],dy=t.dir[1];
+      c.strokeStyle='rgba(143,176,255,.34)';
+      c.beginPath();c.moveTo(p[0][0],p[0][1]);for(i=1;i<4;i++)c.lineTo(p[i][0],p[i][1]);c.stroke();
+      c.fillStyle='rgba(143,176,255,.75)';
+      for(i=1;i<3;i++){c.beginPath();c.arc(p[i][0],p[i][1],1.6,0,7);c.fill()}
+      // broche : petit rectangle entre le boîtier et la piste
+      c.fillStyle='rgba(170,195,255,.9)';
+      c.fillRect(p[0][0]-(dx?7:1.5),p[0][1]-(dy?7:1.5),dx?7:3,dy?7:3);
+      if(t.end){
+        var e=p[3];
+        c.fillStyle='#0a0d16';c.strokeStyle='rgba(143,176,255,.8)';
+        c.beginPath();c.arc(e[0],e[1],3.5,0,7);c.fill();c.stroke();
+        c.fillStyle='rgba(143,176,255,.8)';c.beginPath();c.arc(e[0],e[1],1.2,0,7);c.fill();
+        if(t.label){
+          c.fillStyle='rgba(170,190,235,.72)';
+          if(dx){c.textAlign=dx>0?'left':'right';c.fillText(t.label,e[0]+dx*10,e[1])}
+          else{c.textAlign='center';c.fillText(t.label,e[0],e[1]+dy*13)}
+        }
+      }
+    });
+  }
+
+  function at(t,dist){ // point situé à `dist` pixels du départ de la piste
+    for(var i=0;i<3;i++){
+      var L=t.seg[i];
+      if(dist<=L||i===2){var a=t.p[i],b=t.p[i+1],f=dist/L;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+      dist-=L;
+    }
+  }
+
+  function draw(dt){
+    g.clearRect(0,0,W,H);
+    g.drawImage(layer,0,0,W,H);
+    // les points proches du curseur s'allument
+    if(ptr){
+      var R=150,x0=chip.x%GRID,y0=chip.y%GRID;
+      for(var x=x0+Math.ceil((ptr[0]-R-x0)/GRID)*GRID;x<ptr[0]+R;x+=GRID)for(var y=y0+Math.ceil((ptr[1]-R-y0)/GRID)*GRID;y<ptr[1]+R;y+=GRID){
+        var k=1-Math.hypot(x-ptr[0],y-ptr[1])/R;
+        if(k>0){g.fillStyle='rgba(190,210,255,'+k*.75+')';g.fillRect(x-1,y-1,2,2)}
+      }
+    }
+    // impulsions
+    traces.forEach(function(t){
+      for(var j=t.pulses.length-1;j>=0;j--){
+        var q=t.pulses[j];q.d+=q.v*dt;
+        if(q.d<0){chip.glow=1;t.pulses.splice(j,1);continue}
+        if(q.d>t.len){t.pulses.splice(j,1);continue}
+        var col=q.volt?'214,255,63':'190,210,255';
+        for(var m=11;m>=0;m--){ // traînée
+          var dd=q.d-(q.v<0?-1:1)*m*6;if(dd<0||dd>t.len)continue;
+          var pt=at(t,dd);g.fillStyle='rgba('+col+','+(1-m/12)*.95+')';
+          g.beginPath();g.arc(pt[0],pt[1],m?1.2:2.3,0,7);g.fill();
+        }
+      }
+    });
+    drawChip();
+  }
+
+  function drawChip(){
+    var s=chip.s,x=chip.x-s/2,y=chip.y-s/2,gl=chip.glow,i;
+    // boîtier
+    g.save();
+    g.shadowColor='rgba(46,107,255,'+(.5+gl*.4)+')';g.shadowBlur=34+gl*44;
+    g.fillStyle='#0d1322';g.strokeStyle='rgba(160,188,255,.9)';g.lineWidth=1.25;
+    g.beginPath();g.roundRect(x,y,s,s,s*.1);g.fill();g.stroke();
+    g.restore();
+    // cœur de la puce, avec une trame fine
+    var m=s*.17,d=s-2*m;
+    g.save();g.beginPath();g.roundRect(x+m,y+m,d,d,s*.05);g.clip();
+    g.fillStyle='#101830';g.fillRect(x+m,y+m,d,d);
+    g.strokeStyle='rgba(143,176,255,.1)';g.lineWidth=1;g.beginPath();
+    for(i=1;i<10;i++){var o=d*i/10;g.moveTo(x+m+o,y+m);g.lineTo(x+m+o,y+m+d);g.moveTo(x+m,y+m+o);g.lineTo(x+m+d,y+m+o)}
+    g.stroke();g.restore();
+    g.strokeStyle='rgba(143,176,255,.45)';g.lineWidth=1;
+    g.beginPath();g.roundRect(x+m,y+m,d,d,s*.05);g.stroke();
+    // repère de la broche 1, gravures
+    g.fillStyle='rgba(170,195,255,.8)';g.beginPath();g.arc(x+m*.5,y+m*.5,Math.max(1.6,s*.014),0,7);g.fill();
+    g.font='500 '+Math.max(7,s*.058)+'px '+MONO;g.textBaseline='middle';
+    g.fillStyle='rgba(170,190,235,.7)';
+    g.textAlign='right';g.fillText('BLUEVOLT',x+s-m,y+m*.52);
+    g.textAlign='left';g.fillText('BV-01',x+m,y+s-m*.5);
+    g.textAlign='right';g.fillText('FR 2025',x+s-m,y+s-m*.5);
+    // éclair
+    var k=s*.4/32;
+    g.save();g.translate(chip.x-16*k,chip.y-16*k);g.scale(k,k);
+    g.shadowColor='rgba(214,255,63,.9)';g.shadowBlur=gl*26;
+    g.fillStyle='rgb('+Math.round(255-41*gl)+',255,'+Math.round(255-192*gl)+')';
+    g.fill(BOLT);g.restore();
+  }
+
+  function frame(now){
+    if(!visible)return;
+    var dt=Math.min((now-prev)/1000,.05);prev=now;
+    chip.glow=Math.max(0,chip.glow-dt*1.6);
+    traces.forEach(function(t){
+      if(t.pulses.length<3&&Math.random()<dt*.2){var inward=Math.random()<.5;t.pulses.push({d:inward?t.len:0,v:(inward?-1:1)*(150+Math.random()*170),volt:Math.random()<.22})}
+    });
+    draw(dt);
+    requestAnimationFrame(frame);
+  }
+
+  build();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build); // les étiquettes attendent la police
+  var rz;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){if(hero.clientWidth!==W||Math.abs(facts.getBoundingClientRect().top-hero.getBoundingClientRect().top-H)>60)build()})});
+  if(!still){
+    new IntersectionObserver(function(es){
+      var was=visible;visible=es[0].isIntersecting;
+      if(visible&&!was){prev=performance.now();requestAnimationFrame(frame)}
+    }).observe(hero);
+    prev=performance.now();requestAnimationFrame(frame);
+    /* le curseur éclaire le quadrillage et envoie des impulsions vers la puce depuis la piste la plus proche */
+    hero.addEventListener('pointermove',function(e){
+      var r=cv.getBoundingClientRect();ptr=[e.clientX-r.left,e.clientY-r.top];
+      if(e.timeStamp-lastSpawn<120)return;lastSpawn=e.timeStamp;
+      var best,bd=1e9;
+      traces.forEach(function(t){var a=t.p[2],d=(a[0]-ptr[0])*(a[0]-ptr[0])+(a[1]-ptr[1])*(a[1]-ptr[1]);if(d<bd){bd=d;best=t}});
+      if(best&&best.pulses.length<5)best.pulses.push({d:Math.min(best.len,best.seg[0]+best.seg[1]+60),v:-300,volt:true});
+    });
+    hero.addEventListener('pointerleave',function(){ptr=null});
+  }
 })();
 </script>
 </body>
