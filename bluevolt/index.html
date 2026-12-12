@@ -96,8 +96,8 @@ html[lang=fr] .lang .f,html[lang=en] .lang .e{color:#fff}
 .hero{position:relative;min-height:100svh;padding:110px 0 0;display:flex;flex-direction:column;overflow:hidden}
 #circuit{position:absolute;inset:0 0 auto 0;width:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.34) 38%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.34) 38%,#000 60%)}
 .hero .wrap{position:relative;z-index:1;flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
-h1{font-size:clamp(40px,5.3vw,98px);line-height:.94;letter-spacing:-.05em}
-.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+h1{font-size:clamp(40px,4.6vw,86px);line-height:.94;letter-spacing:-.05em}
+.ln{display:block;clip-path:inset(0 -100vw);padding-bottom:.14em;margin-bottom:-.14em}
 .ln>span{display:block;white-space:nowrap}
 .js .ln>span{transform:translateY(110%);animation:up 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.1s)}
 @keyframes up{to{transform:none}}
@@ -120,8 +120,8 @@ h1{font-size:clamp(40px,5.3vw,98px);line-height:.94;letter-spacing:-.05em}
   .hero{padding-top:120px}
   .hero .wrap{grid-template-columns:minmax(0,1fr);align-content:center;gap:0}
   .ln>span{white-space:normal}
-  #chipbox{height:330px}
-  #circuit{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,rgba(0,0,0,.28) 46%,#000 64%);mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,rgba(0,0,0,.28) 46%,#000 64%)}
+  .stage{display:none}
+  #circuit{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.6));mask-image:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.6))}
 }
 
 /* cartes à halo */
@@ -634,10 +634,10 @@ Statut : active · SAS
   var layer=document.createElement('canvas'),lg=layer.getContext('2d'); // tout ce qui ne bouge pas est dessiné une seule fois ici
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hp=$('#hp'),hc=$('#hc'),hx=$('#hx'),hy=$('#hy'),tick=0;
-  var W,H,chip,traces,visible=true,prev=0,lastSpawn=0,ptr=null,GRID=24;
+  var W,H,chip,traces,lite,visible=true,prev=0,lastSpawn=0,ptr=null,GRID=24;
   var BOLT=new Path2D('M18 4 8 18h7l-1.5 10L24 14h-7z');
   var LABELS=['RAG','MCP','EVAL','LLM','LORA','API','AGENT','SIRENE','BODACC','PGVECTOR','GGUF','OWASP','TOOLS','JSON'];
-  var MONO="'JetBrains Mono',ui-monospace,Consolas,monospace";
+  var MONO="'Geist Mono',ui-monospace,Consolas,monospace";
 
   function build(){
     var seed=11;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296} // tirage fixe : même dessin à chaque redimensionnement
@@ -646,9 +646,11 @@ Statut : active · SAS
     cv.style.height=H+'px';
     [cv,layer].forEach(function(c){c.width=W*d;c.height=H*d});
     g.setTransform(d,0,0,d,0,0);lg.setTransform(d,0,0,d,0,0);
-    var wide=W>900,s=wide?Math.max(128,Math.min(200,W*.12)):108;
-    // la puce est centrée sur la colonne de droite (ou sous le texte sur mobile), calée sur le quadrillage
-    chip={x:Math.round((b.left-hr.left+b.width/2)/GRID)*GRID,y:Math.round((b.top-hr.top+b.height/2)/GRID)*GRID,s:s,glow:0};
+    lite=!box.offsetParent; // petit écran : pas de puce, seulement le quadrillage et quelques pistes en fond
+    var wide=W>900,s=lite?260:Math.max(128,Math.min(200,W*.12));
+    // la puce est centrée sur la colonne de droite, calée sur le quadrillage ; en fond léger elle reste hors champ, à droite
+    chip=lite?{x:Math.ceil((W+s/2+30)/GRID)*GRID,y:Math.round(H*.6/GRID)*GRID,s:s,glow:0}
+      :{x:Math.round((b.left-hr.left+b.width/2)/GRID)*GRID,y:Math.round((b.top-hr.top+b.height/2)/GRID)*GRID,s:s,glow:0};
     traces=[];
     var n=wide?8:6,gap=s*.74/(n-1),step=wide?46:24,li=0;
     [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(dir){
@@ -662,7 +664,7 @@ Statut : active · SAS
         p.push([p[1][0]+(dx+px*sg)*l2,p[1][1]+(dy+py*sg)*l2]);
         p.push([p[2][0]+dx*l3,p[2][1]+dy*l3]);
         var end=l3<4000,hidden=wide?dx<0:dy<0; // pas d'étiquette du côté du texte
-        traces.push({p:p,dir:dir,seg:[l1,l2*Math.SQRT2,l3],len:l1+l2*Math.SQRT2+Math.min(l3,Math.max(W,H)),end:end,label:end&&!hidden&&p[3][1]>100&&p[3][1]<H-24&&p[3][0]<W-70?LABELS[li++%LABELS.length]:'',pulses:[]});
+        traces.push({p:p,dir:dir,seg:[l1,l2*Math.SQRT2,l3],len:l1+l2*Math.SQRT2+Math.min(l3,Math.max(W,H)),end:end,label:end&&!lite&&!hidden&&p[3][1]>100&&p[3][1]<H-24&&p[3][0]<W-70?LABELS[li++%LABELS.length]:'',pulses:[]});
       }
     });
     drawLayer();
@@ -741,7 +743,7 @@ Statut : active · SAS
         }
       }
     });
-    drawChip();
+    if(!lite)drawChip();
   }
 
   function drawChip(){
