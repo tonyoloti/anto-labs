@@ -20,6 +20,13 @@
 .hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,60px);align-items:end}
 .hero .t{padding:clamp(20px,4vw,56px) 0 clamp(48px,7vw,104px);align-self:center}
 .hero .lead{margin:22px 0 28px}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.cadre{position:relative;align-self:end}
+#cal{position:absolute;left:65.3%;top:12.3%;width:22.5%;height:36.2%;border:0;background:none;cursor:pointer;border-radius:4px;padding:0}
+#cal:hover{box-shadow:0 0 0 4px #2b245926}
+#bulle{position:absolute;left:2.800%;bottom:12.500%;max-width:48%;margin:0;padding:.6em .9em;background:#fff;border-radius:14px 14px 4px 14px;font-weight:600;font-size:clamp(14px,1.35vw,18.500px);line-height:1.3;text-wrap:balance}
+#bulle::after{content:"";position:absolute;right:-13px;bottom:0;border:7px solid transparent;border-left-color:#fff;border-bottom-color:#fff}
+#page.tourne{animation:tourne .35s ease-out}@keyframes tourne{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.tombe{animation:tombe 7s linear 3 both}@keyframes tombe{from{transform:translateY(-60px)}to{transform:translateY(300px)}}
 .scene{display:block;width:100%;height:auto;max-height:640px}
 #tel{cursor:pointer}#tel .combi{transform-origin:480px 400px;animation:sonne 2.4s 1s 5}
 @keyframes sonne{0%,40%,100%{transform:none}4%,12%,20%,28%{transform:rotate(-2.4deg) translateY(-3px)}8%,16%,24%,32%{transform:rotate(2.4deg) translateY(-3px)}}
@@ -41,9 +48,10 @@
     <p class="lead" data-en="Tilleul phones the older and disabled residents listed on a French town’s care register. An AI voice asks how they are. The moment something is wrong, a member of the town’s social care team takes over.">Tilleul téléphone aux personnes âgées ou handicapées inscrites au registre de votre commune. Une voix IA prend de leurs nouvelles. Dès que quelque chose cloche, un agent du CCAS prend le relais.</p>
     <div class="acts"><a class="btn" href="#demo" data-en="Answer the phone">Décrocher le téléphone</a><a class="btn b" href="#pilote" data-en="See the pilot">Voir le pilote</a></div>
   </div>
+  <div class="cadre">
   <svg class="scene" viewBox="0 0 640 520" role="img" aria-label="Un téléphone rouge sonne sur un buffet, près d’une fenêtre qui donne sur un tilleul">
     <defs>
-      <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#eef6ea"/></linearGradient>
+      <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop id="ciel1" offset="0" stop-color="#bfe0ea"/><stop id="ciel2" offset="1" stop-color="#eef6ea"/></linearGradient>
       <clipPath id="vitre"><rect x="48" y="30" width="276" height="296"/></clipPath>
       <symbol id="f" viewBox="-32 -14 64 72" overflow="visible"><path d="M0 0C-14-15-31-5-27 14-23 31-7 39 2 55 8 38 26 32 28 12 30-6 12-14 0 0Z" fill="currentColor"/><path d="M0 2C1 20 2 36 2 50M1 18l-14-6M1 18l14-7M2 30l-10-5M2 30l11-6" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none"/></symbol>
       <symbol id="b" viewBox="-12 0 40 76" overflow="visible"><path d="M0 0C11 12 12 42 2 64-9 42-9 12 0 0Z" fill="#eef0a8"/><path d="M1 26C8 36 14 44 16 54M10 41c-3 5-4 9-4 14" stroke="#7d8f3a" stroke-width="1.8" fill="none"/><circle cx="17" cy="58" r="5" fill="#a8b843"/><circle cx="6" cy="59" r="5" fill="#96a838"/></symbol>
@@ -53,8 +61,10 @@
     <rect x="34" y="16" width="304" height="324" rx="3" fill="#fff"/>
     <g clip-path="url(#vitre)">
       <rect x="48" y="30" width="276" height="296" fill="url(#ciel)"/>
+      <g id="astre"></g>
       <path d="M150 326V252l34-28 34 28v-16l30-24 30 24v18l24-18 24 20v96Z" fill="#c4c0de"/><path d="M144 254l40-33 40 33M212 238l36-29 36 29M272 258l30-23 30 23" fill="none" stroke="#a49fca" stroke-width="7"/>
       <path d="M40 60C110 52 170 66 238 108M96 58c20 26 30 46 34 78M168 72c26 0 50-8 74-24M60 58c-4 40 2 70 10 108" fill="none" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M130 82c6-14 18-22 32-24M112 112c-12 6-20 18-24 34M150 78c4 18 16 30 34 36M204 90c10-12 24-18 40-18M196 84c4 14 14 26 28 34M66 112c-8 6-14 14-18 26M70 138c10 4 18 12 24 24" fill="none" stroke="#6b4a2f" stroke-width="3.500" stroke-linecap="round"/>
       <g id="feuilles"></g>
       <path d="M48 214H324V318q-11.5 10-23 0t-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0Z" fill="#fff" fill-opacity=".86"/>
       <g fill="#dfe3ee"><circle cx="71" cy="296" r="4"/><circle cx="94" cy="296" r="4"/><circle cx="117" cy="296" r="4"/><circle cx="140" cy="296" r="4"/><circle cx="163" cy="296" r="4"/><circle cx="209" cy="296" r="4"/><circle cx="232" cy="296" r="4"/><circle cx="255" cy="296" r="4"/><circle cx="278" cy="296" r="4"/><circle cx="301" cy="296" r="4"/></g>
@@ -66,7 +76,8 @@
     <path d="M430 66 490 26 550 66" fill="none" stroke="#2b2459" stroke-width="2"/><circle cx="490" cy="26" r="4" fill="#2b2459"/>
     <rect x="426" y="72" width="144" height="188" fill="#c9cf5e"/><rect x="418" y="64" width="144" height="188" rx="2" fill="#fff"/><rect x="418" y="64" width="144" height="54" fill="#4a4287"/>
     <use href="#f" x="430" y="70" width="38" height="42" color="#8fb650"/><use href="#f" x="468" y="74" width="34" height="38" color="#c3d85f"/><use href="#b" x="512" y="70" width="26" height="46"/>
-    <g text-anchor="middle" fill="#2b2459"><text id="mois" x="490" y="144" font-family="Hanken Grotesk,sans-serif" font-size="18" font-weight="600">décembre</text><text id="jour" x="490" y="210" font-family="Young Serif,Georgia,serif" font-size="68" fill="#d63a2a">22</text><text id="sem" x="490" y="237" font-family="Hanken Grotesk,sans-serif" font-size="17">mardi</text></g>
+    <path d="M562 252v-26l-26 26Z" fill="#c9cf5e"/><path d="M562 226h-26v26Z" fill="#dcdff0"/>
+    <g id="page" text-anchor="middle" fill="#2b2459"><text id="mois" x="490" y="144" font-family="Hanken Grotesk,sans-serif" font-size="18" font-weight="600">décembre</text><text id="jour" x="490" y="210" font-family="Young Serif,Georgia,serif" font-size="68" fill="#d63a2a">22</text><text id="sem" x="490" y="237" font-family="Hanken Grotesk,sans-serif" font-size="17">mardi</text></g>
     <path d="M196 478c0 26 12 38 34 38s34-12 34-38Z" fill="#fff"/><path d="M248 478c0 24-6 36-18 38 22 0 34-12 34-38Z" fill="#dcdff0"/><path d="M263 484c22-4 22 22-5 22" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="230" cy="478" rx="34" ry="6" fill="#d3bd4a"/><ellipse cx="230" cy="517" rx="50" ry="5" fill="#fff"/>
     <g id="tel">
       <path d="M368 398c-34 4-34 22-4 20-34 4-34 22-2 20-34 4-34 22-2 20-32 4-32 22 0 20-28 4-24 24 16 22" fill="none" stroke="#a62b1e" stroke-width="5" stroke-linecap="round"/>
@@ -76,6 +87,9 @@
       <g class="combi"><path d="M376 388Q382 356 424 354H532Q574 356 580 388" fill="none" stroke="#d63a2a" stroke-width="26"/><path d="M388 360Q402 346 426 345H530" fill="none" stroke="#ef7868" stroke-width="4" stroke-linecap="round"/><rect x="348" y="376" width="60" height="28" rx="11" fill="#d63a2a"/><rect x="548" y="376" width="60" height="28" rx="11" fill="#c13324"/><path d="M352 398h52M552 398h52" stroke="#a62b1e" stroke-width="5" stroke-linecap="round"/></g>
     </g>
   </svg>
+  <button id="cal" type="button"></button>
+  <p id="bulle" aria-live="polite"></p>
+  </div>
 </div></div></header>
 
 <style>
@@ -264,8 +278,42 @@ const MAIL = 'contact@bluevolt.fr';
 
 // Tilleul derrière la fenêtre et trous du cadran
 const F = [[36,40,60,-20,'#4f7f35'],[84,34,66,14,'#6c9c40'],[130,44,56,-10,'#8fb650'],[60,92,62,24,'#5d8d3a'],[112,100,60,-26,'#7aa846'],[170,64,58,18,'#5d8d3a'],[214,86,56,-14,'#8fb650'],[40,140,58,8,'#7aa846'],[96,142,54,30,'#4f7f35'],[222,28,52,30,'#6c9c40'],[190,112,46,-30,'#a5c653'],[136,146,44,6,'#a5c653']];
-$('#feuilles').innerHTML = F.map(([x,y,s,r,c]) => `<use href="#f" x="${x}" y="${y}" width="${s}" height="${s*1.1}" color="${c}" transform="rotate(${r} ${x+s/2} ${y+s/2})"/>`).join('')
-  + [[84,84],[158,108],[238,120],[70,170]].map(([x,y]) => `<use href="#b" x="${x}" y="${y}" width="32" height="58"/>`).join('');
+const VERT = F.map(f => f[4]), JEUNE = ['#b5d35f','#c6dd78','#a5c653'], FEU = ['#d9902f','#c96f2a','#e3b341','#b9552a'];
+// Une entrée par mois : ciel, couleurs du feuillage, nombre de feuilles, fleurs, ce qui tombe, soleil, question posée au téléphone
+const HIVER = [['#c3cfe4','#f1f4f9'],[],0,0,'neige',0], PLUIE = [['#aab4c8','#dfe4ea'],FEU,5,0,'pluie',0];
+const MOIS = [
+  [...HIVER,['Le chauffage marche bien, chez vous ?','Is your heating working all right?']],
+  [...HIVER,['Vous avez pu sortir un peu cette semaine ?','Did you get out at all this week?']],
+  [['#cfe3ee','#f3f7ea'],JEUNE,5,0,'',0,['Qui est passé vous voir, ces jours-ci ?','Who has come to see you lately?']],
+  [['#bfe0ea','#eef6ea'],JEUNE,9,0,'',0,['Votre repas est bien arrivé, hier ?','Did your meal arrive yesterday?']],
+  [['#bfe0ea','#eef6ea'],VERT,12,0,'',0,['Le rendez-vous de lundi vous convient ?','Does Monday’s appointment suit you?']],
+  [['#bfe0ea','#f6f3d2'],VERT,12,1,'',1,['Vous avez un ventilateur qui marche ?','Do you have a fan that works?']],
+  [['#ffd58a','#fff0cf'],VERT,12,1,'',2,['Vous avez bu un verre d’eau, ce matin ?','Have you had a glass of water this morning?']],
+  [['#ffc978','#ffeccb'],VERT,12,0,'',2,['Il fait frais, dans votre chambre ?','Is your bedroom cool enough?']],
+  [['#c9dfe6','#f6f0dc'],['#8fb650','#c3b445','#7aa846','#e3b341'],12,0,'',0,['Le club de cartes reprend. Vous venez ?','The card club is back. Will you come?']],
+  [...PLUIE.slice(0,2),9,0,'pluie',0,['Il pleut fort. Tout va bien, chez vous ?','Heavy rain today. Is all well at home?']],
+  [['#b8b3d0','#ece6ee'],FEU,4,0,'feuille',0,['L’électricité est revenue, chez vous ?','Is your power back on?']],
+  [...HIVER,['Vous serez avec quelqu’un pour les fêtes ?','Will you have company over the holidays?']]
+];
+let vu = new Date().getMonth();
+function saison(){
+  const [ciel, pal, nb, fleurs, chute, soleil, q] = MOIS[vu];
+  $('#ciel1').setAttribute('stop-color', ciel[0]); $('#ciel2').setAttribute('stop-color', ciel[1]);
+  const ordre = [4,1,9,6,3,11,0,5,8,10,2,7].slice(0, nb).sort((x,y) => x-y);
+  $('#feuilles').innerHTML = ordre.map(i => { const [x,y,t,ro] = F[i], k = pal === JEUNE ? .7 : 1, d = t*(1-k)/2; return `<use href="#f" x="${x+d}" y="${y+d}" width="${t*k}" height="${t*k*1.1}" color="${pal[i % pal.length]}" transform="rotate(${ro} ${x+t/2} ${y+t/2})"/>`; }).join('')
+    + (fleurs ? [[84,84],[158,108],[238,120],[70,170]].map(([x,y]) => `<use href="#b" x="${x}" y="${y}" width="32" height="58"/>`).join('') : '');
+  const pts = Array.from({length: chute === 'feuille' ? 5 : 26}, (_,i) => [(i*83)%270+52, (i*47)%190+36, i]);
+  $('#astre').innerHTML = (soleil ? `<circle cx="268" cy="78" r="${soleil*13+10}" fill="#fff" opacity=".45"/><circle cx="268" cy="78" r="${soleil*6+12}" fill="#fff3b0"/>` : '')
+    + (chute === 'neige' ? '<path d="M48 326V268q60-22 130 2t146-8v64Z" fill="#fff"/>' : '');
+  $('#feuilles').innerHTML += chute === 'neige' ? '<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M44 55C110 47 168 61 230 99M100 62c12 16 20 28 25 42M170 67c24 0 46-7 68-22" stroke-width="4"/><path d="M144 249l40-33 40 33M212 233l36-29 36 29M272 253l30-23 30 23" stroke-width="8" stroke-linejoin="round"/></g>' : '';
+  if (chute) $('#feuilles').innerHTML += pts.map(([x,y,i]) => `<g class="tombe" style="animation-delay:${-(i*1.7%7)}s">` + (chute === 'neige' ? `<circle cx="${x}" cy="${y*.6}" r="${i%3+1.8}" fill="#fff"/>` : chute === 'pluie' ? `<path d="M${x} ${y*.6}l-5 20" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>` : `<use href="#f" x="${x}" y="${y*.5}" width="26" height="28" color="${FEU[i%4]}" transform="rotate(${i*67} ${x+13} ${y*.5+14})"/>`) + '</g>').join('');
+  const l = L(), loc = l ? 'en-GB' : 'fr-FR', n = new Date(), d = vu === n.getMonth() ? n : new Date(n.getFullYear() + (vu < n.getMonth() ? 1 : 0), vu, 1), f = o => d.toLocaleDateString(loc, o);
+  $('#mois').textContent = f({month:'long'}); $('#jour').textContent = d.getDate(); $('#sem').textContent = f({weekday:'long'});
+  $('#bulle').textContent = l ? q[1] : q[0];
+  $('#cal').title = l ? 'Turn the page' : 'Tourner la page';
+  $('#cal').setAttribute('aria-label', l ? `Calendar, ${f({month:'long'})}. Show the next month` : `Calendrier, ${f({month:'long'})}. Voir le mois suivant`);
+}
+$('#cal').onclick = () => { vu = (vu + 1) % 12; saison(); const p = $('#page'); p.classList.remove('tourne'); void p.getBoundingClientRect(); p.classList.add('tourne'); };
 $('#trous').innerHTML = Array.from({length:10}, (_,i) => { const a = (i*30-150)*Math.PI/180; return `<circle cx="${476+28.5*Math.cos(a)}" cy="${468+28.5*Math.sin(a)}" r="5.6"/>`; }).join('');
 
 // Appel : n = texte dit par la voix, r = réponses possibles, f = fin [statut, classe, note de l'agent]
@@ -299,8 +347,8 @@ function appel(){
 }
 document.addEventListener('langue', () => {
   const en = L();
-  const loc = en ? 'en-GB' : 'fr-FR', d = new Date(), f = o => d.toLocaleDateString(loc, o);
-  $('#mois').textContent = f({month:'long'}); $('#jour').textContent = d.getDate(); $('#sem').textContent = f({weekday:'long'});
+  const loc = en ? 'en-GB' : 'fr-FR', d = new Date();
+  saison();
   $('#mois12').innerHTML = Array.from({length:12}, (_,i) => `<span${i === d.getMonth() ? ' class="now"' : ''}>${new Date(2026,i,1).toLocaleDateString(loc,{month:'narrow'})}</span>`).join('');
   const c = $('#contact'); c.replaceChildren();
   const a = el('a','btn',MAIL); a.href = 'mailto:' + MAIL;
