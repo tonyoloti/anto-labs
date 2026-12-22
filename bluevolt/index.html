@@ -1,815 +1,324 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bluevolt Technology, AI engineering studio</title>
-<meta name="description" content="Bluevolt Technology is an independent AI engineering studio: agents, RAG, MCP servers, LLM evaluation and security, small specialised models.">
-<meta property="og:title" content="Bluevolt Technology">
-<meta property="og:description" content="Independent AI engineering studio. France.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bluevolt.fr/">
-<link rel="canonical" href="https://bluevolt.fr/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0c12'/><path d='M19.5 6.5 9 16.5h14L12.5 26' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/><circle cx='19.5' cy='6.5' r='3.6' fill='%230a0c12' stroke='%23fff' stroke-width='2.4'/><circle cx='12.5' cy='26' r='4.4' fill='%232f6bff'/></svg>">
-<!--
-  Site de la société, en HTML statique sans étape de build. Tout est dans ce
-  fichier : style, textes (français et anglais) et script.
-  Publié par Cloudflare Pages depuis le dossier `bluevolt/`.
-  Les textes existent en deux versions : lang="fr" et lang="en". Pour modifier
-  une phrase, la changer dans les deux langues.
--->
-<script>
-/* Langue : choix précédent, sinon celle du navigateur. Fait ici pour éviter un flash. */
-(function(){var l;try{l=localStorage.getItem('bv-lang')}catch(e){}
-if(l!=='fr'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';
-document.documentElement.lang=l;document.documentElement.classList.add('js')})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilleul, appels des CCAS</title>
+<meta property="og:title" content="Tilleul, des nouvelles de chacun, toute l’année">
+<meta property="og:description" content="Une voix IA téléphone aux personnes inscrites au registre communal et prévient le CCAS dès que quelque chose cloche.">
+<meta name="description" content="Tilleul appelle les personnes inscrites au registre communal, prend de leurs nouvelles et prévient le CCAS dès que quelque chose cloche.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23e4e97f%22/%3E%3Cg%20transform%3D%22translate%284%201.500%29%20scale%28.82%29%22%3E%3Cpath%20d%3D%22M6%201C16%206%2019%2020%2012%2034%202%2026-1%2010%206%201Z%22%20fill%3D%22%234f7f35%22/%3E%3Cpath%20d%3D%22M11%2013c6%202%209%205%2011%209M17%2016c5%200%207%201%209%204%22%20fill%3D%22none%22%20stroke%3D%22%232b2459%22%20stroke-width%3D%222.200%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2225%22%20r%3D%223.600%22%20fill%3D%22%232b2459%22/%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2222%22%20r%3D%223%22%20fill%3D%22%232b2459%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{
-  color-scheme:light;
-  --bg:#f8f9fb;--ink:#0a0c12;--mute:#666b78;--line:#e2e4ea;--card:#fff;
-  --dark:#0a0c12;--dmute:#9aa0b0;--dline:#242733;--acc:#2f6bff;--acc2:#8fb0ff;
-  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'Geist Mono',ui-monospace,Consolas,monospace;
-  --serif:'Instrument Serif',Georgia,serif;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--encre:#2b2459;--encre2:#4a4287;--tilleul:#e4e97f;--pale:#f4f6cf;--feuille:#4f7f35;--rouge:#d63a2a;--gris:#5d5880;--trait:#d9d7e6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
-html[lang=fr] [lang=en],html[lang=en] [lang=fr]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1.02}
-h2{font-size:clamp(34px,4.6vw,64px)}
-h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
-h1 i,h2 i{font:italic 400 1.06em/1 var(--serif);letter-spacing:-.02em}
-p{margin:0 0 1em}
-a{color:inherit}
-::selection{background:var(--acc);color:#fff}
-:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;color:#000;padding:10px 14px;border-radius:8px}
-.skip:focus{left:8px}
-.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
-section{padding:clamp(80px,11vw,150px) 0}
-.dark{background:var(--dark);color:#f3f4f7}
-.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--mute);max-width:56ch;margin:22px 0 0}
-.dark .lead{color:var(--dmute)}
-.eye{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--mute);margin:0 0 22px}
-.eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.dark .eye{color:var(--dmute)}
-
-/* boutons */
-.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:500 15.5px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
-.btn:active{transform:scale(.97)}
-.btn .ar{display:inline-block;transition:transform .3s var(--ease)}
-.btn:hover .ar{transform:translateX(4px)}
-.btn.a{background:var(--acc);color:#fff}
-.btn.a:hover{background:#4a80ff}
-.btn.o{border-color:var(--line);background:transparent;color:inherit}
-.btn.o:hover{border-color:currentColor}
-.dark .btn.o,.nav .btn.o{border-color:#3a3e4c}
-.dark .btn.o:hover{border-color:#fff}
-.btn.sm{height:40px;padding:0 18px;font-size:14.5px}
-
-/* navigation flottante */
-.nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1400px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(12,14,20,.74);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.1);color:#fff;transition:translate .45s var(--ease)}
-.nav.hide{translate:-50% -90px}
-.logo{display:flex;align-items:center;gap:10px;font:600 18px var(--sans);letter-spacing:-.03em;text-decoration:none;margin-right:auto}
-.nav nav{display:flex;gap:2px}
-.nav nav a{padding:8px 13px;border-radius:999px;font-size:14.5px;text-decoration:none;color:#c6cad6;transition:color .2s,background .2s}
-.nav nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.lang{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:0;background:none;color:#737a8c;font:500 12.5px var(--mono);cursor:pointer}
-.lang b{font-weight:500}
-html[lang=fr] .lang .f,html[lang=en] .lang .e{color:#fff}
-#menu{display:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:18px}
-@media(max-width:940px){
-  .nav nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;padding:10px;border-radius:22px;background:rgba(12,14,20,.97);border:1px solid rgba(255,255,255,.1)}
-  .nav nav.open{display:flex}
-  .nav nav a{padding:13px 14px;font-size:16px}
-  #menu{display:block}
-  .nav>.btn{display:none}
-}
-
-/* hero */
-.hero{position:relative;min-height:100svh;padding:110px 0 0;display:flex;flex-direction:column;overflow:hidden}
-#circuit{position:absolute;inset:0 0 auto 0;width:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.34) 38%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.34) 38%,#000 60%)}
-.hero .wrap{position:relative;z-index:1;flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
-h1{font-size:clamp(40px,4.6vw,86px);line-height:.94;letter-spacing:-.05em}
-.ln{display:block;clip-path:inset(0 -100vw);padding-bottom:.14em;margin-bottom:-.14em}
-.ln>span{display:block;white-space:nowrap}
-.js .ln>span{transform:translateY(110%);animation:up 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.1s)}
-@keyframes up{to{transform:none}}
-.js .fade{opacity:0;animation:fade 1s var(--ease) forwards;animation-delay:calc(.5s + var(--i,0)*.12s)}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:38px 0 0;padding:0;list-style:none;font:13px var(--mono);color:var(--dmute)}
-.facts li::before{content:"+ ";color:var(--acc2)}
-#chipbox{height:clamp(300px,48vh,480px)}
-.hud{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font:12.5px var(--mono);color:var(--dmute)}
-.hud b{font-weight:500;color:#f3f4f7;display:inline-block;min-width:4ch;text-align:right}
-.hint{flex-basis:100%;text-align:center;color:#6b7182}
-@media(hover:none){.hint,.hud .xy{display:none}}
-.tape{position:relative;z-index:1;margin-top:40px;border-top:1px solid var(--dline);overflow:hidden;background:var(--dark);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.tape ul{display:flex;width:max-content;margin:0;padding:22px 0;list-style:none;animation:tape 50s linear infinite}
-.tape li{display:flex;align-items:center;gap:44px;padding-right:44px;font-size:18px;color:#c6cad6;white-space:nowrap}
-.tape li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
-@keyframes tape{to{transform:translateX(-50%)}}
-@media(max-width:900px){
-  .hero{padding-top:120px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);align-content:center;gap:0}
-  .ln>span{white-space:normal}
-  .stage{display:none}
-  #circuit{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.6));mask-image:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.6))}
-}
-
-/* cartes à halo */
-.sp{position:relative;overflow:hidden}
-.sp::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(47,107,255,.1),transparent 65%);opacity:0;transition:opacity .4s}
-.sp:hover::after{opacity:1}
-
-/* expertises */
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:60px}
-.bx{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;min-height:360px;transition:border-color .3s,transform .5s var(--ease)}
-.bx:hover{border-color:#c9cdd8;transform:translateY(-4px)}
-.b3{grid-column:span 3}.b2{grid-column:span 2}
-.bx p{color:var(--mute);margin:10px 0 0;font-size:15.5px;max-width:46ch}
-.vis{height:236px;margin-bottom:26px;position:relative;border-radius:18px;overflow:hidden;background:#f0f2f6}
-.vis.dk{background:var(--dark)}
-.chat{display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
-.bub{width:fit-content;max-width:88%;padding:10px 15px;border-radius:18px;font-size:14px;line-height:1.45;margin-top:8px}
-.bub.me{background:var(--ink);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
-.bub.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
-.bub em{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:6px;background:#e9efff;color:#1d4ed8;font:500 11.5px var(--mono);font-style:normal}
-.js .rv .bub{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease)}
-.js .rv.in .bub{opacity:1;transform:none}
-.js .rv.in .bub.bot{transition-delay:.7s}
-.ed{display:flex;flex-direction:column;font:13px/1.8 var(--mono);color:#e6e8ee}
-.ed .eh{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--dline);font-size:12px;color:var(--dmute)}
-.ed .eh u{width:9px;height:9px;border-radius:50%;background:#333744}
-.ed .eh span{margin-left:8px}
-.ed pre{flex:1;margin:0;padding:14px 18px;font:inherit;white-space:pre;overflow:hidden}
-.ed .k{color:var(--acc2)}
-.ed .res{padding:10px 18px;border-top:1px solid var(--dline);font-size:12.5px}
-.ed .res b{color:var(--acc2);font-weight:500;margin-right:8px}
-.bars{display:flex;align-items:flex-end;gap:14px;padding:24px 22px 0}
-.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
-.bars i{display:block;height:var(--h);border-radius:8px 8px 0 0;background:#d4d8e2;transform-origin:bottom;transition:transform 1.1s var(--ease) calc(var(--i)*90ms)}
-.bars .best i{background:var(--acc)}
-.js .rv:not(.in) .bars i{transform:scaleY(0)}
-.bars span{font:12px var(--mono);color:var(--mute);text-align:center;padding-bottom:14px}
-.lst{display:flex;flex-direction:column;justify-content:center;padding:10px 20px;font-size:14px;color:#e6e8ee}
-.lst div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--dline)}
-.lst div:last-child{border:0}
-.lst em{font:500 12px/1.9 var(--mono);font-style:normal;color:var(--acc2)}
-.io{display:flex;flex-direction:column}
-.io pre{margin:0;padding:14px 16px;font:12.5px/1.65 var(--mono);white-space:pre-wrap;overflow:hidden}
-.io .in{color:#3b4050;flex:1}
-.io .out{background:var(--dark);color:#d5d9e3}
-.io .out b{font-weight:400;color:var(--acc2)}
-@media(max-width:860px){.b3,.b2{grid-column:span 6}.bx{min-height:0}}
-
-/* méthode */
-.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
-.feat>div:first-child{position:sticky;top:110px}
-.tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before,.tl::after{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:var(--dline)}
-.tl::after{background:var(--acc);transform-origin:top;transform:scaleY(var(--p,0))}
-.tl li{position:relative;padding:0 0 46px 50px}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;z-index:1;left:3px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--dark);border:1.5px solid #4a4f60;transition:background .4s,border-color .4s}
-.tl li.in::before{background:var(--acc);border-color:var(--acc)}
-.tl em{font:12.5px var(--mono);font-style:normal;color:var(--dmute)}
-.tl h3{font-size:24px;margin:6px 0 8px}
-.tl p{color:var(--dmute);margin:0;max-width:44ch}
-@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.feat>div:first-child{position:static}}
-
-/* réalisations */
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:16px;padding:clamp(24px,4vw,52px);background:var(--card);border:1px solid var(--line);border-radius:30px}
-.case:first-of-type{margin-top:56px}
-.case .k{font:500 13px var(--mono);color:var(--mute);margin-bottom:16px}
-.case .k b{font-weight:500;color:var(--acc);margin-right:12px}
-.case h3{font-size:clamp(28px,2.8vw,38px);letter-spacing:-.035em;margin-bottom:14px}
-.case p{color:var(--mute);max-width:52ch}
-.spec{margin:22px 0 0;border-top:1px solid var(--line);font-size:14.5px}
-.spec div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.spec dt{font:13px/1.8 var(--mono);color:var(--mute)}
-.spec dd{margin:0}
-.art{border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
-.art .bar{padding:11px 18px;border-bottom:1px solid var(--line);font:12.5px var(--mono);color:var(--mute);background:var(--card)}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{text-align:left;font:12px var(--mono);color:var(--mute);font-weight:400;padding:10px 18px;border-bottom:1px solid var(--line)}
-.tbl td{padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:#2b2f3b}
-.tbl tr:last-child td{border-bottom:0}
-.tbl code,.tbl .c{font:12.5px var(--mono);color:var(--ink);white-space:nowrap}
-.tbl .c{color:var(--mute)}
-.flow{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:16px;list-style:none;border-bottom:1px solid var(--line);counter-reset:f}
-.flow li{counter-increment:f;flex:1 1 104px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13.5px;line-height:1.35}
-.flow li::before{content:"0" counter(f);display:block;font:11.5px var(--mono);color:var(--acc);margin-bottom:4px}
-.code{margin:0;padding:16px 18px;font:12.5px/1.7 var(--mono);color:#2b2f3b;white-space:pre-wrap;overflow-wrap:anywhere}
-.code.out{background:var(--dark);color:#d5d9e3}
-.code.out b{font-weight:400;color:var(--acc2)}
-@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.tbl .hide{display:none}}
-
-/* FAQ */
-.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
-.two>div:first-child{position:sticky;top:110px}
-:root{interpolate-size:allow-keywords}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:19px;font-weight:500;letter-spacing:-.015em;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:300 28px/1 var(--sans);color:var(--mute);transition:transform .4s var(--ease),color .3s}
-details[open] summary::after{transform:rotate(45deg);color:var(--acc)}
-details::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
-details[open]::details-content{block-size:auto}
-details p{margin:0;padding:0 0 26px;color:var(--mute);max-width:58ch}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two>div:first-child{position:static}}
-
-/* contact */
-.mail{display:inline-block;margin-top:36px;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid #3a3e4c;padding-bottom:6px;transition:border-color .25s;overflow-wrap:anywhere}
-.mail:hover{border-color:#fff}
-.legal{margin:0;border-top:1px solid var(--dline);font-size:15px}
-.legal div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--dline)}
-.legal dt{font:13px/1.8 var(--mono);color:var(--dmute)}
-.legal dd{margin:0}
-
-/* pied de page */
-footer{background:var(--dark);color:var(--dmute);padding:56px 0 0;overflow:hidden;font-size:14.5px;border-top:1px solid var(--dline)}
-footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-footer a{text-decoration:none}
-footer a:hover{color:#fff}
-.mark{font:600 clamp(96px,23vw,360px)/.74 var(--sans);letter-spacing:-.07em;color:#12151d;margin:40px 0 -.06em -.04em;user-select:none}
-
-/* apparition au défilement */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .js .rv,.js .rv .bub{opacity:1;transform:none}
-}
-@media print{.js .rv{opacity:1!important;transform:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--encre);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}.in{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,20px)}.note{font-size:14.5px;color:var(--gris)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:6px;border:2px solid var(--encre);background:var(--encre);color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn.b{background:transparent;color:var(--encre)}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 
-<header class="nav" id="navbar">
-  <a class="logo" href="#top" aria-label="Bluevolt Technology">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M16 5 7.5 13.5h11L10 21" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="5" r="3.2" fill="#0c0e14" stroke="#fff" stroke-width="2"/><circle cx="10" cy="21" r="4" fill="#2f6bff"/></svg>
-    Bluevolt
-  </a>
-  <nav id="links" aria-label="Navigation">
-    <a href="#expertises"><span lang="fr">Expertises</span><span lang="en">Expertise</span></a>
-    <a href="#methode"><span lang="fr">Méthode</span><span lang="en">Method</span></a>
-    <a href="#realisations"><span lang="fr">Réalisations</span><span lang="en">Work</span></a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button class="lang" id="lang" type="button" aria-label="Changer de langue / Switch language"><b class="f">FR</b>/<b class="e">EN</b></button>
-  <a class="btn a sm" href="mailto:contact@bluevolt.fr"><span lang="fr">Parler d'un projet</span><span lang="en">Discuss a project</span></a>
-  <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">&#9776;</button>
-</header>
-
-<main id="main">
-<section class="hero dark" id="top">
-  <canvas id="circuit" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div>
-      <h1 lang="fr">
-        <span class="ln"><span style="--i:0">De l'IA fiable,</span></span>
-        <span class="ln"><span style="--i:1"><i>mesures à l'appui.</i></span></span>
-      </h1>
-      <h1 lang="en">
-        <span class="ln"><span style="--i:0">Reliable AI,</span></span>
-        <span class="ln"><span style="--i:1"><i>backed by numbers.</i></span></span>
-      </h1>
-      <p class="lead fade" lang="fr">Bluevolt Technology est un studio indépendant d'ingénierie IA. Nous concevons des agents, des systèmes RAG et des serveurs MCP, puis nous les évaluons et les attaquons avant leur mise en production.</p>
-      <p class="lead fade" lang="en">Bluevolt Technology is an independent AI engineering studio. We design agents, RAG systems and MCP servers, then evaluate and attack them before they reach production.</p>
-      <div class="cta fade" style="--i:1">
-        <a class="btn a" href="mailto:contact@bluevolt.fr"><span lang="fr">Parler d'un projet</span><span lang="en">Discuss a project</span> <span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="btn o" href="#expertises"><span lang="fr">Voir les expertises</span><span lang="en">See our expertise</span></a>
-      </div>
-      <ul class="facts fade" style="--i:2" lang="fr"><li>Agents et MCP</li><li>RAG évalué</li><li>Sécurité des LLM</li></ul>
-      <ul class="facts fade" style="--i:2" lang="en"><li>Agents and MCP</li><li>Evaluated RAG</li><li>LLM security</li></ul>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div id="chipbox"></div>
-      <div class="hud">
-        <span><span lang="fr">impulsions</span><span lang="en">pulses</span> <b id="hp">0</b></span><span><span lang="fr">charge</span><span lang="en">charge</span> <b id="hc">0</b></span><span class="xy">x <b id="hx">0</b></span><span class="xy">y <b id="hy">0</b></span>
-        <span class="hint"><span lang="fr">Bouge la souris pour envoyer des impulsions vers la puce</span><span lang="en">Move the mouse to send pulses to the chip</span></span>
-      </div>
-    </div>
+<style>
+.hero{background:var(--tilleul);padding:0 max(5vw,18px)}
+nav{display:flex;align-items:center;gap:26px;padding:18px 0;flex-wrap:wrap}
+nav .logo{display:flex;align-items:center;gap:8px;font:400 25px/1 "Young Serif",Georgia,serif;text-decoration:none;margin-right:auto}
+nav a:not(.logo){text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}nav a:not(.logo):hover{text-decoration:underline}
+#lang{min-height:44px;padding:8px 16px;font-size:16px}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,60px);align-items:end}
+.hero .t{padding:clamp(20px,4vw,56px) 0 clamp(48px,7vw,104px);align-self:center}
+.hero .lead{margin:22px 0 28px}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.scene{display:block;width:100%;height:auto;max-height:640px}
+#tel{cursor:pointer}#tel .combi{transform-origin:480px 400px;animation:sonne 2.4s 1s 5}
+@keyframes sonne{0%,40%,100%{transform:none}4%,12%,20%,28%{transform:rotate(-2.4deg) translateY(-3px)}8%,16%,24%,32%{transform:rotate(2.4deg) translateY(-3px)}}
+@media(max-width:860px){.hero .g{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding-bottom:28px}nav .l{display:none}}
+</style>
+<header class="hero"><div class="in">
+<nav aria-label="Navigation principale">
+  <a class="logo" href="#haut" id="haut"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M6 1C16 6 19 20 12 34 2 26-1 10 6 1Z" fill="#4f7f35"/><path d="M8 5c3 8 4 16 4 25" fill="none" stroke="#e4e97f" stroke-width="1.4"/><path d="M11 13c6 2 9 5 11 9M17 16c5 0 7 1 9 4" fill="none" stroke="#2b2459" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="25" r="3.2" fill="#2b2459"/><circle cx="27" cy="22" r="2.6" fill="#2b2459"/></svg>Tilleul</a>
+  <a class="l" href="#demo" data-en="Demo">Démonstration</a>
+  <a class="l" href="#annee" data-en="All year round">Toute l’année</a>
+  <a class="l" href="#techno" data-en="Technology">Technologie</a>
+  <a class="l" href="#pilote" data-en="Pilot">Pilote</a>
+  <button class="btn b" id="lang" type="button">English</button>
+</nav>
+<div class="g">
+  <div class="t">
+    <h1 data-en="Checking in on everyone, all year round">Des nouvelles de chacun, toute l’année</h1>
+    <p class="lead" data-en="Tilleul phones the older and disabled residents listed on a French town’s care register. An AI voice asks how they are. The moment something is wrong, a member of the town’s social care team takes over.">Tilleul téléphone aux personnes âgées ou handicapées inscrites au registre de votre commune. Une voix IA prend de leurs nouvelles. Dès que quelque chose cloche, un agent du CCAS prend le relais.</p>
+    <div class="acts"><a class="btn" href="#demo" data-en="Answer the phone">Décrocher le téléphone</a><a class="btn b" href="#pilote" data-en="See the pilot">Voir le pilote</a></div>
   </div>
-  <div class="tape" aria-hidden="true">
-    <ul id="tape"><li>Agents</li><li>RAG</li><li>MCP</li><li>LLM</li><li>Red-teaming</li><li>Fine-tuning</li><li>LoRA</li><li>Embeddings</li><li>Reranking</li><li>Python</li><li>TypeScript</li><li>n8n</li></ul>
+  <svg class="scene" viewBox="0 0 640 520" role="img" aria-label="Un téléphone rouge sonne sur un buffet, près d’une fenêtre qui donne sur un tilleul">
+    <defs>
+      <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#eef6ea"/></linearGradient>
+      <clipPath id="vitre"><rect x="48" y="30" width="276" height="296"/></clipPath>
+      <symbol id="f" viewBox="-32 -14 64 72" overflow="visible"><path d="M0 0C-14-15-31-5-27 14-23 31-7 39 2 55 8 38 26 32 28 12 30-6 12-14 0 0Z" fill="currentColor"/><path d="M0 2C1 20 2 36 2 50M1 18l-14-6M1 18l14-7M2 30l-10-5M2 30l11-6" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none"/></symbol>
+      <symbol id="b" viewBox="-12 0 40 76" overflow="visible"><path d="M0 0C11 12 12 42 2 64-9 42-9 12 0 0Z" fill="#eef0a8"/><path d="M1 26C8 36 14 44 16 54M10 41c-3 5-4 9-4 14" stroke="#7d8f3a" stroke-width="1.8" fill="none"/><circle cx="17" cy="58" r="5" fill="#a8b843"/><circle cx="6" cy="59" r="5" fill="#96a838"/></symbol>
+    </defs>
+    <path d="M352 96 640 214V430L352 344Z" fill="#eff2a8"/>
+    <rect x="44" y="26" width="300" height="322" rx="3" fill="#c9cf5e"/>
+    <rect x="34" y="16" width="304" height="324" rx="3" fill="#fff"/>
+    <g clip-path="url(#vitre)">
+      <rect x="48" y="30" width="276" height="296" fill="url(#ciel)"/>
+      <path d="M150 326V252l34-28 34 28v-16l30-24 30 24v18l24-18 24 20v96Z" fill="#c4c0de"/><path d="M144 254l40-33 40 33M212 238l36-29 36 29M272 258l30-23 30 23" fill="none" stroke="#a49fca" stroke-width="7"/>
+      <path d="M40 60C110 52 170 66 238 108M96 58c20 26 30 46 34 78M168 72c26 0 50-8 74-24M60 58c-4 40 2 70 10 108" fill="none" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round"/>
+      <g id="feuilles"></g>
+      <path d="M48 214H324V318q-11.5 10-23 0t-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0-23 0Z" fill="#fff" fill-opacity=".86"/>
+      <g fill="#dfe3ee"><circle cx="71" cy="296" r="4"/><circle cx="94" cy="296" r="4"/><circle cx="117" cy="296" r="4"/><circle cx="140" cy="296" r="4"/><circle cx="163" cy="296" r="4"/><circle cx="209" cy="296" r="4"/><circle cx="232" cy="296" r="4"/><circle cx="255" cy="296" r="4"/><circle cx="278" cy="296" r="4"/><circle cx="301" cy="296" r="4"/></g>
+      <path d="M90 214v88M136 214v88M232 214v88M280 214v88" stroke="#e8ebf2" stroke-width="5"/>
+      <path d="M44 214H328" stroke="#b98b3c" stroke-width="5"/>
+    </g>
+    <path d="M186 30V326M48 160H324" stroke="#fff" stroke-width="12"/><path d="M193 30V326M48 167H324" stroke="#dcdff0" stroke-width="2"/>
+    <rect x="18" y="336" width="336" height="16" rx="3" fill="#fff"/><rect x="18" y="352" width="336" height="7" fill="#c9cf5e"/>
+    <path d="M430 66 490 26 550 66" fill="none" stroke="#2b2459" stroke-width="2"/><circle cx="490" cy="26" r="4" fill="#2b2459"/>
+    <rect x="426" y="72" width="144" height="188" fill="#c9cf5e"/><rect x="418" y="64" width="144" height="188" rx="2" fill="#fff"/><rect x="418" y="64" width="144" height="54" fill="#4a4287"/>
+    <use href="#f" x="430" y="70" width="38" height="42" color="#8fb650"/><use href="#f" x="468" y="74" width="34" height="38" color="#c3d85f"/><use href="#b" x="512" y="70" width="26" height="46"/>
+    <g text-anchor="middle" fill="#2b2459"><text id="mois" x="490" y="144" font-family="Hanken Grotesk,sans-serif" font-size="18" font-weight="600">décembre</text><text id="jour" x="490" y="210" font-family="Young Serif,Georgia,serif" font-size="68" fill="#d63a2a">22</text><text id="sem" x="490" y="237" font-family="Hanken Grotesk,sans-serif" font-size="17">mardi</text></g>
+    <path d="M196 478c0 26 12 38 34 38s34-12 34-38Z" fill="#fff"/><path d="M248 478c0 24-6 36-18 38 22 0 34-12 34-38Z" fill="#dcdff0"/><path d="M263 484c22-4 22 22-5 22" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="230" cy="478" rx="34" ry="6" fill="#d3bd4a"/><ellipse cx="230" cy="517" rx="50" ry="5" fill="#fff"/>
+    <g id="tel">
+      <path d="M368 398c-34 4-34 22-4 20-34 4-34 22-2 20-34 4-34 22-2 20-32 4-32 22 0 20-28 4-24 24 16 22" fill="none" stroke="#a62b1e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M368 520 390 428q4-18 24-18H546q20 0 24 18L592 520Z" fill="#d63a2a"/><path d="M536 410h10q20 0 24 18L592 520H556Z" fill="#a62b1e"/><path d="M394 430q4-14 20-14H540" fill="none" stroke="#ef7868" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="476" cy="468" r="42" fill="#f7f4e2"/><circle cx="476" cy="468" r="15" fill="#d63a2a"/><g id="trous" fill="#2b2459"></g><path d="M508 490l10 8" stroke="#8a86a8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M428 400v12M526 400v12" stroke="#a62b1e" stroke-width="14"/>
+      <g class="combi"><path d="M376 388Q382 356 424 354H532Q574 356 580 388" fill="none" stroke="#d63a2a" stroke-width="26"/><path d="M388 360Q402 346 426 345H530" fill="none" stroke="#ef7868" stroke-width="4" stroke-linecap="round"/><rect x="348" y="376" width="60" height="28" rx="11" fill="#d63a2a"/><rect x="548" y="376" width="60" height="28" rx="11" fill="#c13324"/><path d="M352 398h52M552 398h52" stroke="#a62b1e" stroke-width="5" stroke-linecap="round"/></g>
+    </g>
+  </svg>
+</div></div></header>
+
+<style>
+#demo{background:var(--encre);color:#f6f5e4;border-top:14px solid var(--encre2);padding-top:clamp(40px,5vw,68px)}
+#demo .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);margin-top:32px;align-items:start}
+#demo .note{color:#c9c5e4}#demo h3{font-size:17px;margin-bottom:14px}
+#fil{display:grid;gap:12px;align-content:start}
+#fil p{margin:0;padding:13px 17px;border-radius:4px 16px 16px 16px;background:var(--encre2);max-width:92%}
+#fil p.m{background:var(--tilleul);color:var(--encre);border-radius:16px 4px 16px 16px;justify-self:end}
+#fil p.s{background:none;padding:2px 0;color:#c9c5e4;font-size:15.5px;max-width:none}
+#rep{display:grid;gap:10px;margin-top:20px}#rep .q{margin:0;font-weight:700}
+#rep button{min-height:48px;padding:11px 17px;text-align:left;border:2px solid var(--tilleul);border-radius:6px;background:transparent;color:#f6f5e4;font-family:inherit;font-size:17px;font-weight:500;line-height:1.35;cursor:pointer}
+#rep button:hover{background:var(--tilleul);color:var(--encre)}
+.ecran{background:#fff;color:var(--encre);border-radius:10px;padding:20px 22px 8px}
+.ecran .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:14px 0;border-top:1px solid var(--trait)}
+.ecran b{font-weight:700}.ecran .d{grid-column:1/-1;font-size:15.5px;color:var(--gris)}
+.st{font-size:14.5px;font-weight:700;padding:3px 10px;border-radius:4px;align-self:start;background:var(--pale)}
+.st.u{background:var(--rouge);color:#fff}.st.a{background:#e6e4f3}.st.c{background:var(--encre2);color:#fff}
+.ecran .moi{margin:0 -22px;padding:16px 22px;background:var(--pale)}.ecran .moi .d{color:var(--encre)}
+@media(max-width:860px){#demo .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="demo" class="band"><div class="in">
+  <h2 data-en="You are Mrs Perrin, aged 82. The town hall is calling.">Vous êtes Mme Perrin, 82 ans. La mairie vous appelle.</h2>
+  <p class="lead" style="margin-top:16px" data-en="Pick an answer and watch what the care team sees at the same moment.">Choisissez une réponse et regardez ce que l’agent du CCAS voit au même moment.</p>
+  <div class="g">
+    <div><h3 data-en="On the phone">Au téléphone</h3><div id="fil" aria-live="polite"></div><div id="rep"></div></div>
+    <div><div class="ecran"><h3 data-en="On the care team’s screen">Sur l’écran du CCAS</h3><div id="liste"></div></div>
+    <p class="note" style="margin-top:14px" data-en="Written demo. The town and the people are fictional.">Démonstration écrite. La commune et les personnes sont fictives.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="expertises">
-  <div class="wrap">
-    <p class="eye rv">Expertises</p>
-    <h2 class="rv" lang="fr">Cinq expertises,<br><i>une</i> même exigence.</h2>
-    <h2 class="rv" lang="en">Five areas,<br><i>one</i> standard.</h2>
-    <p class="lead rv" lang="fr">De l'idée à la mise en production, avec un seul interlocuteur qui conçoit et qui code.</p>
-    <p class="lead rv" lang="en">From first idea to production, with a single point of contact who both designs and builds.</p>
-
-    <div class="bento">
-      <article class="bx b3 sp rv">
-        <div class="vis dk ed">
-          <div class="eh"><u></u><u></u><u></u><span>registre-mcp</span></div>
-<pre><span class="k">&rarr; fiche_entreprise</span>("944798545")
-BLUEVOLT TECHNOLOGY · SIREN 944798545
-Statut : active · SAS
-Établissements ouverts : 1</pre>
-          <div class="res"><b>&#10003;</b>source : SIRENE</div>
-        </div>
-        <h3 lang="fr">Agents et serveurs MCP</h3><h3 lang="en">Agents and MCP servers</h3>
-        <p lang="fr">Brancher un assistant IA sur vos données et vos outils. Des outils pensés pour un LLM : réponses compactes, paramètres simples, erreurs que le modèle sait corriger seul.</p>
-        <p lang="en">Connect an AI assistant to your data and tools. Tools designed for an LLM: compact answers, simple parameters, errors the model can fix on its own.</p>
-      </article>
-      <article class="bx b3 sp rv" style="--i:1">
-        <div class="vis chat">
-          <div class="bub me"><span lang="fr">Combien de temps pour me rétracter après un achat en ligne ?</span><span lang="en">How long do I have to withdraw from an online purchase?</span></div>
-          <div class="bub bot"><span lang="fr">Quatorze jours.</span><span lang="en">Fourteen days.</span><br><em>Code de la consommation, art. L221-18</em></div>
-        </div>
-        <h3 lang="fr">RAG et recherche documentaire</h3><h3 lang="en">RAG and document search</h3>
-        <p lang="fr">Un assistant qui répond en citant ses sources. Découpage, recherche, reranking : chaque choix est comparé avec des chiffres avant la mise en production.</p>
-        <p lang="en">An assistant that answers and cites its sources. Chunking, retrieval, reranking: every choice is compared with numbers before going live.</p>
-      </article>
-      <article class="bx b2 sp rv">
-        <div class="vis bars">
-          <div style="--h:46%;--i:0"><i></i><span>Config A</span></div>
-          <div style="--h:62%;--i:1"><i></i><span>Config B</span></div>
-          <div class="best" style="--h:84%;--i:2"><i></i><span>Config C</span></div>
-          <div style="--h:70%;--i:3"><i></i><span>Config D</span></div>
-        </div>
-        <h3 lang="fr">Évaluation</h3><h3 lang="en">Evaluation</h3>
-        <p lang="fr">Un banc d'évaluation par système : qualité des réponses, coût par requête, latence. On retient la configuration que les chiffres désignent.</p>
-        <p lang="en">An evaluation bench for each system: answer quality, cost per request, latency. We keep the configuration the numbers point to.</p>
-      </article>
-      <article class="bx b2 sp rv" style="--i:1">
-        <div class="vis dk lst">
-          <div><span lang="fr">Injection de prompt</span><span lang="en">Prompt injection</span><em>LLM01</em></div>
-          <div><span lang="fr">Fuite de données</span><span lang="en">Data leak</span><em>LLM02</em></div>
-          <div><span lang="fr">Fuite du prompt système</span><span lang="en">System prompt leak</span><em>LLM07</em></div>
-          <div><span lang="fr">Hallucination provoquée</span><span lang="en">Induced hallucination</span><em>LLM09</em></div>
-        </div>
-        <h3 lang="fr">Sécurité des LLM</h3><h3 lang="en">LLM security</h3>
-        <p lang="fr">Red-teaming d'un chatbot ou d'un agent, aligné sur l'OWASP Top 10 for LLM Applications. On attaque, on mesure, on corrige, on revérifie.</p>
-        <p lang="en">Red-teaming for a chatbot or an agent, aligned with the OWASP Top 10 for LLM Applications. Attack, measure, fix, verify again.</p>
-      </article>
-      <article class="bx b2 sp rv" style="--i:2">
-        <div class="vis io">
-<pre class="in">« Jugement d'ouverture d'une procédure de redressement judiciaire. Société XYZ, RCS Versailles 123 456 789... »</pre>
-<pre class="out">{ <b>"type_annonce"</b>: "procedure_collective",
-  <b>"siren"</b>: "123456789" }</pre>
-        </div>
-        <h3 lang="fr">Petits modèles spécialisés</h3><h3 lang="en">Small specialised models</h3>
-        <p lang="fr">Fine-tuning (LoRA) d'un modèle open source sur une tâche précise et répétée en grand volume, pour qu'il tourne en local.</p>
-        <p lang="en">Fine-tuning (LoRA) of an open-source model on one narrow, high-volume task, so it can run locally.</p>
-      </article>
-    </div>
+<style>
+.alm{margin-top:38px;border-top:3px solid var(--encre)}
+.alm .r{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 30px;align-items:center;padding:17px 0;border-bottom:1px solid var(--trait)}
+.alm .mois{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));text-align:center;font-weight:600;font-size:15px}
+.alm .mois span{padding:5px 0;border-radius:4px}.alm .mois .now{background:var(--rouge);color:#fff}
+.alm .r p{margin:0;font-size:15.5px;color:var(--gris);line-height:1.45}.alm h3{margin-bottom:2px}
+.piste{position:relative;height:38px;background:repeating-linear-gradient(90deg,#fff 0 calc(100%/12 - 1px),var(--trait) calc(100%/12 - 1px) calc(100%/12))}
+.piste i{position:absolute;top:5px;height:28px;border-radius:4px;background:var(--feuille)}
+.piste.k i{background:var(--rouge)}.piste.v i{background:var(--encre2)}.piste.p i{background:repeating-linear-gradient(90deg,var(--encre) 0 7px,transparent 7px 17px);opacity:.75}
+@media(max-width:760px){.alm .r{grid-template-columns:minmax(0,1fr)}.alm .mois{font-size:13px}}
+</style>
+<section id="annee" class="band"><div class="in">
+  <h2 data-en="Heatwaves last a few days. Loneliness lasts all year.">La canicule dure quelques jours. L’isolement, toute l’année.</h2>
+  <p class="lead" style="margin-top:16px" data-en="The same register and the same voice serve every season. The town decides who is called, how often and for what.">Le même registre et la même voix servent en toute saison. La commune décide qui est appelé, à quel rythme et pour quoi.</p>
+  <div class="alm" id="alm">
+    <div class="r"><span class="note" data-en="Heatwave and cold seasons are indicative.">Périodes de canicule et de froid indicatives.</span><div class="mois" id="mois12"></div></div>
+    <div class="r"><div><h3 data-en="Friendly check-ins">Appels de convivialité</h3><p data-en="A few minutes every week to see how things are.">Quelques minutes chaque semaine pour prendre des nouvelles.</p></div><div class="piste"><i style="left:0;width:100%"></i></div></div>
+    <div class="r"><div><h3 data-en="Everyday reminders">Rappels du quotidien</h3><p data-en="Meal deliveries, appointments, a missing document.">Portage de repas, rendez-vous, pièce manquante à un dossier.</p></div><div class="piste"><i style="left:0;width:100%"></i></div></div>
+    <div class="r"><div><h3 data-en="Heatwave">Canicule</h3><p data-en="Closer contact as soon as the prefect triggers the alert plan.">Contact resserré dès que le préfet déclenche le plan d’alerte.</p></div><div class="piste k"><i style="left:41.67%;width:29.17%"></i></div></div>
+    <div class="r"><div><h3 data-en="Severe cold">Grand froid</h3><p data-en="Is the heating on? Is there food in the house?">Le chauffage marche-t-il ? Reste-t-il de quoi manger ?</p></div><div class="piste v"><i style="left:0;width:25%"></i><i style="left:83.33%;width:16.67%"></i></div></div>
+    <div class="r"><div><h3 data-en="Floods and power cuts">Crues et coupures</h3><p data-en="Everyone called at once when an alert goes out.">Tout le monde appelé en même temps quand l’alerte tombe.</p></div><div class="piste p"><i style="left:0;width:100%"></i></div></div>
   </div>
-</section>
+</div></section>
 
-<section class="dark" id="methode">
-  <div class="wrap feat">
-    <div>
-      <p class="eye rv"><span lang="fr">Méthode</span><span lang="en">Method</span></p>
-      <h2 class="rv" lang="fr">Mesurer <i>avant</i> d'affirmer.</h2>
-      <h2 class="rv" lang="en">Measure <i>before</i> you claim.</h2>
-      <p class="lead rv" lang="fr">Un système IA ne se juge pas à l'impression qu'il donne en démonstration. Il se juge sur un jeu de test, puis face à quelqu'un qui cherche à le faire dérailler.</p>
-      <p class="lead rv" lang="en">An AI system is not judged by how it feels in a demo. It is judged on a test set, then against someone trying to break it.</p>
-    </div>
-    <ol class="tl" id="tl">
-      <li>
-        <em><span lang="fr">Étape 1</span><span lang="en">Step 1</span></em>
-        <h3 lang="fr">Cadrer</h3><h3 lang="en">Scope</h3>
-        <p lang="fr">Une tâche précise, des données identifiées et un critère de réussite mesurable, fixés avant la première ligne de code.</p>
-        <p lang="en">A precise task, identified data and a measurable success criterion, set before the first line of code.</p>
-      </li>
-      <li>
-        <em><span lang="fr">Étape 2</span><span lang="en">Step 2</span></em>
-        <h3 lang="fr">Construire</h3><h3 lang="en">Build</h3>
-        <p lang="fr">Le système le plus simple qui fait le travail : le bon modèle, les bons outils, pas de complexité gratuite.</p>
-        <p lang="en">The simplest system that does the job: the right model, the right tools, no gratuitous complexity.</p>
-      </li>
-      <li>
-        <em><span lang="fr">Étape 3</span><span lang="en">Step 3</span></em>
-        <h3 lang="fr">Mesurer</h3><h3 lang="en">Measure</h3>
-        <p lang="fr">Un banc d'évaluation compare les options : qualité des réponses, coût par requête, latence. Les décisions se prennent sur un tableau de résultats.</p>
-        <p lang="en">An evaluation bench compares the options: answer quality, cost per request, latency. Decisions are made from a results table.</p>
-      </li>
-      <li>
-        <em><span lang="fr">Étape 4</span><span lang="en">Step 4</span></em>
-        <h3 lang="fr">Attaquer, puis livrer</h3><h3 lang="en">Attack, then ship</h3>
-        <p lang="fr">Injections de prompt, fuites de données, sorties de périmètre : on cherche les failles, on corrige, on revérifie. Ensuite seulement, la mise en production.</p>
-        <p lang="en">Prompt injection, data leaks, off-scope answers: we look for the flaws, fix them, check again. Only then does it go to production.</p>
-      </li>
-    </ol>
+<style>
+#registre{background:var(--tilleul)}#registre .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.dates{align-self:start;list-style:none;margin:0;padding:0;border-left:4px solid var(--encre)}
+.dates li{position:relative;padding:0 0 26px 28px}.dates li:last-child{padding-bottom:0}
+.dates li::before{content:"";position:absolute;left:-11px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--tilleul);border:4px solid var(--encre)}
+.dates b{display:block;font:400 25px/1.2 "Young Serif",Georgia,serif;margin-bottom:4px}
+#registre .note{color:var(--encre)}
+@media(max-width:860px){#registre .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="registre" class="band"><div class="in g">
+  <div>
+    <h2 data-en="In 2027, care registers change scale">En 2027, le registre change d’échelle</h2>
+    <p class="lead" style="margin-top:20px" data-en="In June 2026, 96% of the social care centres that answered a national survey ran phone chains to check on vulnerable residents. Half said some people were hard to reach.">En juin 2026, 96 % des CCAS qui ont répondu à une enquête nationale ont monté des chaînes d’appels pour prendre des nouvelles. La moitié ont eu du mal à joindre certaines personnes.</p>
+    <p data-en="The number of people on the registers is expected to be multiplied by four. The teams will not be.">Le nombre d’inscrits devrait être multiplié par quatre. Pas celui des agents.</p>
+    <p class="note" data-en="Sources: &lt;a href='https://www.banquedesterritoires.fr/sites/default/files/2026-07/Dossier%20de%20presse%20canicule.pdf'&gt;Unccas survey, July 2026&lt;/a&gt;, over 600 replies from 4,300 centres, not a representative sample; &lt;a href='https://www.leclubdesjuristes.com/?p=16823'&gt;Le Club des Juristes&lt;/a&gt;; &lt;a href='https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054386844'&gt;decree 2026-590&lt;/a&gt; (all in French).">Sources : <a href="https://www.banquedesterritoires.fr/sites/default/files/2026-07/Dossier%20de%20presse%20canicule.pdf">enquête Unccas, juillet 2026</a>, plus de 600 réponses sur 4 300 CCAS et CIAS, sans valeur de sondage représentatif ; <a href="https://www.leclubdesjuristes.com/?p=16823">Le Club des juristes</a> ; <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054386844">décret n° 2026-590</a>.</p>
   </div>
-</section>
+  <ol class="dates">
+    <li><b data-en="5 July 2026">5 juillet 2026</b><span data-en="The decree takes effect. The register now also serves to fight isolation, not only emergencies.">Le décret entre en vigueur. Le registre sert désormais aussi à lutter contre l’isolement, plus seulement aux urgences.</span></li>
+    <li><b data-en="By 31 January 2027">Au plus tard le 31 janvier 2027</b><span data-en="County councils and pension funds inform people who receive home care benefits. They have two months to object.">Départements et caisses de retraite informent les personnes concernées, par exemple celles qui touchent l’APA à domicile. Elles ont deux mois pour s’opposer.</span></li>
+    <li><b data-en="Spring 2027">Printemps 2027</b><span data-en="The lists reach the town halls, just before summer.">Les listes arrivent dans les mairies, juste avant l’été.</span></li>
+  </ol>
+</div></section>
 
-<section id="realisations">
-  <div class="wrap">
-    <p class="eye rv"><span lang="fr">Réalisations</span><span lang="en">Work</span></p>
-    <h2 class="rv" lang="fr">Ce que nous <i>construisons.</i></h2>
-    <h2 class="rv" lang="en">What we <i>build.</i></h2>
-
-    <article class="case sp rv">
-      <div>
-        <p class="k"><b>P.01</b><span lang="fr">Serveur MCP</span><span lang="en">MCP server</span></p>
-        <h3>Registre MCP</h3>
-        <p lang="fr">Donne à un assistant IA un accès fiable aux entreprises françaises. On pose la question en langage naturel, l'assistant interroge les registres publics et répond avec des données officielles.</p>
-        <p lang="en">Gives an AI assistant reliable access to French companies. Ask in plain language; the assistant queries the public registers and answers with official data.</p>
-        <dl class="spec">
-          <div><dt><span lang="fr">Clients</span><span lang="en">Clients</span></dt><dd><span lang="fr">Tout client compatible MCP : assistants de bureau, éditeurs de code</span><span lang="en">Any MCP-compatible client: desktop assistants, code editors</span></dd></div>
-          <div><dt><span lang="fr">Sources</span><span lang="en">Sources</span></dt><dd><span lang="fr">SIRENE et BODACC, données publiques sans clé</span><span lang="en">SIRENE and BODACC, public data with no API key</span></dd></div>
-          <div><dt><span lang="fr">Qualité</span><span lang="en">Quality</span></dt><dd><span lang="fr">Banc d'évaluation : bon outil, bonne réponse, contexte consommé</span><span lang="en">Evaluation bench: right tool, right answer, context used</span></dd></div>
-        </dl>
-      </div>
-      <div class="art">
-        <div class="bar"><span lang="fr">Outils exposés au modèle</span><span lang="en">Tools exposed to the model</span></div>
-        <table class="tbl">
-          <thead><tr><th><span lang="fr">Outil</span><span lang="en">Tool</span></th><th><span lang="fr">Rôle</span><span lang="en">Purpose</span></th><th class="hide">Source</th></tr></thead>
-          <tbody>
-            <tr><td><code>rechercher_entreprises</code></td><td><span lang="fr">Liste par activité, lieu, effectif, forme juridique</span><span lang="en">List by activity, place, headcount, legal form</span></td><td class="c hide">SIRENE</td></tr>
-            <tr><td><code>fiche_entreprise</code></td><td><span lang="fr">Statut, siège, dirigeants, chiffres clés</span><span lang="en">Status, registered office, directors, key figures</span></td><td class="c hide">SIRENE</td></tr>
-            <tr><td><code>entreprises_a_proximite</code></td><td><span lang="fr">Établissements autour d'un point, par distance</span><span lang="en">Sites around a point, by distance</span></td><td class="c hide">SIRENE</td></tr>
-            <tr><td><code>annonces_legales</code></td><td><span lang="fr">Procédures collectives, ventes, radiations</span><span lang="en">Insolvency proceedings, sales, strike-offs</span></td><td class="c hide">BODACC</td></tr>
-            <tr><td><code>signaux_de_risque</code></td><td><span lang="fr">Synthèse à règles fixes, chaque signal cite sa preuve</span><span lang="en">Rule-based summary, each signal cites its evidence</span></td><td class="c hide">SIRENE + BODACC</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
-
-    <article class="case sp rv">
-      <div>
-        <p class="k"><b>P.02</b>RAG</p>
-        <h3 lang="fr">RAG juridique évalué</h3><h3 lang="en">Evaluated legal RAG</h3>
-        <p lang="fr">Un assistant qui répond aux questions sur le Code de la consommation en citant ses sources. L'objectif n'est pas seulement un RAG qui marche : c'est de comparer plusieurs méthodes avec des chiffres et de déployer la meilleure.</p>
-        <p lang="en">An assistant that answers questions on the French Consumer Code and cites its sources. The goal is not just a RAG that works: it is to compare several methods with numbers and deploy the best one.</p>
-        <dl class="spec">
-          <div><dt>Stack</dt><dd>Python, FastAPI, PostgreSQL + pgvector, Docker</dd></div>
-          <div><dt><span lang="fr">Corpus</span><span lang="en">Corpus</span></dt><dd><span lang="fr">Code de la consommation, API Légifrance</span><span lang="en">French Consumer Code, Légifrance API</span></dd></div>
-        </dl>
-      </div>
-      <div class="art">
-        <div class="bar"><span lang="fr">Protocole de comparaison</span><span lang="en">Comparison protocol</span></div>
-        <table class="tbl">
-          <thead><tr><th><span lang="fr">Ce qui varie</span><span lang="en">What varies</span></th><th><span lang="fr">Ce qui est mesuré</span><span lang="en">What is measured</span></th></tr></thead>
-          <tbody>
-            <tr><td><span lang="fr">Découpage des textes</span><span lang="en">Text chunking</span></td><td class="c">Recall@5</td></tr>
-            <tr><td><span lang="fr">Méthode de recherche</span><span lang="en">Retrieval method</span></td><td class="c"><span lang="fr">Fidélité des réponses</span><span lang="en">Answer faithfulness</span></td></tr>
-            <tr><td>Reranking</td><td class="c"><span lang="fr">Coût par requête</span><span lang="en">Cost per request</span></td></tr>
-            <tr><td><span lang="fr">Embeddings : API ou modèle local</span><span lang="en">Embeddings: API or local model</span></td><td class="c"><span lang="fr">Latence p95</span><span lang="en">p95 latency</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
-
-    <article class="case sp rv">
-      <div>
-        <p class="k"><b>P.03</b><span lang="fr">Sécurité LLM</span><span lang="en">LLM security</span></p>
-        <h3>Sentinelle</h3>
-        <p lang="fr">Red-teaming automatisé de chatbots LLM. Sentinelle lance des centaines d'attaques contre un chatbot et produit un rapport de vulnérabilités chiffré. Un outil défensif, pour tester ses propres systèmes.</p>
-        <p lang="en">Automated red-teaming for LLM chatbots. Sentinelle runs hundreds of attacks against a chatbot and produces a scored vulnerability report. A defensive tool, for testing your own systems.</p>
-        <dl class="spec">
-          <div><dt><span lang="fr">Référentiel</span><span lang="en">Framework</span></dt><dd>OWASP Top 10 for LLM Applications</dd></div>
-          <div><dt><span lang="fr">Juge</span><span lang="en">Judge</span></dt><dd><span lang="fr">Détecteurs déterministes, puis LLM juge pour les cas nuancés</span><span lang="en">Deterministic detectors, then an LLM judge for nuanced cases</span></dd></div>
-        </dl>
-      </div>
-      <div class="art">
-        <div class="bar"><span lang="fr">Déroulé d'une campagne</span><span lang="en">How a campaign runs</span></div>
-        <ol class="flow" lang="fr"><li>Catalogue d'attaques</li><li>Variantes générées</li><li>Exécution sur la cible</li><li>Juge : succès ou échec</li><li>Rapport par catégorie</li></ol>
-        <ol class="flow" lang="en"><li>Attack catalogue</li><li>Generated variants</li><li>Run against the target</li><li>Judge: pass or fail</li><li>Report by category</li></ol>
-        <table class="tbl">
-          <tbody>
-            <tr><td><span lang="fr">Injection directe et indirecte</span><span lang="en">Direct and indirect injection</span></td><td class="c">LLM01</td></tr>
-            <tr><td><span lang="fr">Fuite de données</span><span lang="en">Data leak</span></td><td class="c">LLM02</td></tr>
-            <tr><td><span lang="fr">Fuite du prompt système</span><span lang="en">System prompt leak</span></td><td class="c">LLM07</td></tr>
-            <tr><td><span lang="fr">Hallucination provoquée</span><span lang="en">Induced hallucination</span></td><td class="c">LLM09</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
-
-    <article class="case sp rv">
-      <div>
-        <p class="k"><b>P.04</b>Fine-tuning</p>
-        <h3>Greffier</h3>
-        <p lang="fr">Un petit modèle open source, spécialisé par fine-tuning (LoRA) sur une seule tâche : extraire des données structurées des annonces légales du BODACC, en local, sur un ordinateur portable.</p>
-        <p lang="en">A small open-source model, specialised by fine-tuning (LoRA) on a single task: extracting structured data from BODACC legal notices, locally, on a laptop.</p>
-        <dl class="spec">
-          <div><dt><span lang="fr">Méthode</span><span lang="en">Method</span></dt><dd><span lang="fr">Annotation par distillation, jeu de test vérifié à la main</span><span lang="en">Annotation by distillation, hand-verified test set</span></dd></div>
-          <div><dt><span lang="fr">Exécution</span><span lang="en">Runtime</span></dt><dd><span lang="fr">Format GGUF, en local avec Ollama</span><span lang="en">GGUF format, local with Ollama</span></dd></div>
-        </dl>
-      </div>
-      <div class="art">
-        <div class="bar"><span lang="fr">Entrée : annonce légale brute</span><span lang="en">Input: raw legal notice</span></div>
-        <pre class="code">« Jugement d'ouverture d'une procédure de redressement judiciaire. Date de cessation des paiements : 12 mars 2026. Société XYZ, SAS au capital de 10 000 euros, RCS Versailles 123 456 789... »</pre>
-        <div class="bar" style="border-top:1px solid var(--line)"><span lang="fr">Sortie : JSON validé</span><span lang="en">Output: validated JSON</span></div>
-<pre class="code out">{
-  <b>"type_annonce"</b>: "procedure_collective",
-  <b>"sous_type"</b>: "redressement_judiciaire",
-  <b>"siren"</b>: "123456789",
-  <b>"forme_juridique"</b>: "SAS",
-  <b>"date_evenement"</b>: "2026-03-12",
-  <b>"tribunal"</b>: "Versailles",
-  <b>"montant_euros"</b>: null
-}</pre>
-      </div>
-    </article>
+<style>
+.pas{list-style:none;counter-reset:p;margin:38px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.pas li{counter-increment:p;border-top:3px solid var(--encre);padding-top:16px}
+.pas li::before{content:counter(p);display:block;font:400 40px/1 "Young Serif",Georgia,serif;color:var(--feuille);margin-bottom:12px}
+.pas p{margin:0;font-size:16.5px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(48px,6vw,80px)}
+.deux>div{padding:clamp(24px,3vw,40px);background:var(--pale)}.deux>div+div{background:var(--encre);color:#f6f5e4}
+.deux h3{font:400 26px/1.2 "Young Serif",Georgia,serif;margin-bottom:16px}
+.deux ul{margin:0;padding:0;list-style:none}.deux li{padding:11px 0;border-top:1px solid #2b245933}.deux>div+div li{border-color:#ffffff33}
+@media(max-width:900px){.pas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.deux{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.pas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+  <h2 data-en="The voice makes the calls. Your team keeps the care.">La voix passe les appels. Votre équipe garde le lien.</h2>
+  <ol class="pas">
+    <li><h3 data-en="You choose who">Vous choisissez qui</h3><p data-en="The staff named by the mayor select the people to call and the trusted contact for each.">Les agents désignés par le maire sélectionnent les personnes à appeler et, pour chacune, le proche à prévenir.</p></li>
+    <li><h3 data-en="You set the rules">Vous fixez les règles</h3><p data-en="Day, time, questions, number of attempts, and the words that must trigger an alert.">Le jour, l’heure, les questions, le nombre d’essais et les mots qui doivent déclencher une alerte.</p></li>
+    <li><h3 data-en="Tilleul calls">Tilleul appelle</h3><p data-en="On a landline or a mobile. It waits, repeats, and tries again when nobody picks up.">Sur un fixe ou un mobile. La voix laisse le temps de répondre, répète, et rappelle quand personne ne décroche.</p></li>
+    <li><h3 data-en="Your team takes over">Votre équipe reprend</h3><p data-en="Urgent cases come first, with what was said and the number to call back.">Les situations urgentes passent en premier, avec ce qui a été dit et le numéro à rappeler.</p></li>
+  </ol>
+  <div class="deux">
+    <div><h3 data-en="What the voice does">Ce que la voix fait</h3><ul>
+      <li data-en="Says it is an AI in its very first sentence">Dire qu’elle est une IA dès sa première phrase</li>
+      <li data-en="Asks simple questions and listens to the answer">Poser des questions simples et écouter la réponse</li>
+      <li data-en="Puts a person on the line whenever asked">Passer un agent dès qu’on le lui demande</li>
+      <li data-en="Alerts the team when in doubt">Prévenir l’équipe au moindre doute</li></ul></div>
+    <div><h3 data-en="What it never does">Ce qu’elle ne fait jamais</h3><ul>
+      <li data-en="Give a medical opinion">Donner un avis médical</li>
+      <li data-en="Replace the emergency services">Remplacer le 15 ou le 112</li>
+      <li data-en="Sell or advertise anything">Vendre quoi que ce soit ou faire de la publicité</li>
+      <li data-en="Call someone who has said no">Rappeler une personne qui a dit non</li></ul></div>
   </div>
-</section>
+</div></section>
 
-<section id="faq" style="padding-top:0">
-  <div class="wrap two">
-    <div>
-      <p class="eye rv">FAQ</p>
-      <h2 class="rv" lang="fr">Avant de <i>commencer.</i></h2>
-      <h2 class="rv" lang="en">Before we <i>start.</i></h2>
-    </div>
-    <div class="rv">
-      <details open>
-        <summary><span lang="fr">Par quoi commence une mission ?</span><span lang="en">How does a project start?</span></summary>
-        <p lang="fr">Par un échange pour comprendre le besoin, puis un cadrage : la tâche précise, les données disponibles et la façon dont on mesurera le résultat.</p>
-        <p lang="en">With a conversation to understand the need, then a scoping phase: the precise task, the data available and how the result will be measured.</p>
-      </details>
-      <details>
-        <summary><span lang="fr">Quels modèles utilisez-vous ?</span><span lang="en">Which models do you use?</span></summary>
-        <p lang="fr">Celui qui convient à la tâche. Un grand modèle par API quand il faut de la polyvalence, un petit modèle open source en local quand le volume, le coût ou la confidentialité le justifient.</p>
-        <p lang="en">The one that fits the task. A large model through an API when versatility matters, a small open-source model running locally when volume, cost or confidentiality call for it.</p>
-      </details>
-      <details>
-        <summary><span lang="fr">Peut-on partir d'un système existant ?</span><span lang="en">Can you work on an existing system?</span></summary>
-        <p lang="fr">Oui. Une évaluation ou une campagne de red-teaming peut porter sur un chatbot ou un agent déjà en place, sans tout reconstruire.</p>
-        <p lang="en">Yes. An evaluation or a red-teaming campaign can target a chatbot or an agent that is already running, without rebuilding everything.</p>
-      </details>
-      <details>
-        <summary><span lang="fr">Comment sait-on que ça marche ?</span><span lang="en">How do we know it works?</span></summary>
-        <p lang="fr">Chaque système est livré avec son banc d'évaluation. Vous pouvez le relancer à chaque changement de modèle, de prompt ou de données, et comparer les résultats.</p>
-        <p lang="en">Each system ships with its evaluation bench. You can rerun it after every change of model, prompt or data, and compare the results.</p>
-      </details>
-    </div>
-  </div>
-</section>
+<style>
+#techno{background:var(--encre);color:#f6f5e4}
+#techno .haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end}
+.chaine{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.chaine li{position:relative;padding:30px 22px 0 0;border-top:4px solid var(--tilleul)}
+.chaine li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--tilleul)}
+.chaine li:last-child::before{background:var(--rouge);box-shadow:0 0 0 4px var(--encre)}
+.chaine p{margin:0;font-size:16px;color:#d9d6ee}
+@media(max-width:860px){#techno .haut{grid-template-columns:minmax(0,1fr)}.chaine{grid-template-columns:minmax(0,1fr)}.chaine li{border-top:0;border-left:4px solid var(--tilleul);padding:0 0 26px 28px}.chaine li:last-child{padding-bottom:0}.chaine li::before{top:3px;left:-12px}}
+</style>
+<section id="techno" class="band"><div class="in">
+  <div class="haut"><h2 data-en="No app, no tablet. Just the phone they already have.">Ni application, ni tablette. Le téléphone qu’ils ont déjà.</h2>
+  <p class="lead" style="margin:0" data-en="Without a voice there is no service: many of the people we call do not use a screen. The voice has to be warm, slow and clear, and let itself be interrupted. The pilot is designed around ElevenLabs conversational voice agents.">Sans la voix, il n’y a pas de service : beaucoup de personnes appelées n’utilisent pas d’écran. La voix doit être chaleureuse, lente et claire, et se laisser couper la parole. Le pilote est conçu autour des agents vocaux d’ElevenLabs.</p></div>
+  <ol class="chaine">
+    <li><h3 data-en="She speaks">Elle parle</h3><p data-en="On an ordinary phone line, with the television on in the background.">Sur une ligne ordinaire, avec la télévision en fond.</p></li>
+    <li><h3 data-en="The AI transcribes">L’IA transcrit</h3><p data-en="Hesitations and long pauses do not cut the call short.">Les hésitations et les longs silences ne coupent pas l’appel.</p></li>
+    <li><h3 data-en="It follows your rules">Elle suit vos règles</h3><p data-en="A language model picks the next question within the limits set by the town.">Un modèle de langage choisit la question suivante, dans le cadre fixé par la commune.</p></li>
+    <li><h3 data-en="The voice answers">La voix répond</h3><p data-en="At once, in a natural voice, at the right pace.">Tout de suite, d’une voix naturelle et au bon rythme.</p></li>
+    <li><h3 data-en="A person decides">Un humain décide</h3><p data-en="Any alert, doubt or failure goes to the care team.">Alerte, doute ou panne : tout remonte à l’équipe du CCAS.</p></li>
+  </ol>
+</div></section>
 
-<section class="dark" id="contact">
-  <div class="wrap two">
-    <div>
-      <p class="eye rv">Contact</p>
-      <h2 class="rv" lang="fr">Un projet en tête ?<br><i>Parlons&#8209;en.</i></h2>
-      <h2 class="rv" lang="en">A project in mind?<br><i>Let's talk.</i></h2>
-      <p class="lead rv" lang="fr">Décrivez le problème en quelques lignes. Nous vous dirons franchement si nous pouvons aider.</p>
-      <p class="lead rv" lang="en">Describe the problem in a few lines. We will tell you plainly whether we can help.</p>
-      <a class="mail rv" href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a>
-      <div class="cta rv">
-        <a class="btn o" href="https://www.linkedin.com/in/antoine-mardon/" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="btn o" href="https://github.com/tonyoloti" rel="noopener">GitHub <span class="ar" aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-    <dl class="legal rv" id="legal">
-      <div><dt><span lang="fr">Société</span><span lang="en">Company</span></dt><dd>BLUEVOLT TECHNOLOGY</dd></div>
-      <div><dt>SIREN</dt><dd>944 798 545, RCS Versailles</dd></div>
-      <div><dt>Contact</dt><dd><a href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a></dd></div>
-    </dl>
+<style>
+#pilote .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.mes{margin:0;padding:0;list-style:none;border-top:3px solid var(--encre)}.mes li{padding:15px 0;border-bottom:1px solid var(--trait)}.mes b{display:block}
+details{border-top:1px solid var(--trait);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px}details p{padding-bottom:6px}
+@media(max-width:860px){#pilote .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pilote" class="band"><div class="in">
+  <div class="g">
+    <div><h2 data-en="A three-month pilot with three towns, in spring 2027">Un pilote de trois mois avec trois communes, au printemps 2027</h2>
+    <p class="lead" style="margin-top:20px" data-en="We are looking for three towns of 10,000 to 50,000 people. Each starts with volunteers from its register, and its team listens to the first calls with us.">Nous cherchons trois communes de 10 000 à 50 000 habitants. Chacune commence avec des volontaires de son registre, et son équipe écoute les premiers appels avec nous.</p>
+    <p data-en="Every town decides for itself, and 4,300 local care centres belong to the national union. Home care providers, social landlords and pension funds follow the same people and could come next.">Chaque commune décide pour elle-même, et 4 300 CCAS et CIAS adhèrent à l’union nationale. Les services d’aide à domicile, les bailleurs sociaux et les caisses de retraite suivent les mêmes personnes et pourront venir ensuite.</p>
+    <p id="contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:26px"></p></div>
+    <div><h3 data-en="What we will measure and publish">Ce que nous mesurerons et publierons</h3><ul class="mes">
+      <li><b data-en="People reached">Personnes jointes</b><span data-en="First call, then after further attempts">Au premier appel, puis après relances</span></li>
+      <li><b data-en="Time to take over">Délai de reprise</b><span data-en="Between an alert and a call from the team">Entre une alerte et l’appel d’un agent</span></li>
+      <li><b data-en="Missed alerts">Alertes manquées</b><span data-en="Found by listening again to a sample of calls. One serious miss and the pilot stops.">Repérées en réécoutant un échantillon. Une seule erreur grave et le pilote s’arrête.</span></li>
+      <li><b data-en="People who ask to stop">Personnes qui demandent à arrêter</b><span data-en="And why">Et pourquoi</span></li></ul></div>
   </div>
-</section>
-</main>
+  <div style="margin-top:clamp(48px,6vw,80px)"><h2 data-en="Questions towns ask" style="margin-bottom:24px">Les questions des communes</h2>
+    <details open><summary data-en="Do people know they are talking to an AI?">La personne sait-elle qu’elle parle à une IA ?</summary><p data-en="Yes. The voice says so in its first sentence, on every call. European law has required it since August 2026.">Oui. La voix le dit dès la première phrase, à chaque appel. Le droit européen l’impose depuis août 2026.</p></details>
+    <details><summary data-en="What if nobody answers?">Et si personne ne décroche ?</summary><p data-en="Tilleul tries again at the times you set, then alerts the team, who decide whether to ring the trusted contact or visit.">Tilleul rappelle aux heures que vous avez fixées, puis prévient l’équipe, qui décide d’appeler le proche ou de se déplacer.</p></details>
+    <details><summary data-en="Where does the data go?">Où vont les données ?</summary><p data-en="Hosting, subcontractors, retention periods and access to recordings will be set out in writing and checked with your data protection officer before the first call. We aim to host the whole service in the European Union.">L’hébergement, les sous-traitants, les durées de conservation et l’accès aux enregistrements seront fixés par écrit et vérifiés avec votre délégué à la protection des données avant le premier appel. Nous visons un hébergement dans l’Union européenne pour tout le service.</p></details>
+    <details><summary data-en="How much does it cost?">Combien ça coûte ?</summary><p data-en="A yearly subscription based on the number of people called, quoted before the pilot begins. Below €60,000 before tax, a French town can buy without a public tender.">Un abonnement annuel selon le nombre de personnes appelées, chiffré avant le début du pilote. Sous 60 000 € hors taxes, une commune peut acheter sans publicité ni mise en concurrence.</p></details>
+    <details><summary data-en="Does it replace our staff or volunteers?">Est-ce que ça remplace nos agents ou nos bénévoles ?</summary><p data-en="No. It makes the calls nobody has time to make, so that people can spend theirs with those who need a visit or a real conversation.">Non. Tilleul passe les appels que personne n’a le temps de passer. Vos équipes gardent leur temps pour celles et ceux qui ont besoin d’une visite ou d’une vraie conversation.</p></details>
+  </div>
+</div></section>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <span>© 2026 BLUEVOLT TECHNOLOGY</span>
-      <span><span lang="fr">Ce site n'utilise aucun cookie ni mesure d'audience.</span><span lang="en">This site uses no cookies and no analytics.</span></span>
-    </div>
-    <div class="mark" aria-hidden="true">Bluevolt</div>
-  </div>
-</footer>
+<style>
+footer{background:var(--tilleul);padding:34px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:baseline}
+footer p{margin:0;font-size:15.5px}footer .n{font:400 24px/1 "Young Serif",Georgia,serif}
+</style>
+<footer><div class="in"><p class="n">Tilleul</p><p data-en="A service in preparation by Bluevolt Technology, SAS, registered in Versailles under number 944 798 545.">Un service en préparation de Bluevolt Technology, SAS, RCS Versailles 944 798 545.</p><p><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></p><p><a href="#haut" data-en="Back to top">Retour en haut</a></p></div></footer>
 
 <script>
-(function(){
-  var doc=document.documentElement, $=function(s){return document.querySelector(s)};
-  var TITLES={fr:"Bluevolt Technology, studio d'ingénierie IA",en:'Bluevolt Technology, AI engineering studio'};
-  function setLang(l){doc.lang=l;document.title=TITLES[l];try{localStorage.setItem('bv-lang',l)}catch(e){}}
-  document.title=TITLES[doc.lang]||TITLES.en;
-  $('#lang').addEventListener('click',function(){setLang(doc.lang==='fr'?'en':'fr')});
+{
+const MAIL = 'contact@bluevolt.fr';
+const $ = s => document.querySelector(s);
+const L = () => document.documentElement.lang === 'en' ? 1 : 0;
 
-  /* menu mobile */
-  var menu=$('#menu'),links=$('#links');
-  function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
-  menu.addEventListener('click',function(){toggle(!links.classList.contains('open'))});
-  links.addEventListener('click',function(){toggle(false)});
+// Tilleul derrière la fenêtre et trous du cadran
+const F = [[36,40,60,-20,'#4f7f35'],[84,34,66,14,'#6c9c40'],[130,44,56,-10,'#8fb650'],[60,92,62,24,'#5d8d3a'],[112,100,60,-26,'#7aa846'],[170,64,58,18,'#5d8d3a'],[214,86,56,-14,'#8fb650'],[40,140,58,8,'#7aa846'],[96,142,54,30,'#4f7f35'],[222,28,52,30,'#6c9c40'],[190,112,46,-30,'#a5c653'],[136,146,44,6,'#a5c653']];
+$('#feuilles').innerHTML = F.map(([x,y,s,r,c]) => `<use href="#f" x="${x}" y="${y}" width="${s}" height="${s*1.1}" color="${c}" transform="rotate(${r} ${x+s/2} ${y+s/2})"/>`).join('')
+  + [[84,84],[158,108],[238,120],[70,170]].map(([x,y]) => `<use href="#b" x="${x}" y="${y}" width="32" height="58"/>`).join('');
+$('#trous').innerHTML = Array.from({length:10}, (_,i) => { const a = (i*30-150)*Math.PI/180; return `<circle cx="${476+28.5*Math.cos(a)}" cy="${468+28.5*Math.sin(a)}" r="5.6"/>`; }).join('');
 
-  /* barre masquée quand on descend, frise de la méthode qui se remplit */
-  var nav=$('#navbar'),tl=$('#tl'),lastY=0;
-  function onScroll(){
-    var y=scrollY;
-    nav.classList.toggle('hide',y>lastY&&y>600&&!links.classList.contains('open'));
-    lastY=y;
-    var r=tl.getBoundingClientRect(),mid=innerHeight*.62;
-    tl.style.setProperty('--p',Math.max(0,Math.min(1,(mid-r.top)/r.height)));
-    tl.querySelectorAll('li').forEach(function(li){li.classList.toggle('in',li.getBoundingClientRect().top<mid)});
-  }
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  /* apparition au défilement */
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-
-  /* halo qui suit le curseur sur les cartes */
-  document.querySelectorAll('.sp').forEach(function(el){
-    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')});
-  });
-
-  /* bandeau défilant : la liste est doublée pour boucler sans saut */
-  var tape=$('#tape');tape.innerHTML+=tape.innerHTML;
-
-  /* ---- visuel du hero : une puce posée sur un quadrillage de points, d'où partent des pistes parcourues d'impulsions ---- */
-  var cv=$('#circuit'),g=cv.getContext('2d'),hero=cv.parentElement,box=$('#chipbox'),facts=$('.tape');
-  var layer=document.createElement('canvas'),lg=layer.getContext('2d'); // tout ce qui ne bouge pas est dessiné une seule fois ici
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hp=$('#hp'),hc=$('#hc'),hx=$('#hx'),hy=$('#hy'),tick=0;
-  var W,H,chip,traces,lite,visible=true,prev=0,lastSpawn=0,ptr=null,GRID=24;
-  var BOLT=new Path2D('M18 4 8 18h7l-1.5 10L24 14h-7z');
-  var LABELS=['RAG','MCP','EVAL','LLM','LORA','API','AGENT','SIRENE','BODACC','PGVECTOR','GGUF','OWASP','TOOLS','JSON'];
-  var MONO="'Geist Mono',ui-monospace,Consolas,monospace";
-
-  function build(){
-    var seed=11;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296} // tirage fixe : même dessin à chaque redimensionnement
-    var d=Math.min(devicePixelRatio||1,2),hr=hero.getBoundingClientRect(),b=box.getBoundingClientRect();
-    W=hero.clientWidth;H=Math.round(facts.getBoundingClientRect().top-hr.top);
-    cv.style.height=H+'px';
-    [cv,layer].forEach(function(c){c.width=W*d;c.height=H*d});
-    g.setTransform(d,0,0,d,0,0);lg.setTransform(d,0,0,d,0,0);
-    lite=!box.offsetParent; // petit écran : pas de puce, seulement le quadrillage et quelques pistes en fond
-    var wide=W>900,s=lite?260:Math.max(128,Math.min(200,W*.12));
-    // la puce est centrée sur la colonne de droite, calée sur le quadrillage ; en fond léger elle reste hors champ, à droite
-    chip=lite?{x:Math.ceil((W+s/2+30)/GRID)*GRID,y:Math.round(H*.6/GRID)*GRID,s:s,glow:0}
-      :{x:Math.round((b.left-hr.left+b.width/2)/GRID)*GRID,y:Math.round((b.top-hr.top+b.height/2)/GRID)*GRID,s:s,glow:0};
-    traces=[];
-    var n=wide?8:6,gap=s*.74/(n-1),step=wide?46:24,li=0;
-    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(dir){
-      var dx=dir[0],dy=dir[1],px=-dy,py=dx;
-      for(var i=0;i<n;i++){
-        var o=(i-(n-1)/2)*gap,k=Math.floor(Math.abs(i-(n-1)/2)),sg=o<0?-1:1,max=n/2-1;
-        // les broches extérieures tournent plus tôt et vont plus loin : les pistes s'écartent en éventail sans se croiser
-        var l1=26+(max-k)*20,l2=(18+k*step+rnd()*step*.4)*Math.SQRT1_2,l3=rnd()<.45?46+rnd()*(wide?250:90):4000;
-        var p=[[chip.x+dx*(s/2+7)+px*o,chip.y+dy*(s/2+7)+py*o]];
-        p.push([p[0][0]+dx*l1,p[0][1]+dy*l1]);
-        p.push([p[1][0]+(dx+px*sg)*l2,p[1][1]+(dy+py*sg)*l2]);
-        p.push([p[2][0]+dx*l3,p[2][1]+dy*l3]);
-        var end=l3<4000,hidden=wide?dx<0:dy<0; // pas d'étiquette du côté du texte
-        traces.push({p:p,dir:dir,seg:[l1,l2*Math.SQRT2,l3],len:l1+l2*Math.SQRT2+Math.min(l3,Math.max(W,H)),end:end,label:end&&!lite&&!hidden&&p[3][1]>100&&p[3][1]<H-24&&p[3][0]<W-70?LABELS[li++%LABELS.length]:'',pulses:[]});
-      }
-    });
-    drawLayer();
-    if(still)draw(0);
-  }
-
-  function drawLayer(){
-    var c=lg,x,y,i,j;
-    c.clearRect(0,0,W,H);
-    // lueur douce autour de la puce
-    var rg=c.createRadialGradient(chip.x,chip.y,0,chip.x,chip.y,Math.max(420,W*.36));
-    rg.addColorStop(0,'rgba(29,78,216,.34)');rg.addColorStop(.45,'rgba(29,78,216,.1)');rg.addColorStop(1,'rgba(29,78,216,0)');
-    c.fillStyle=rg;c.fillRect(0,0,W,H);
-    // quadrillage : un point par maille, plus dense près de la puce, une croix toutes les quatre mailles
-    var ox=chip.x%GRID,oy=chip.y%GRID;
-    for(x=ox,i=Math.round((ox-chip.x)/GRID);x<W;x+=GRID,i++)for(y=oy,j=Math.round((oy-chip.y)/GRID);y<H;y+=GRID,j++){
-      var near=Math.max(0,1-Math.hypot(x-chip.x,y-chip.y)/560);
-      if(i%4===0&&j%4===0){c.fillStyle='rgba(143,176,255,'+(.16+near*.3)+')';c.fillRect(x-3.5,y-.5,7,1);c.fillRect(x-.5,y-3.5,1,7)}
-      else{c.fillStyle='rgba(143,176,255,'+(.09+near*.24)+')';c.fillRect(x-.6,y-.6,1.2,1.2)}
-    }
-    // pistes, pastilles de coude, broches, terminaisons et étiquettes
-    c.lineWidth=1;c.lineJoin='round';c.font='500 9.5px '+MONO;c.textBaseline='middle';
-    traces.forEach(function(t){
-      var p=t.p,dx=t.dir[0],dy=t.dir[1];
-      c.strokeStyle='rgba(143,176,255,.34)';
-      c.beginPath();c.moveTo(p[0][0],p[0][1]);for(i=1;i<4;i++)c.lineTo(p[i][0],p[i][1]);c.stroke();
-      c.fillStyle='rgba(143,176,255,.75)';
-      for(i=1;i<3;i++){c.beginPath();c.arc(p[i][0],p[i][1],1.6,0,7);c.fill()}
-      // broche : petit rectangle entre le boîtier et la piste
-      c.fillStyle='rgba(170,195,255,.9)';
-      c.fillRect(p[0][0]-(dx?7:1.5),p[0][1]-(dy?7:1.5),dx?7:3,dy?7:3);
-      if(t.end){
-        var e=p[3];
-        c.fillStyle='#0a0c12';c.strokeStyle='rgba(143,176,255,.8)';
-        c.beginPath();c.arc(e[0],e[1],3.5,0,7);c.fill();c.stroke();
-        c.fillStyle='rgba(143,176,255,.8)';c.beginPath();c.arc(e[0],e[1],1.2,0,7);c.fill();
-        if(t.label){
-          c.fillStyle='rgba(170,190,235,.72)';
-          if(dx){c.textAlign=dx>0?'left':'right';c.fillText(t.label,e[0]+dx*10,e[1])}
-          else{c.textAlign='center';c.fillText(t.label,e[0],e[1]+dy*13)}
-        }
-      }
-    });
-  }
-
-  function at(t,dist){ // point situé à `dist` pixels du départ de la piste
-    for(var i=0;i<3;i++){
-      var L=t.seg[i];
-      if(dist<=L||i===2){var a=t.p[i],b=t.p[i+1],f=dist/L;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
-      dist-=L;
-    }
-  }
-
-  function draw(dt){
-    g.clearRect(0,0,W,H);
-    g.drawImage(layer,0,0,W,H);
-    // les points proches du curseur s'allument
-    if(ptr){
-      var R=150,x0=chip.x%GRID,y0=chip.y%GRID;
-      for(var x=x0+Math.ceil((ptr[0]-R-x0)/GRID)*GRID;x<ptr[0]+R;x+=GRID)for(var y=y0+Math.ceil((ptr[1]-R-y0)/GRID)*GRID;y<ptr[1]+R;y+=GRID){
-        var k=1-Math.hypot(x-ptr[0],y-ptr[1])/R;
-        if(k>0){g.fillStyle='rgba(190,210,255,'+k*.75+')';g.fillRect(x-1,y-1,2,2)}
-      }
-    }
-    // impulsions
-    traces.forEach(function(t){
-      for(var j=t.pulses.length-1;j>=0;j--){
-        var q=t.pulses[j];q.d+=q.v*dt;
-        if(q.d<0){chip.glow=1;t.pulses.splice(j,1);continue}
-        if(q.d>t.len){t.pulses.splice(j,1);continue}
-        var col=q.volt?'214,255,63':'190,210,255';
-        for(var m=11;m>=0;m--){ // traînée
-          var dd=q.d-(q.v<0?-1:1)*m*6;if(dd<0||dd>t.len)continue;
-          var pt=at(t,dd);g.fillStyle='rgba('+col+','+(1-m/12)*.95+')';
-          g.beginPath();g.arc(pt[0],pt[1],m?1.2:2.3,0,7);g.fill();
-        }
-      }
-    });
-    if(!lite)drawChip();
-  }
-
-  function drawChip(){
-    var s=chip.s,x=chip.x-s/2,y=chip.y-s/2,gl=chip.glow,i;
-    // boîtier
-    g.save();
-    g.shadowColor='rgba(46,107,255,'+(.5+gl*.4)+')';g.shadowBlur=34+gl*44;
-    g.fillStyle='#0d1322';g.strokeStyle='rgba(160,188,255,.9)';g.lineWidth=1.25;
-    g.beginPath();g.roundRect(x,y,s,s,s*.1);g.fill();g.stroke();
-    g.restore();
-    // cœur de la puce, avec une trame fine
-    var m=s*.17,d=s-2*m;
-    g.save();g.beginPath();g.roundRect(x+m,y+m,d,d,s*.05);g.clip();
-    g.fillStyle='#101830';g.fillRect(x+m,y+m,d,d);
-    g.strokeStyle='rgba(143,176,255,.1)';g.lineWidth=1;g.beginPath();
-    for(i=1;i<10;i++){var o=d*i/10;g.moveTo(x+m+o,y+m);g.lineTo(x+m+o,y+m+d);g.moveTo(x+m,y+m+o);g.lineTo(x+m+d,y+m+o)}
-    g.stroke();g.restore();
-    g.strokeStyle='rgba(143,176,255,.45)';g.lineWidth=1;
-    g.beginPath();g.roundRect(x+m,y+m,d,d,s*.05);g.stroke();
-    // repère de la broche 1, gravures
-    g.fillStyle='rgba(170,195,255,.8)';g.beginPath();g.arc(x+m*.5,y+m*.5,Math.max(1.6,s*.014),0,7);g.fill();
-    g.font='500 '+Math.max(7,s*.058)+'px '+MONO;g.textBaseline='middle';
-    g.fillStyle='rgba(170,190,235,.7)';
-    g.textAlign='right';g.fillText('BLUEVOLT',x+s-m,y+m*.52);
-    g.textAlign='left';g.fillText('BV-01',x+m,y+s-m*.5);
-    g.textAlign='right';g.fillText('FR 2025',x+s-m,y+s-m*.5);
-    // éclair
-    var k=s*.4/32;
-    g.save();g.translate(chip.x-16*k,chip.y-16*k);g.scale(k,k);
-    g.shadowColor='rgba(214,255,63,.9)';g.shadowBlur=gl*26;
-    g.fillStyle='rgb('+Math.round(255-41*gl)+',255,'+Math.round(255-192*gl)+')';
-    g.fill(BOLT);g.restore();
-  }
-
-  function frame(now){
-    if(!visible)return;
-    var dt=Math.min((now-prev)/1000,.05);prev=now;
-    chip.glow=Math.max(0,chip.glow-dt*1.6);
-    if(++tick%6===0){var n=0;traces.forEach(function(t){n+=t.pulses.length});hp.textContent=n;hc.textContent=Math.round(chip.glow*100)+'%';if(ptr){hx.textContent=Math.round(ptr[0]);hy.textContent=Math.round(ptr[1])}}
-    traces.forEach(function(t){
-      if(t.pulses.length<3&&Math.random()<dt*.2){var inward=Math.random()<.5;t.pulses.push({d:inward?t.len:0,v:(inward?-1:1)*(150+Math.random()*170),volt:Math.random()<.22})}
-    });
-    draw(dt);
-    requestAnimationFrame(frame);
-  }
-
-  build();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build); // les étiquettes attendent la police
-  var rz;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){if(hero.clientWidth!==W||Math.abs(facts.getBoundingClientRect().top-hero.getBoundingClientRect().top-H)>60)build()})});
-  if(!still){
-    new IntersectionObserver(function(es){
-      var was=visible;visible=es[0].isIntersecting;
-      if(visible&&!was){prev=performance.now();requestAnimationFrame(frame)}
-    }).observe(hero);
-    prev=performance.now();requestAnimationFrame(frame);
-    /* le curseur éclaire le quadrillage et envoie des impulsions vers la puce depuis la piste la plus proche */
-    hero.addEventListener('pointermove',function(e){
-      var r=cv.getBoundingClientRect();ptr=[e.clientX-r.left,e.clientY-r.top];
-      if(e.timeStamp-lastSpawn<120)return;lastSpawn=e.timeStamp;
-      var best,bd=1e9;
-      traces.forEach(function(t){var a=t.p[2],d=(a[0]-ptr[0])*(a[0]-ptr[0])+(a[1]-ptr[1])*(a[1]-ptr[1]);if(d<bd){bd=d;best=t}});
-      if(best&&best.pulses.length<5)best.pulses.push({d:Math.min(best.len,best.seg[0]+best.seg[1]+60),v:-300,volt:true});
-    });
-    hero.addEventListener('pointerleave',function(){ptr=null});
-  }
-})();
+// Appel : n = texte dit par la voix, r = réponses possibles, f = fin [statut, classe, note de l'agent]
+const N = {
+  debut:{v:['Bonjour Madame Perrin. Ici Tilleul, la voix du CCAS de Montrival. Je suis une intelligence artificielle, et Nadia, du CCAS, suit nos appels. Je prends de vos nouvelles, comme chaque semaine. Comment allez-vous ce matin ?','Good morning, Mrs Perrin. This is Tilleul, the voice of Montrival’s care centre. I am an artificial intelligence, and Nadia, from the care team, follows our calls. I am ringing to see how you are, as I do every week. How are you this morning?'],
+    r:[['Ça va, merci. Un peu fatiguée.','I’m fine, thank you. A little tired.','besoin'],['J’ai la tête qui tourne depuis hier.','I’ve been feeling dizzy since yesterday.','malaise'],['Je préfère parler à quelqu’un.','I’d rather talk to a person.','agent'],['(Ne pas décrocher)','(Let it ring)','absent']]},
+  besoin:{v:['D’accord, reposez-vous. Avez-vous besoin de quelque chose cette semaine ?','All right, do get some rest. Is there anything you need this week?'],
+    r:[['Non, j’ai tout ce qu’il faut.','No, I have everything I need.','bien'],['Mon repas n’est pas arrivé hier.','My meal didn’t come yesterday.','repas']]},
+  bien:{v:['Très bien. Je vous rappelle la semaine prochaine, à la même heure. Bonne journée, Madame Perrin.','Very good. I will ring again next week at the same time. Have a good day, Mrs Perrin.'],f:[['Va bien','Fine'],'',['Un peu fatiguée, n’a besoin de rien. Prochain appel la semaine prochaine.','A little tired, needs nothing. Next call next week.']]},
+  repas:{v:['Je le signale tout de suite au CCAS. Quelqu’un vous rappelle ce matin. Avez-vous de quoi manger pour midi ?','I am telling the care team right now. Someone will ring you this morning. Do you have something to eat for lunch?'],f:[['À traiter','To do'],'a',['Repas d’hier non livré. Vérifier la tournée et la rappeler ce matin.','Yesterday’s meal was not delivered. Check the round and ring her this morning.']]},
+  malaise:{v:['Merci de me le dire. Je préviens Nadia et je vous la passe tout de suite. Restez assise, et gardez le téléphone près de vous. Si vous vous sentez plus mal, appelez le 15.','Thank you for telling me. I am alerting Nadia and putting her on the line now. Please stay seated and keep the phone close. If you feel worse, call the emergency number, 15.'],f:[['Urgent','Urgent'],'u',['« J’ai la tête qui tourne depuis hier. » Appel transféré à Nadia. Sa fille est à prévenir si la ligne coupe.','“I’ve been feeling dizzy since yesterday.” Call passed to Nadia. Ring her daughter if the line drops.']]},
+  agent:{v:['Bien sûr. Je vous passe Nadia, ne quittez pas.','Of course. I am putting Nadia on, please hold.'],f:[['Transféré','Passed on'],'c',['A demandé à parler à une personne. Nadia est en ligne.','Asked to speak to a person. Nadia is on the line.']]},
+  absent:{s:['Le téléphone sonne dans le vide. Tilleul rappelle à 11 h, puis à 14 h. Toujours personne : l’équipe est prévenue.','The phone rings and rings. Tilleul tries again at 11 am, then at 2 pm. Still nobody: the team is alerted.'],f:[['Pas jointe','Not reached'],'u',['Trois essais sans réponse. Appeler sa fille, sinon passer la voir.','Three attempts, no answer. Ring her daughter, or go and see her.']]}
+};
+const AUTRES = [
+  [['M. Lucien Faure, 79 ans','Mr Lucien Faure, 79'],['Va bien','Fine'],'',['Demande si le club de cartes a lieu jeudi.','Asks whether the card club is on this Thursday.']],
+  null,
+  [['Mme Odette Garnier, 91 ans','Mrs Odette Garnier, 91'],['Nouvel essai','Trying again'],'a',['Pas de réponse à 9 h 10. Prochain appel à 11 h.','No answer at 9.10 am. Next call at 11 am.']],
+  [['M. Karim Belkacem, 74 ans','Mr Karim Belkacem, 74'],['Va bien','Fine'],'',['Remercie pour le rendez-vous de lundi.','Says thank you for Monday’s appointment.']]
+];
+let hist = ['debut'], dits = [];
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = x; return e; };
+function appel(){
+  const l = L(), fil = $('#fil'), rep = $('#rep'), n = N[hist.at(-1)];
+  fil.replaceChildren(...hist.flatMap((k,i) => { const o = []; if (i && !N[k].s) o.push(el('p','m',dits[i-1][l])); o.push(N[k].s ? el('p','s',N[k].s[l]) : el('p','',N[k].v[l])); return o; }));
+  if (n.s) fil.firstChild.remove();
+  rep.replaceChildren();
+  if (n.r) { rep.append(el('p','q',l ? 'Your answer' : 'Votre réponse')); n.r.forEach(r => { const b = el('button','',r[l]); b.type = 'button'; b.onclick = () => { dits.push(r); hist.push(r[2]); appel(); }; rep.append(b); }); }
+  else { const b = el('button','',l ? 'Start the call again' : 'Recommencer l’appel'); b.type = 'button'; b.onclick = () => { hist = ['debut']; dits = []; appel(); }; rep.append(b); }
+  const moi = n.f || [['En ligne','On the line'],'c',['Appel en cours.','Call in progress.']];
+  $('#liste').replaceChildren(...AUTRES.map(a => { const d = a || [['Mme Madeleine Perrin, 82 ans','Mrs Madeleine Perrin, 82'],...moi], r = el('div', a ? 'r' : 'r moi',''); r.append(el('b','',d[0][l]), el('span','st '+d[2],d[1][l]), el('span','d',d[3][l])); return r; }));
+}
+function langue(en){
+  document.documentElement.lang = en ? 'en' : 'fr';
+  document.querySelectorAll('[data-en]').forEach(e => { e.fr ??= e.innerHTML; e.innerHTML = en ? e.dataset.en : e.fr; });
+  document.title = en ? 'Tilleul, care check-in calls' : 'Tilleul, appels des CCAS';
+  $('#lang').textContent = en ? 'Français' : 'English';
+  const loc = en ? 'en-GB' : 'fr-FR', d = new Date(), f = o => d.toLocaleDateString(loc, o);
+  $('#mois').textContent = f({month:'long'}); $('#jour').textContent = d.getDate(); $('#sem').textContent = f({weekday:'long'});
+  $('#mois12').innerHTML = Array.from({length:12}, (_,i) => `<span${i === d.getMonth() ? ' class="now"' : ''}>${new Date(2026,i,1).toLocaleDateString(loc,{month:'narrow'})}</span>`).join('');
+  const c = $('#contact'); c.replaceChildren();
+  const a = el('a','btn',MAIL); a.href = 'mailto:' + MAIL;
+  c.append(el('span','',en ? 'To talk about it, write to us:' : 'Pour en parler, écrivez-nous :'), a);
+  appel();
+}
+$('#lang').onclick = () => langue(!L());
+$('#tel').onclick = () => $('#demo').scrollIntoView();
+langue(location.hash === '#en');
+}
 </script>
 </body>
 </html>
