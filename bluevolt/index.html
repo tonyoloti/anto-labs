@@ -46,7 +46,7 @@
   <div class="t">
     <h1 data-en="Checking in on everyone, all year round">Des nouvelles de chacun, toute l’année</h1>
     <p class="lead" data-en="Tilleul phones the older and disabled residents listed on a French town’s care register. An AI voice asks how they are. The moment something is wrong, a member of the town’s social care team takes over.">Tilleul téléphone aux personnes âgées ou handicapées inscrites au registre de votre commune. Une voix IA prend de leurs nouvelles. Dès que quelque chose cloche, un agent du CCAS prend le relais.</p>
-    <div class="acts"><a class="btn" href="#demo" data-en="Answer the phone">Décrocher le téléphone</a><a class="btn b" href="#pilote" data-en="See the pilot">Voir le pilote</a></div>
+    <div class="acts"><a class="btn" id="voix" href="#demo" data-en="Talk to Tilleul">Parler à Tilleul</a><a class="btn b" href="#pilote" data-en="See the pilot">Voir le pilote</a></div>
   </div>
   <div class="cadre">
   <svg class="scene" viewBox="0 0 640 520" role="img" aria-label="Un téléphone rouge sonne sur un buffet, près d’une fenêtre qui donne sur un tilleul">
@@ -105,6 +105,7 @@
 #rep button:hover{background:var(--tilleul);color:var(--encre)}
 #direct{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:28px;padding:22px 26px;background:var(--encre2);border-radius:10px}#direct[hidden]{display:none}#direct p{margin:0;flex:1 1 340px;font-size:16px}
 #direct .btn,.raccroche{background:var(--rouge)!important;border-color:var(--rouge)!important;color:#fff!important}
+#fil.vif{max-height:min(50vh,430px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px}
 .onde{display:flex;align-items:center;gap:12px;margin:0;font-weight:700}.onde i{width:14px;height:14px;border-radius:50%;background:var(--tilleul)}.onde.parle i{animation:onde 1s infinite}@keyframes onde{50%{box-shadow:0 0 0 9px #e4e97f40}}
 .ecran{background:#fff;color:var(--encre);border-radius:10px;padding:20px 22px 8px}
 .ecran .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:14px 0;border-top:1px solid var(--trait)}
@@ -116,7 +117,7 @@
 </style>
 <section id="demo" class="band"><div class="in">
   <h2 data-en="You are Mrs Perrin, aged 82. The town hall is calling.">Vous êtes Mme Perrin, 82 ans. La mairie vous appelle.</h2>
-  <p class="lead" style="margin-top:16px" data-en="Pick an answer and watch what the care team sees at the same moment.">Choisissez une réponse et regardez ce que l’agent du CCAS voit au même moment.</p>
+  <p class="lead" style="margin-top:16px" data-en="Talk to it out loud, or pick a written answer. Watch what the care team sees at the same moment.">Parlez-lui à voix haute, ou choisissez une réponse écrite. Regardez ce que l’agent du CCAS voit au même moment.</p>
   <div id="direct" hidden><button class="btn" id="parler" type="button" data-en="Talk to Tilleul">Parler à Tilleul</button><p data-en="A real conversation, out loud, with your microphone. Play Mrs Perrin and do not say anything personal: your voice is sent to ElevenLabs, who produce the reply. Three minutes at most.">Une vraie conversation, à voix haute, avec votre micro. Jouez Mme Perrin et ne dites rien de personnel : votre voix est envoyée à ElevenLabs, qui produit la réponse. Trois minutes au plus.</p></div>
   <div class="g">
     <div><h3 data-en="On the phone">Au téléphone</h3><div id="fil" aria-live="polite"></div><div id="rep"></div></div>
@@ -218,7 +219,7 @@
 </style>
 <section id="techno" class="band"><div class="in">
   <div class="haut"><h2 data-en="No app, no tablet. Just the phone they already have.">Ni application, ni tablette. Le téléphone qu’ils ont déjà.</h2>
-  <p class="lead" style="margin:0" data-en="Without a voice there is no service: many of the people we call do not use a screen. The voice has to be warm, slow and clear, and let itself be interrupted. The pilot is designed around ElevenLabs conversational voice agents.">Sans la voix, il n’y a pas de service : beaucoup de personnes appelées n’utilisent pas d’écran. La voix doit être chaleureuse, lente et claire, et se laisser couper la parole. Le pilote est conçu autour des agents vocaux d’ElevenLabs.</p></div>
+  <p class="lead" style="margin:0" data-en="Without a voice there is no service: many of the people we call do not use a screen. The voice has to be warm, slow and clear, and let itself be interrupted. The demo above already runs on ElevenLabs voice agents, and so will the pilot.">Sans la voix, il n’y a pas de service : beaucoup de personnes appelées n’utilisent pas d’écran. La voix doit être chaleureuse, lente et claire, et se laisser couper la parole. La démonstration ci-dessus tourne déjà avec les agents vocaux d’ElevenLabs, comme le fera le pilote.</p></div>
   <ol class="chaine">
     <li><h3 data-en="She speaks">Elle parle</h3><p data-en="On an ordinary phone line, with the television on in the background.">Sur une ligne ordinaire, avec la télévision en fond.</p></li>
     <li><h3 data-en="The AI transcribes">L’IA transcrit</h3><p data-en="Hesitations and long pauses do not cut the call short.">Les hésitations et les longs silences ne coupent pas l’appel.</p></li>
@@ -354,7 +355,7 @@ async function direct(){
       onMessage: m => { v.l.push([m.source, m.message]); appel(); },
       onModeChange: m => { v.p = m.mode === 'speaking'; v.e = v.p ? ['Tilleul parle','Tilleul is speaking'] : ['À vous, Tilleul écoute','Your turn, Tilleul is listening']; if (!v.fini) appel(); },
       onDisconnect: () => fin(['Appel terminé','Call ended']),
-      onError: () => fin(['La ligne a coupé. Réessayez dans un instant.','The line dropped. Please try again in a moment.']),
+      onError: () => fin(['L’appel vocal n’est pas disponible pour l’instant. Les réponses écrites marchent toujours.','The voice call is not available right now. The written answers still work.']),
       clientTools: {noter_appel: ({statut, note}) => { const s = STATUTS[statut] || STATUTS.a_traiter, n = String(note || '').slice(0, 220); v.n = [s[0], s[1], [n, n]]; appel(); return 'noté'; }}
     });
     if (v.fini) return v.c.endSession();
@@ -363,10 +364,11 @@ async function direct(){
 }
 function appel(){
   const l = L(), fil = $('#fil'), rep = $('#rep'), n = N[hist.at(-1)];
+  fil.className = vif ? 'vif' : '';
   $('#direct').hidden = !AGENTS[l] || !!vif;
   if (vif) {
     const v = vif, e = el('p', 'onde' + (v.p && !v.fini ? ' parle' : '')); e.append(el('i'), el('span', '', v.e[l]));
-    fil.replaceChildren(...v.l.map(([q, t]) => el('p', q === 'user' ? 'm' : '', t)));
+    fil.replaceChildren(...v.l.map(([q, t]) => el('p', q === 'user' ? 'm' : '', t))); fil.scrollTop = fil.scrollHeight;
     rep.replaceChildren(e, ...(v.fini ? [bouton(l ? 'Call again' : 'Rappeler', direct), bouton(l ? 'Use the written demo' : 'Passer à la démonstration écrite', () => { vif = null; hist = ['debut']; dits = []; appel(); })] : [bouton(l ? 'Hang up' : 'Raccrocher', () => { v.c ? v.c.endSession() : 0; v.fini = true; clearTimeout(v.t); v.e = ['Appel terminé','Call ended']; appel(); }, 'raccroche')]));
     return tableau(v.n || (v.fini ? [['Terminé','Ended'],'',['Appel terminé avant la fin des questions.','The call ended before the last question.']] : null));
   }
@@ -392,7 +394,8 @@ document.addEventListener('langue', () => {
   appel();
 });
 $('#parler').onclick = direct;
-$('#tel').onclick = () => $('#demo').scrollIntoView();
+$('#voix').onclick = () => setTimeout(() => $('#parler').focus({preventScroll:true}));
+$('#tel').onclick = () => $('#voix').click();
 }
 </script>
 </body>
