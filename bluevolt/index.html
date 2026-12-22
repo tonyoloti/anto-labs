@@ -111,7 +111,7 @@
 .ecran .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:14px 0;border-top:1px solid var(--trait)}
 .ecran b{font-weight:700}.ecran .d{grid-column:1/-1;font-size:15.5px;color:var(--gris)}
 .st{font-size:14.5px;font-weight:700;padding:3px 10px;border-radius:4px;align-self:start;background:var(--pale)}
-.st.u{background:var(--rouge);color:#fff}.st.a{background:#e6e4f3}.st.c{background:var(--encre2);color:#fff}
+.st.u{background:#fbe3df;color:#8e2013}.st.a{background:#e6e4f3}.st.c{background:var(--encre2);color:#fff}
 .ecran .moi{margin:0 -22px;padding:16px 22px;background:var(--pale)}.ecran .moi .d{color:var(--encre)}
 @media(max-width:860px){#demo .g{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -191,16 +191,16 @@
     <li><h3 data-en="You choose who">Vous choisissez qui</h3><p data-en="The staff named by the mayor select the people to call and the trusted contact for each.">Les agents désignés par le maire sélectionnent les personnes à appeler et, pour chacune, le proche à prévenir.</p></li>
     <li><h3 data-en="You set the rules">Vous fixez les règles</h3><p data-en="Day, time, questions, number of attempts, and the words that must trigger an alert.">Le jour, l’heure, les questions, le nombre d’essais et les mots qui doivent déclencher une alerte.</p></li>
     <li><h3 data-en="Tilleul calls">Tilleul appelle</h3><p data-en="On a landline or a mobile. It waits, repeats, and tries again when nobody picks up.">Sur un fixe ou un mobile. La voix laisse le temps de répondre, répète, et rappelle quand personne ne décroche.</p></li>
-    <li><h3 data-en="Your team takes over">Votre équipe reprend</h3><p data-en="Urgent cases come first, with what was said and the number to call back.">Les situations urgentes passent en premier, avec ce qui a été dit et le numéro à rappeler.</p></li>
+    <li><h3 data-en="Your team takes over">Votre équipe reprend</h3><p data-en="They read the person’s exact words, judge how urgent it is and ring back. Tilleul never decides for them.">Elle lit les mots exacts de la personne, juge de l’urgence et rappelle. Tilleul ne décide jamais à sa place.</p></li>
   </ol>
   <div class="deux">
     <div><h3 data-en="What the voice does">Ce que la voix fait</h3><ul>
       <li data-en="Says it is an AI in its very first sentence">Dire qu’elle est une IA dès sa première phrase</li>
       <li data-en="Asks simple questions and listens to the answer">Poser des questions simples et écouter la réponse</li>
       <li data-en="Puts a person on the line whenever asked">Passer un agent dès qu’on le lui demande</li>
-      <li data-en="Alerts the team when in doubt">Prévenir l’équipe au moindre doute</li></ul></div>
+      <li data-en="Alerts the team when it hears a word from your list">Prévenir l’équipe dès qu’elle entend un mot de votre liste</li></ul></div>
     <div><h3 data-en="What it never does">Ce qu’elle ne fait jamais</h3><ul>
-      <li data-en="Give a medical opinion">Donner un avis médical</li>
+      <li data-en="Give a medical opinion or judge how urgent a case is">Donner un avis médical ou juger de l’urgence</li>
       <li data-en="Replace the emergency services">Remplacer le 15 ou le 112</li>
       <li data-en="Sell or advertise anything">Vendre quoi que ce soit ou faire de la publicité</li>
       <li data-en="Call someone who has said no">Rappeler une personne qui a dit non</li></ul></div>
@@ -225,7 +225,7 @@
     <li><h3 data-en="The AI transcribes">L’IA transcrit</h3><p data-en="Hesitations and long pauses do not cut the call short.">Les hésitations et les longs silences ne coupent pas l’appel.</p></li>
     <li><h3 data-en="It follows your rules">Elle suit vos règles</h3><p data-en="A language model picks the next question within the limits set by the town.">Un modèle de langage choisit la question suivante, dans le cadre fixé par la commune.</p></li>
     <li><h3 data-en="The voice answers">La voix répond</h3><p data-en="At once, in a natural voice, at the right pace.">Tout de suite, d’une voix naturelle et au bon rythme.</p></li>
-    <li><h3 data-en="A person decides">Un humain décide</h3><p data-en="Any alert, doubt or failure goes to the care team.">Alerte, doute ou panne : tout remonte à l’équipe du CCAS.</p></li>
+    <li><h3 data-en="A person decides">Un humain décide</h3><p data-en="A word from the list, a request or a failure: everything goes to the care team, who decide.">Mot de la liste, demande ou panne : tout remonte à l’équipe du CCAS, qui juge.</p></li>
   </ol>
 </div></section>
 
@@ -328,7 +328,7 @@ const N = {
     r:[['Non, j’ai tout ce qu’il faut.','No, I have everything I need.','bien'],['Mon repas n’est pas arrivé hier.','My meal didn’t come yesterday.','repas']]},
   bien:{v:['Très bien. Je vous rappelle la semaine prochaine, à la même heure. Bonne journée, Madame Perrin.','Very good. I will ring again next week at the same time. Have a good day, Mrs Perrin.'],f:[['Va bien','Fine'],'',['Un peu fatiguée, n’a besoin de rien. Prochain appel la semaine prochaine.','A little tired, needs nothing. Next call next week.']]},
   repas:{v:['Je le signale tout de suite au CCAS. Quelqu’un vous rappelle ce matin. Avez-vous de quoi manger pour midi ?','I am telling the care team right now. Someone will ring you this morning. Do you have something to eat for lunch?'],f:[['À traiter','To do'],'a',['Repas d’hier non livré. Vérifier la tournée et la rappeler ce matin.','Yesterday’s meal was not delivered. Check the round and ring her this morning.']]},
-  malaise:{v:['Merci de me le dire. Je préviens Nadia et je vous la passe tout de suite. Restez assise, et gardez le téléphone près de vous. Si vous vous sentez plus mal, appelez le 15.','Thank you for telling me. I am alerting Nadia and putting her on the line now. Please stay seated and keep the phone close. If you feel worse, call the emergency number, 15.'],f:[['Urgent','Urgent'],'u',['« J’ai la tête qui tourne depuis hier. » Appel transféré à Nadia. Sa fille est à prévenir si la ligne coupe.','“I’ve been feeling dizzy since yesterday.” Call passed to Nadia. Ring her daughter if the line drops.']]},
+  malaise:{v:['Merci de me le dire. Je préviens Nadia et je vous la passe tout de suite. Restez assise, et gardez le téléphone près de vous. Si vous vous sentez plus mal, appelez le 15.','Thank you for telling me. I am alerting Nadia and putting her on the line now. Please stay seated and keep the phone close. If you feel worse, call the emergency number, 15.'],f:[['À rappeler','Call back'],'u',['« J’ai la tête qui tourne depuis hier. » Appel transféré à Nadia. Sa fille est à prévenir si la ligne coupe.','“I’ve been feeling dizzy since yesterday.” Call passed to Nadia. Ring her daughter if the line drops.']]},
   agent:{v:['Bien sûr. Je vous passe Nadia, ne quittez pas.','Of course. I am putting Nadia on, please hold.'],f:[['Transféré','Passed on'],'c',['A demandé à parler à une personne. Nadia est en ligne.','Asked to speak to a person. Nadia is on the line.']]},
   absent:{s:['Le téléphone sonne dans le vide. Tilleul rappelle à 11 h, puis à 14 h. Toujours personne : l’équipe est prévenue.','The phone rings and rings. Tilleul tries again at 11 am, then at 2 pm. Still nobody: the team is alerted.'],f:[['Pas jointe','Not reached'],'u',['Trois essais sans réponse. Appeler sa fille, sinon passer la voir.','Three attempts, no answer. Ring her daughter, or go and see her.']]}
 };
@@ -340,7 +340,7 @@ const AUTRES = [
 ];
 // Appel en direct : identifiants publics des agents vocaux, [français, anglais]. Vide, seule la démonstration écrite s'affiche.
 const AGENTS = ['agent_4501mafr88f9fnkthebkqxpbc49f', 'agent_0901mafrrga3eh2vgqdeetceqbh1'];
-const STATUTS = {va_bien:[['Va bien','Fine'],''], a_traiter:[['À traiter','To do'],'a'], urgent:[['Urgent','Urgent'],'u'], transfere:[['Transféré','Passed on'],'c']};
+const STATUTS = {va_bien:[['Va bien','Fine'],''], a_traiter:[['À traiter','To do'],'a'], a_rappeler:[['À rappeler','Call back'],'u'], transfere:[['Transféré','Passed on'],'c']};
 let vif = null, hist = ['debut'], dits = [];
 const bouton = (t, clic, c = '') => { const b = el('button', c, t); b.type = 'button'; b.onclick = clic; return b; };
 async function direct(){
