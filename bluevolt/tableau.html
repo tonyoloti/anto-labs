@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Dashboard, Tilleul">Tableau de bord, Tilleul</title>
+<meta name="description" content="La maquette interactive du tableau de bord : les appels du matin, les alertes à traiter et les règles d’appel fixées par la commune.">
+<meta property="og:title" content="Tableau de bord, Tilleul">
+<meta property="og:description" content="La maquette interactive du tableau de bord : les appels du matin, les alertes à traiter et les règles d’appel fixées par la commune.">
+<meta property="og:image" content="https://bluevolt.fr/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23e4e97f%22/%3E%3Cg%20transform%3D%22translate%284%201.500%29%20scale%28.82%29%22%3E%3Cpath%20d%3D%22M6%201C16%206%2019%2020%2012%2034%202%2026-1%2010%206%201Z%22%20fill%3D%22%234f7f35%22/%3E%3Cpath%20d%3D%22M11%2013c6%202%209%205%2011%209M17%2016c5%200%207%201%209%204%22%20fill%3D%22none%22%20stroke%3D%22%232b2459%22%20stroke-width%3D%222.200%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2225%22%20r%3D%223.600%22%20fill%3D%22%232b2459%22/%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2222%22%20r%3D%223%22%20fill%3D%22%232b2459%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<script src="langue.js"></script>
+<style>
+.bureau{background:var(--encre);padding-top:clamp(28px,4vw,56px)}
+.app{background:#fff;border-radius:10px;overflow:hidden}
+.barre{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;padding:20px 26px 0;border-bottom:1px solid var(--trait)}
+.com{margin:0 0 16px}.com b{display:block;font-size:19px}.com span{color:var(--gris);font-size:15.5px}
+.tabs{display:flex;gap:4px}.tabs button{border:0;background:none;color:var(--gris);font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:14px 14px 13px;border-bottom:4px solid transparent;cursor:pointer;min-height:48px}.tabs [aria-selected=true]{color:var(--encre);border-color:var(--rouge)}
+.bilan{font:400 clamp(21px,2.2vw,27px)/1.3 "Young Serif",Georgia,serif;margin:24px 26px 16px;max-width:44ch}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;padding:0 26px 20px}.filtres button,.choix button{border:1.5px solid #b9b5d3;background:#fff;color:var(--encre);border-radius:6px;font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.2;padding:9px 13px;min-height:44px;cursor:pointer}.filtres [aria-pressed=true],.choix [aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.vue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-top:1px solid var(--trait)}
+#gens{border-right:1px solid var(--trait)}#gens button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--trait);background:#fff;color:inherit;font-family:inherit;font-size:16.5px;line-height:1.4;padding:14px 20px 14px 26px;cursor:pointer}
+#gens button:hover{background:#faf9fd}#gens [aria-current=true]{background:var(--pale)!important;box-shadow:inset 6px 0 var(--encre)}#gens b{font-weight:700}#gens .d{grid-column:1/-1;color:var(--gris);font-size:15.5px}
+.st{font-size:14.5px;font-weight:700;padding:3px 10px;border-radius:4px;align-self:start;background:var(--pale);white-space:nowrap}.st.u{background:var(--rouge);color:#fff}.st.a{background:#e6e4f3}.st.n{background:#fbe3df;color:#8e2013}.st.t{background:#e3efdc;color:#2f5420}
+#fiche{padding:24px 28px 30px;outline:0}#fiche h2{font-size:28px}#fiche .infos{margin:8px 0 18px;color:var(--gris);font-size:16px}
+.fil{display:grid;gap:10px;margin:0 0 22px}.fil p{margin:0;padding:11px 15px;max-width:90%;border-radius:4px 14px 14px 14px;background:#efedf7;font-size:16px;line-height:1.5}.fil p.m{justify-self:end;background:var(--tilleul);border-radius:14px 4px 14px 14px}.fil p.s{background:none;padding:0;color:var(--gris);max-width:none}.fil p.k{outline:3px solid var(--rouge)}
+.faire{border-top:3px solid var(--encre);padding-top:16px;margin-bottom:20px}.faire b{display:block}.gestes{display:flex;flex-wrap:wrap;gap:10px}
+#retour{display:none}
+.regles{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);padding:10px 26px 30px;align-items:start}
+.regles fieldset,.regles .cp{border:0;margin:0;padding:18px 0;border-bottom:1px solid var(--trait)}.regles legend,.regles label.l{font-weight:700;padding:0;margin-bottom:10px;display:block;float:left;width:100%}.regles legend+*{clear:both}
+.choix{display:flex;flex-wrap:wrap;gap:8px}.regles input,.regles select{font-family:inherit;font-size:16.5px;color:inherit;min-height:46px;padding:8px 12px;border:1.5px solid #8f8bb0;border-radius:6px;background:#fff;max-width:100%}
+.mots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.mots button{border:0;border-radius:6px;background:#fbe3df;color:#8e2013;font-family:inherit;font-size:15.5px;font-weight:600;min-height:44px;padding:8px 13px;cursor:pointer}
+.ajout{display:flex;gap:8px;flex-wrap:wrap}.ajout input{flex:1 1 180px}
+.resume{background:var(--pale);padding:24px 26px;margin-top:22px;position:sticky;top:16px}.resume h2{font-size:25px;margin-bottom:12px}.resume p:last-child{margin:0}
+@media(max-width:860px){.vue,.regles{grid-template-columns:minmax(0,1fr)}#gens{border-right:0}.vue.ouvert #gens{display:none}.vue:not(.ouvert) #fiche{display:none}#retour{display:inline-flex;margin-bottom:18px}.barre,.filtres,.regles{padding-left:18px;padding-right:18px}.bilan{margin-left:18px;margin-right:18px}#gens button{padding-left:18px}#fiche{padding:20px 18px 26px}.resume{position:static}}
+</style>
+</head>
+<body>
+<header class="tete"><div class="in">
+<nav aria-label="Navigation principale">
+  <a class="logo" data-p href="index.html" id="haut"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M6 1C16 6 19 20 12 34 2 26-1 10 6 1Z" fill="#4f7f35"/><path d="M8 5c3 8 4 16 4 25" fill="none" stroke="#e4e97f" stroke-width="1.4"/><path d="M11 13c6 2 9 5 11 9M17 16c5 0 7 1 9 4" fill="none" stroke="#2b2459" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="25" r="3.2" fill="#2b2459"/><circle cx="27" cy="22" r="2.6" fill="#2b2459"/></svg><span>Tilleul<small data-en="by Bluevolt Technology">par Bluevolt Technology</small></span></a>
+  <a data-p href="index.html#demo" data-en="The call">L’appel</a>
+  <a data-p href="tableau.html" aria-current="page" data-en="Software">Logiciel</a>
+  <a data-p href="index.html#pilote" data-en="Pilot">Pilote</a>
+  <a data-p href="donnees.html" data-en="Data">Données</a>
+  <a data-p href="entreprise.html" data-en="Company">Entreprise</a>
+  <button class="btn b" id="lang" type="button">English</button>
+</nav>
+<h1 data-en="One page to open every morning">Le matin, une seule page à ouvrir</h1>
+<p class="lead" data-en="The people who need you are at the top. Open a call, read what was said, then mark it as handled.">Les personnes qui ont besoin de vous sont en haut. Ouvrez un appel, lisez ce qui a été dit, puis marquez-le comme traité.</p>
+</div></header>
+<main>
+<section class="band bureau"><div class="in"><div class="app">
+ <div class="barre"><p class="com"><b data-en="Montrival care centre">CCAS de Montrival</b><span id="date"></span></p><div role="tablist" class="tabs" aria-label="Tableau de bord"><button role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button" data-en="Today’s calls">Appels du jour</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" type="button" data-en="Call rules">Règles d’appel</button></div></div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1"><p class="bilan" id="bilan" aria-live="polite"></p><div class="filtres" id="filtres"></div><div class="vue"><div id="gens"></div><div id="fiche" aria-live="polite" tabindex="-1"></div></div></div>
+ <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="regles" id="regles"></div></div>
+</div><p class="note" style="color:#c9c5e4;margin:18px 0 0" data-en="Interactive mock-up. The town, the people and the phone numbers are fictional, and no call is made.">Maquette interactive. La commune, les personnes et les numéros sont fictifs, et aucun appel n’est passé.</p></div></section>
+</main>
+<footer><div class="in"><p class="n">Tilleul</p><p data-en="A service in preparation by Bluevolt Technology, SASU, registered in Versailles under number 944 798 545.">Un service en préparation de Bluevolt Technology, SASU, RCS Versailles 944 798 545.</p><p class="p"><a data-p href="tableau.html" data-en="Software">Logiciel</a><a data-p href="donnees.html" data-en="Data">Données</a><a data-p href="entreprise.html" data-en="Company">Entreprise</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a><a href="#haut" data-en="Back to top">Retour en haut</a></p></div></footer>
+<script>
+{
+// Chaque personne : nom, téléphone, proche, statut, résumé, échange (v = la voix, m = la personne, k = phrase d'alerte, s = note), à faire
+const B = ['Bonjour, ici Tilleul, la voix du CCAS de Montrival. Je suis une intelligence artificielle. Comment allez-vous ce matin ?','Good morning, this is Tilleul, the voice of Montrival’s care centre. I am an artificial intelligence. How are you this morning?'];
+const FIN = ['Très bien. Je vous rappelle la semaine prochaine. Bonne journée.','Very good. I will ring again next week. Have a good day.'];
+const G = [
+ {n:['Mme Madeleine Perrin, 82 ans','Mrs Madeleine Perrin, 82'],t:'01 99 00 14 27',p:['sa fille Claire, 06 39 98 21 40','her daughter Claire, 06 39 98 21 40'],h:'9:04',s:'u',r:['« J’ai la tête qui tourne depuis hier. »','“I’ve been feeling dizzy since yesterday.”'],e:[['v',B],['k',['J’ai la tête qui tourne depuis hier.','I’ve been feeling dizzy since yesterday.']],['v',['Je préviens le CCAS tout de suite et je vous passe Nadia. Restez assise. Si vous vous sentez plus mal, appelez le 15.','I am alerting the care team and putting Nadia on now. Please stay seated. If you feel worse, call 15.']],['s',['Appel transféré à Nadia à 9:05.','Call passed to Nadia at 9:05.']]],f:['Rappeler Mme Perrin avant 10 h, puis prévenir sa fille.','Ring Mrs Perrin before 10 am, then tell her daughter.']},
+ {n:['Mme Odette Garnier, 91 ans','Mrs Odette Garnier, 91'],t:'01 99 00 08 63',p:['son neveu Marc, 06 39 98 05 17','her nephew Marc, 06 39 98 05 17'],h:'9:10',s:'n',r:['Trois appels sans réponse.','Three calls, no answer.'],e:[['s',['9:10, pas de réponse.','9:10, no answer.']],['s',['10:10, pas de réponse.','10:10, no answer.']],['s',['11:10, pas de réponse. L’équipe est prévenue.','11:10, no answer. The team is alerted.']]],f:['Appeler son neveu. S’il ne sait pas où elle est, passer la voir.','Ring her nephew. If he does not know where she is, go and see her.']},
+ {n:['Mme Simone Roche, 88 ans','Mrs Simone Roche, 88'],t:'01 99 00 31 72',p:['sa voisine Lise, 06 39 98 44 09','her neighbour Lise, 06 39 98 44 09'],h:'9:16',s:'a',r:['Son chauffage est en panne depuis dimanche.','Her heating has been off since Sunday.'],e:[['v',B],['m',['Il fait froid chez moi, le chauffage ne marche plus depuis dimanche.','It’s cold in here, the heating stopped on Sunday.']],['v',['Je le signale au CCAS. Avez-vous un autre moyen de vous réchauffer ?','I am telling the care team. Do you have another way to keep warm?']],['m',['Une couverture, et la cuisine est chaude.','A blanket, and the kitchen is warm.']]],f:['Appeler le bailleur aujourd’hui et proposer un radiateur.','Call the landlord today and offer a heater.']},
+ {n:['M. Henri Lemoine, 84 ans','Mr Henri Lemoine, 84'],t:'01 99 00 27 58',p:['son fils Paul, 06 39 98 73 31','his son Paul, 06 39 98 73 31'],h:'9:21',s:'a',r:['Son repas d’hier n’est pas arrivé.','Yesterday’s meal did not arrive.'],e:[['v',B],['m',['Ça va. Mais mon repas n’est pas arrivé hier.','I’m fine. But my meal didn’t come yesterday.']],['v',['Je le signale tout de suite. Avez-vous de quoi manger pour midi ?','I am reporting it right now. Do you have something for lunch?']],['m',['Oui, j’ai de la soupe.','Yes, I have some soup.']]],f:['Vérifier la tournée de portage et le rappeler ce matin.','Check the delivery round and ring him this morning.']},
+ {n:['M. Lucien Faure, 79 ans','Mr Lucien Faure, 79'],t:'01 99 00 19 05',p:['sa sœur Jeanne, 06 39 98 12 66','his sister Jeanne, 06 39 98 12 66'],h:'9:02',s:'o',r:['Demande si le club de cartes a lieu jeudi.','Asks whether the card club is on this Thursday.'],e:[['v',B],['m',['Bien, merci. Il y a le club de cartes jeudi ?','Fine, thank you. Is the card club on this Thursday?']],['v',['Je pose la question au CCAS, qui vous répondra. Bonne journée, Monsieur Faure.','I will ask the care team and they will let you know. Have a good day, Mr Faure.']]]},
+ {n:['M. Karim Belkacem, 74 ans','Mr Karim Belkacem, 74'],t:'01 99 00 42 11',p:['sa femme Samia, 06 39 98 60 24','his wife Samia, 06 39 98 60 24'],h:'9:07',s:'o',r:['Remercie pour le rendez-vous de lundi.','Says thank you for Monday’s appointment.'],e:[['v',B],['m',['Très bien. Dites merci au CCAS pour lundi.','Very well. Please thank the team for Monday.']],['v',FIN]]},
+ {n:['Mme Josette Marchand, 77 ans','Mrs Josette Marchand, 77'],t:'01 99 00 36 90',p:['son fils Luc, 06 39 98 18 52','her son Luc, 06 39 98 18 52'],h:'9:13',s:'o',r:['En forme, sa petite-fille est là.','Doing well, her granddaughter is visiting.'],e:[['v',B],['m',['En pleine forme, ma petite-fille est là pour la semaine.','Never better, my granddaughter is here all week.']],['v',FIN]]},
+ {n:['M. André Colin, 90 ans','Mr André Colin, 90'],t:'01 99 00 05 48',p:['sa fille Anne, 06 39 98 37 80','his daughter Anne, 06 39 98 37 80'],h:'9:18',s:'o',r:['A fait répéter deux fois. N’a besoin de rien.','Asked to hear it twice. Needs nothing.'],e:[['v',B],['m',['Comment ? Parlez plus fort.','Pardon? Speak up.']],['v',['Bonjour, Monsieur Colin. C’est Tilleul, la voix IA du CCAS. Est-ce que vous allez bien ?','Good morning, Mr Colin. This is Tilleul, the care centre’s AI voice. Are you well?']],['m',['Ah, oui. Oui, ça va.','Oh, yes. Yes, I’m fine.']],['v',FIN]]}
+];
+const ST = {u:['Urgent','Urgent'],n:['Pas jointe','Not reached'],a:['À traiter','To do'],o:['Va bien','Fine'],t:['Traité','Handled']};
+const FI = [['tous',['Tous','All']],['u',['Urgent','Urgent']],['n',['Pas jointe','Not reached']],['a',['À traiter','To do']],['o',['Vont bien','Fine']],['t',['Traités','Handled']]];
+let ici = 0, filtre = 'tous';
+const etat = g => g.fait ? 't' : g.s;
+const bouton = (txt, clic, c) => { const b = el('button', c, txt); b.type = 'button'; b.onclick = clic; return b; };
+const h = x => L() ? x : x.replace(':',' h ');
+const lieux = (x) => x.replace(/(\d{1,2}):(\d\d)/g, (_,a,b) => L() ? a+':'+b : a+' h '+b);
+
+function jour(ouvrir){
+  const l = L(), nb = k => G.filter(g => etat(g) === k).length, reste = nb('u') + nb('n') + nb('a');
+  $('#date').textContent = new Date().toLocaleDateString(l ? 'en-GB' : 'fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#bilan').textContent = reste ? (l ? `${G.length} people called. ${reste} still ${reste > 1 ? 'need' : 'needs'} you.` : `${G.length} personnes appelées. ${reste} ${reste > 1 ? 'ont' : 'a'} encore besoin de vous.`) : (l ? `${G.length} people called. Everything is handled.` : `${G.length} personnes appelées. Tout est traité.`);
+  $('#filtres').replaceChildren(...FI.map(([k,t]) => { const n = k === 'tous' ? G.length : nb(k), b = bouton(`${t[l]} ${n}`, () => { filtre = k; jour(); }); b.setAttribute('aria-pressed', filtre === k); return b; }));
+  const vus = G.map((g,i) => [g,i]).filter(([g]) => filtre === 'tous' || etat(g) === filtre);
+  $('#gens').replaceChildren(...vus.map(([g,i]) => { const b = bouton('', () => { ici = i; jour(true); }); b.append(el('b','',g.n[l]), el('span','st '+etat(g),ST[etat(g)][l]), el('span','d',g.r[l])); b.setAttribute('aria-current', i === ici); return b; }));
+  if (!vus.length) $('#gens').append(el('p','note',l ? 'Nobody in this list.' : 'Personne dans cette liste.')), $('#gens').lastChild.style.padding = '20px 26px';
+  const g = G[ici], f = $('#fiche'), fil = el('div','fil');
+  fil.append(...g.e.map(([c,t]) => el('p', c === 'v' ? '' : c === 'k' ? 'm k' : c, lieux(t[l]))));
+  f.replaceChildren(bouton(l ? 'Back to the list' : 'Retour à la liste', () => $('.vue').classList.remove('ouvert'), 'btn b'), el('h2','',g.n[l]), el('p','infos',(l ? `Called at ${h(g.h)}. Phone ${g.t}. Trusted contact: ` : `Appel de ${h(g.h)}. Téléphone ${g.t}. Proche : `) + g.p[l] + '.'), fil);
+  f.firstChild.id = 'retour';
+  if (g.f) {
+    const d = el('div','faire'), a = el('div','gestes'); d.append(el('b','',l ? 'What to do' : 'À faire'), el('span','',g.f[l])); f.append(d);
+    if (g.fait) a.append(el('p','',l ? 'Handled by Nadia just now.' : 'Traité par Nadia à l’instant.'), bouton(l ? 'Undo' : 'Annuler', () => { g.fait = false; jour(); }, 'btn b'));
+    else a.append(bouton(l ? 'Mark as handled' : 'Marquer comme traité', () => { g.fait = true; jour(); }, 'btn'));
+    f.append(a);
+  }
+  if (ouvrir) { $('.vue').classList.add('ouvert'); f.focus({preventScroll:true}); if (innerWidth <= 860) $('.vue').scrollIntoView(); }
+}
+
+// Règles d'appel
+const J = [['Lun','Mon'],['Mar','Tue'],['Mer','Wed'],['Jeu','Thu'],['Ven','Fri'],['Sam','Sat'],['Dim','Sun']];
+const R = {j:[1,1,1,1,1,0,0],de:9,a:12,x:3,f:1,n:200,m:[['tombé','fallen'],['tête qui tourne','dizzy'],['mal à la poitrine','chest pain'],['froid','cold'],['pas mangé','not eaten']]};
+const FR = [[1,['Une fois par semaine','Once a week']],[2,['Deux fois par semaine','Twice a week']],[7,['Tous les jours, en canicule','Every day, during a heatwave']]];
+function liste(id, titre, opts, val, change){ const d = el('div','cp'), b = el('label','l',titre), s = el('select'); b.htmlFor = s.id = id; opts.forEach(([v,t]) => { const o = el('option','',t); o.value = v; o.selected = v === val; s.append(o); }); s.onchange = () => { change(+s.value); regles(id); }; d.append(b, s); return d; }
+function regles(garde){
+  const l = L(), g = el('div'), heure = x => l ? `${x}:00` : `${x} h`;
+  const fj = el('fieldset'), cj = el('div','choix'); fj.append(el('legend','',l ? 'Calling days' : 'Jours d’appel'), cj);
+  J.forEach((t,i) => { const b = bouton(t[l], () => { R.j[i] ^= 1; if (!R.j.some(Boolean)) R.j[i] = 1; if (R.f === 7 && R.j.includes(0)) R.f = 1; regles('j'+i); }); b.id = 'j'+i; b.setAttribute('aria-pressed', !!R.j[i]); cj.append(b); });
+  const hs = Array.from({length:10}, (_,i) => [i+9, heure(i+9)]);
+  const mots = el('fieldset'), cm = el('div','mots'), fa = el('form','ajout'), inp = el('input'); inp.id = 'mot'; inp.maxLength = 40; inp.setAttribute('aria-label', l ? 'New alert word' : 'Nouveau mot d’alerte'); inp.placeholder = l ? 'Add a word' : 'Ajouter un mot';
+  R.m.forEach((m,i) => { const b = bouton(m[l] + '  ×', () => { R.m.splice(i,1); regles('mot'); }); b.setAttribute('aria-label', (l ? 'Remove ' : 'Retirer ') + m[l]); cm.append(b); });
+  const ok = el('button','btn b',l ? 'Add' : 'Ajouter'); fa.append(inp, ok); fa.onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (v) { R.m.push([v,v]); regles('mot'); } };
+  mots.append(el('legend','',l ? 'Words that alert the team' : 'Mots qui préviennent l’équipe'), cm, fa);
+  const dn = el('div','cp'), ln = el('label','l',l ? 'People to call' : 'Personnes à appeler'), n = el('input'); n.type = 'number'; n.min = 1; n.max = 5000; n.value = R.n; ln.htmlFor = n.id = 'nb'; n.oninput = () => { R.n = Math.min(5000, Math.max(1, Math.round(+n.value) || 1)); resume(); }; dn.append(ln, n);
+  g.append(dn, liste('fq', l ? 'How often' : 'Rythme', FR.map(([v,t]) => [v,t[l]]), R.f, v => { R.f = v; if (v === 7) R.j = R.j.map(() => 1); }), fj,
+    liste('de', l ? 'First call' : 'Premier appel', hs.filter(([v]) => v < R.a), R.de, v => R.de = v), liste('a', l ? 'Last call' : 'Dernier appel', hs.concat([[19,heure(19)]]).filter(([v]) => v > R.de), R.a, v => R.a = v),
+    liste('es', l ? 'Attempts before alerting the team' : 'Essais avant de prévenir l’équipe', [1,2,3,4,5].map(x => [x,String(x)]), R.x, v => R.x = v), mots);
+  $('#regles').replaceChildren(g, el('div','resume')); resume();
+  if (garde) document.getElementById(garde)?.focus();
+}
+function resume(){
+  const l = L(), nf0 = x => Math.round(x).toLocaleString(l ? 'en-GB' : 'fr-FR'), k = R.n * R.f * 52 / 12, appels = Math.round(k / 10) * 10 || Math.round(k), mn = Math.round(k * 3), duree = mn < 60 ? `${mn} minutes` : mn < 600 ? (l ? `${Math.floor(mn/60)} h ${mn%60} min` : `${Math.floor(mn/60)} h ${String(mn%60).padStart(2,'0')}`) : `${nf0(mn/60)} ${l ? 'hours' : 'heures'}`, nf = x => x.toLocaleString(l ? 'en-GB' : 'fr-FR'), js = J.filter((_,i) => R.j[i]).map(t => t[l].toLowerCase()).join(', ');
+  $('.resume').replaceChildren(el('h2','',l ? 'What Tilleul will do' : 'Ce que Tilleul fera'),
+    el('p','',l ? `Call ${nf(R.n)} ${R.n > 1 ? 'people' : 'person'}, ${FR.find(f => f[0] === R.f)[1][1].toLowerCase()}, between ${R.de}:00 and ${R.a}:00 (${js.replace(/\b\w/g, c => c.toUpperCase())}).` : `Appeler ${nf(R.n)} personne${R.n > 1 ? 's' : ''}, ${FR.find(f => f[0] === R.f)[1][0].toLowerCase()}, entre ${R.de} h et ${R.a} h (${js}).`),
+    el('p','',l ? `If nobody answers after ${R.x} ${R.x > 1 ? 'attempts' : 'attempt'}, or if one of the ${R.m.length} alert words is heard, the team is told at once.` : `Sans réponse après ${R.x} essai${R.x > 1 ? 's' : ''}, ou si l’un des ${R.m.length} mots d’alerte est prononcé, l’équipe est prévenue aussitôt.`),
+    el('p','',l ? `That is about ${nf(appels)} calls a month, or ${duree} of conversation at three minutes each.` : `Cela fait environ ${nf(appels)} appels par mois, soit ${duree} de conversation à trois minutes l’appel.`));
+}
+const onglet = n => [1,2].forEach(i => { $('#t'+i).setAttribute('aria-selected', i === n); $('#p'+i).hidden = i !== n; });
+$('#t1').onclick = () => onglet(1); $('#t2').onclick = () => onglet(2);
+document.querySelector('.tabs').onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const n = $('#t1').getAttribute('aria-selected') === 'true' ? 2 : 1; onglet(n); $('#t'+n).focus(); } };
+document.addEventListener('langue', () => { jour(); regles(); });
+}
+</script>
+</body>
+</html>

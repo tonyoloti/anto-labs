@@ -3,54 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tilleul, appels des CCAS</title>
+<title data-en="Tilleul, care check-in calls">Tilleul, appels des CCAS</title>
+<meta property="og:image" content="https://bluevolt.fr/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Tilleul, des nouvelles de chacun, toute l’année">
 <meta property="og:description" content="Une voix IA téléphone aux personnes inscrites au registre communal et prévient le CCAS dès que quelque chose cloche.">
 <meta name="description" content="Tilleul appelle les personnes inscrites au registre communal, prend de leurs nouvelles et prévient le CCAS dès que quelque chose cloche.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23e4e97f%22/%3E%3Cg%20transform%3D%22translate%284%201.500%29%20scale%28.82%29%22%3E%3Cpath%20d%3D%22M6%201C16%206%2019%2020%2012%2034%202%2026-1%2010%206%201Z%22%20fill%3D%22%234f7f35%22/%3E%3Cpath%20d%3D%22M11%2013c6%202%209%205%2011%209M17%2016c5%200%207%201%209%204%22%20fill%3D%22none%22%20stroke%3D%22%232b2459%22%20stroke-width%3D%222.200%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2225%22%20r%3D%223.600%22%20fill%3D%22%232b2459%22/%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2222%22%20r%3D%223%22%20fill%3D%22%232b2459%22/%3E%3C/g%3E%3C/svg%3E">
-<style>
-@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--encre:#2b2459;--encre2:#4a4287;--tilleul:#e4e97f;--pale:#f4f6cf;--feuille:#4f7f35;--rouge:#d63a2a;--gris:#5d5880;--trait:#d9d7e6}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:#fff;color:var(--encre);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.2vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}
-h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:700}
-p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
-.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}.in{max-width:1180px;margin:0 auto}
-.lead{font-size:clamp(18px,1.6vw,20px)}.note{font-size:14.5px;color:var(--gris)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:6px;border:2px solid var(--encre);background:var(--encre);color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
-.btn.b{background:transparent;color:var(--encre)}
-:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="base.css">
+<script src="langue.js"></script>
 </head>
 <body>
 
 <style>
 .hero{background:var(--tilleul);padding:0 max(5vw,18px)}
-nav{display:flex;align-items:center;gap:26px;padding:18px 0;flex-wrap:wrap}
-nav .logo{display:flex;align-items:center;gap:8px;font:400 25px/1 "Young Serif",Georgia,serif;text-decoration:none;margin-right:auto}
-nav .logo small{display:block;font:500 13.5px/1.2 "Hanken Grotesk",system-ui,sans-serif;margin-top:3px}
-nav a:not(.logo){text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}nav a:not(.logo):hover{text-decoration:underline}
-#lang{min-height:44px;padding:8px 16px;font-size:16px}
 .hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,60px);align-items:end}
 .hero .t{padding:clamp(20px,4vw,56px) 0 clamp(48px,7vw,104px);align-self:center}
 .hero .lead{margin:22px 0 28px}.acts{display:flex;flex-wrap:wrap;gap:12px}
 .scene{display:block;width:100%;height:auto;max-height:640px}
 #tel{cursor:pointer}#tel .combi{transform-origin:480px 400px;animation:sonne 2.4s 1s 5}
 @keyframes sonne{0%,40%,100%{transform:none}4%,12%,20%,28%{transform:rotate(-2.4deg) translateY(-3px)}8%,16%,24%,32%{transform:rotate(2.4deg) translateY(-3px)}}
-@media(max-width:860px){.hero .g{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding-bottom:28px}nav .l{display:none}}
+@media(max-width:860px){.hero .g{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding-bottom:28px}}
 </style>
 <header class="hero"><div class="in">
 <nav aria-label="Navigation principale">
-  <a class="logo" href="#haut" id="haut"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M6 1C16 6 19 20 12 34 2 26-1 10 6 1Z" fill="#4f7f35"/><path d="M8 5c3 8 4 16 4 25" fill="none" stroke="#e4e97f" stroke-width="1.4"/><path d="M11 13c6 2 9 5 11 9M17 16c5 0 7 1 9 4" fill="none" stroke="#2b2459" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="25" r="3.2" fill="#2b2459"/><circle cx="27" cy="22" r="2.6" fill="#2b2459"/></svg><span>Tilleul<small data-en="by Bluevolt Technology">par Bluevolt Technology</small></span></a>
-  <a class="l" href="#demo" data-en="Demo">Démonstration</a>
-  <a class="l" href="#annee" data-en="All year round">Toute l’année</a>
-  <a class="l" href="#techno" data-en="Technology">Technologie</a>
-  <a class="l" href="#pilote" data-en="Pilot">Pilote</a>
+  <a class="logo" data-p href="index.html" id="haut"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M6 1C16 6 19 20 12 34 2 26-1 10 6 1Z" fill="#4f7f35"/><path d="M8 5c3 8 4 16 4 25" fill="none" stroke="#e4e97f" stroke-width="1.4"/><path d="M11 13c6 2 9 5 11 9M17 16c5 0 7 1 9 4" fill="none" stroke="#2b2459" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="25" r="3.2" fill="#2b2459"/><circle cx="27" cy="22" r="2.6" fill="#2b2459"/></svg><span>Tilleul<small data-en="by Bluevolt Technology">par Bluevolt Technology</small></span></a>
+  <a data-p href="index.html#demo" data-en="The call">L’appel</a>
+  <a data-p href="tableau.html" data-en="Software">Logiciel</a>
+  <a data-p href="index.html#pilote" data-en="Pilot">Pilote</a>
+  <a data-p href="donnees.html" data-en="Data">Données</a>
+  <a data-p href="entreprise.html" data-en="Company">Entreprise</a>
   <button class="btn b" id="lang" type="button">English</button>
 </nav>
 <div class="g">
@@ -121,7 +103,8 @@ nav a:not(.logo){text-decoration:none;font-weight:600;font-size:16px;padding:10p
   <div class="g">
     <div><h3 data-en="On the phone">Au téléphone</h3><div id="fil" aria-live="polite"></div><div id="rep"></div></div>
     <div><div class="ecran"><h3 data-en="On the care team’s screen">Sur l’écran du CCAS</h3><div id="liste"></div></div>
-    <p class="note" style="margin-top:14px" data-en="Written demo. The town and the people are fictional.">Démonstration écrite. La commune et les personnes sont fictives.</p></div>
+    <p class="note" style="margin-top:14px" data-en="Written demo. The town and the people are fictional.">Démonstration écrite. La commune et les personnes sont fictives.</p>
+    <p style="margin:18px 0 0"><a class="btn" style="background:var(--tilleul);border-color:var(--tilleul);color:var(--encre)" data-p href="tableau.html" data-en="Try the full dashboard">Essayer le tableau de bord complet</a></p></div>
   </div>
 </div></section>
 
@@ -163,7 +146,7 @@ nav a:not(.logo){text-decoration:none;font-weight:600;font-size:16px;padding:10p
     <h2 data-en="In 2027, care registers change scale">En 2027, le registre change d’échelle</h2>
     <p class="lead" style="margin-top:20px" data-en="In June 2026, 96% of the social care centres that answered a national survey ran phone chains to check on vulnerable residents. Half said some people were hard to reach.">En juin 2026, 96 % des CCAS qui ont répondu à une enquête nationale ont monté des chaînes d’appels pour prendre des nouvelles. La moitié ont eu du mal à joindre certaines personnes.</p>
     <p data-en="The number of people on the registers is expected to be multiplied by four. The teams will not be.">Le nombre d’inscrits devrait être multiplié par quatre. Pas celui des agents.</p>
-    <p class="note" data-en="Sources: &lt;a href='https://www.banquedesterritoires.fr/sites/default/files/2026-07/Dossier%20de%20presse%20canicule.pdf'&gt;Unccas survey, July 2026&lt;/a&gt;, over 600 replies from 4,300 centres, not a representative sample; &lt;a href='https://www.leclubdesjuristes.com/?p=16823'&gt;Le Club des Juristes&lt;/a&gt;; &lt;a href='https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054386844'&gt;decree 2026-590&lt;/a&gt; (all in French).">Sources : <a href="https://www.banquedesterritoires.fr/sites/default/files/2026-07/Dossier%20de%20presse%20canicule.pdf">enquête Unccas, juillet 2026</a>, plus de 600 réponses sur 4 300 CCAS et CIAS, sans valeur de sondage représentatif ; <a href="https://www.leclubdesjuristes.com/?p=16823">Le Club des juristes</a> ; <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054386844">décret n° 2026-590</a>.</p>
+    <p class="note" data-en="Sources: &lt;a href='https://www.banquedesterritoires.fr/sites/default/files/2026-07/Dossier%20de%20presse%20canicule.pdf'&gt;Unccas survey, July 2026&lt;/a&gt;, over 600 replies from 4,300 centres, not a representative sample; &lt;a href='https://www.leclubdesjuristes.com/?p=16823'&gt;Le Club des Juristes&lt;/a&gt;; &lt;a href='https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054386844'&gt;decree 2026-590&lt;/a&gt; (all in French).">Sources : <a href="https://www.banquedesterritoires.fr/sites/default/files/2026-07/Dossier%20de%20presse%20canicule.pdf">enquête Unccas, juillet 2026</a>, plus de 600 réponses sur 4 300 CCAS et CIAS, sans valeur de sondage représentatif ; <a href="https://www.leclubdesjuristes.com/?p=16823">Le Club des juristes</a> ; <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054386844">décret n° 2026-590</a>.</p>
   </div>
   <ol class="dates">
     <li><b data-en="5 July 2026">5 juillet 2026</b><span data-en="The decree takes effect. The register now also serves to fight isolation, not only emergencies.">Le décret entre en vigueur. Le registre sert désormais aussi à lutter contre l’isolement, plus seulement aux urgences.</span></li>
@@ -237,8 +220,8 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:
 <section id="pilote" class="band"><div class="in">
   <div class="g">
     <div><h2 data-en="A three-month pilot with three towns, in spring 2027">Un pilote de trois mois avec trois communes, au printemps 2027</h2>
-    <p class="lead" style="margin-top:20px" data-en="We are looking for three towns of 10,000 to 50,000 people. Each starts with volunteers from its register, and its team listens to the first calls with us.">Nous cherchons trois communes de 10 000 à 50 000 habitants. Chacune commence avec des volontaires de son registre, et son équipe écoute les premiers appels avec nous.</p>
-    <p data-en="Every town decides for itself, and 4,300 local care centres belong to the national union. Home care providers, social landlords and pension funds follow the same people and could come next.">Chaque commune décide pour elle-même, et 4 300 CCAS et CIAS adhèrent à l’union nationale. Les services d’aide à domicile, les bailleurs sociaux et les caisses de retraite suivent les mêmes personnes et pourront venir ensuite.</p>
+    <p class="lead" style="margin-top:20px" data-en="We are looking for three towns of 10,000 to 50,000 people. Each starts with volunteers from its register, and its team listens to the first calls with us.">Nous cherchons trois communes de 10 000 à 50 000 habitants. Chacune commence avec des volontaires de son registre, et son équipe écoute les premiers appels avec nous.</p>
+    <p data-en="Every town decides for itself, and 4,300 local care centres belong to the national union. Home care providers, social landlords and pension funds follow the same people and could come next.">Chaque commune décide pour elle-même, et 4 300 CCAS et CIAS adhèrent à l’union nationale. Les services d’aide à domicile, les bailleurs sociaux et les caisses de retraite suivent les mêmes personnes et pourront venir ensuite.</p>
     <p id="contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:26px"></p></div>
     <div><h3 data-en="What we will measure and publish">Ce que nous mesurerons et publierons</h3><ul class="mes">
       <li><b data-en="People reached">Personnes jointes</b><span data-en="First call, then after further attempts">Au premier appel, puis après relances</span></li>
@@ -249,7 +232,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:
   <div style="margin-top:clamp(48px,6vw,80px)"><h2 data-en="Questions towns ask" style="margin-bottom:24px">Les questions des communes</h2>
     <details open><summary data-en="Do people know they are talking to an AI?">La personne sait-elle qu’elle parle à une IA ?</summary><p data-en="Yes. The voice says so in its first sentence, on every call. European law has required it since August 2026.">Oui. La voix le dit dès la première phrase, à chaque appel. Le droit européen l’impose depuis août 2026.</p></details>
     <details><summary data-en="What if nobody answers?">Et si personne ne décroche ?</summary><p data-en="Tilleul tries again at the times you set, then alerts the team, who decide whether to ring the trusted contact or visit.">Tilleul rappelle aux heures que vous avez fixées, puis prévient l’équipe, qui décide d’appeler le proche ou de se déplacer.</p></details>
-    <details><summary data-en="Where does the data go?">Où vont les données ?</summary><p data-en="Hosting, subcontractors, retention periods and access to recordings will be set out in writing and checked with your data protection officer before the first call. We aim to host the whole service in the European Union.">L’hébergement, les sous-traitants, les durées de conservation et l’accès aux enregistrements seront fixés par écrit et vérifiés avec votre délégué à la protection des données avant le premier appel. Nous visons un hébergement dans l’Union européenne pour tout le service.</p></details>
+    <details><summary data-en="Where does the data go?">Où vont les données ?</summary><p data-en="Hosting, subcontractors, retention periods and access to recordings will be set out in writing and checked with your data protection officer before the first call. We aim to host the whole service in the European Union.">L’hébergement, les sous-traitants, les durées de conservation et l’accès aux enregistrements seront fixés par écrit et vérifiés avec votre délégué à la protection des données avant le premier appel. Nous visons un hébergement dans l’Union européenne pour tout le service.</p><p><a data-p href="donnees.html" data-en="Read our data rules">Lire nos règles sur les données</a></p></details>
     <details><summary data-en="How much does it cost?">Combien ça coûte ?</summary><p data-en="A yearly subscription based on the number of people called, quoted before the pilot begins. Below €60,000 before tax, a French town can buy without a public tender.">Un abonnement annuel selon le nombre de personnes appelées, chiffré avant le début du pilote. Sous 60 000 € hors taxes, une commune peut acheter sans publicité ni mise en concurrence.</p></details>
     <details><summary data-en="Does it replace our staff or volunteers?">Est-ce que ça remplace nos agents ou nos bénévoles ?</summary><p data-en="No. It makes the calls nobody has time to make, so that people can spend theirs with those who need a visit or a real conversation.">Non. Tilleul passe les appels que personne n’a le temps de passer. Vos équipes gardent leur temps pour celles et ceux qui ont besoin d’une visite ou d’une vraie conversation.</p></details>
   </div>
@@ -257,34 +240,27 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:
 
 <style>
 #societe{background:var(--pale)}#societe .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.fiche{margin:0;border-top:3px solid var(--encre)}.fiche div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-bottom:1px solid #2b245933}
-.fiche dt{color:var(--gris)}.fiche dd{margin:0;font-weight:600}
-@media(max-width:860px){#societe .g{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.fiche div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#societe .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="societe" class="band"><div class="in g">
   <div><h2 data-en="Who makes Tilleul">Qui fait Tilleul</h2>
   <p class="lead" style="margin-top:20px" data-en="Tilleul is designed and published by Bluevolt Technology, a French company founded in 2025 by Antoine Mardon, an AI engineer. Bluevolt is the company, Tilleul is its service: that is why you are on bluevolt.fr.">Tilleul est conçu et édité par Bluevolt Technology, une société française fondée en 2025 par Antoine Mardon, ingénieur IA. Bluevolt est l’entreprise, Tilleul est son service : c’est pour cela que vous êtes sur bluevolt.fr.</p>
-  <p data-en="The company also publishes Mapdex, a mobile app available &lt;a href='https://play.google.com/store/apps/details?id=com.bluevolt.mapdex'&gt;on Google Play&lt;/a&gt;.">La société publie aussi Mapdex, une application mobile disponible <a href="https://play.google.com/store/apps/details?id=com.bluevolt.mapdex">sur Google Play</a>.</p></div>
+  <p data-en="The company also publishes Mapdex, a mobile app available &lt;a href='https://play.google.com/store/apps/details?id=com.bluevolt.mapdex'&gt;on Google Play&lt;/a&gt;.">La société publie aussi Mapdex, une application mobile disponible <a href="https://play.google.com/store/apps/details?id=com.bluevolt.mapdex">sur Google Play</a>.</p>
+  <p style="margin:22px 0 0"><a class="btn b" data-p href="entreprise.html" data-en="About the company">Découvrir l’entreprise</a></p></div>
   <dl class="fiche">
     <div><dt data-en="Company">Société</dt><dd>Bluevolt Technology, SASU</dd></div>
     <div><dt data-en="Founder and president">Fondateur et président</dt><dd>Antoine Mardon</dd></div>
     <div><dt data-en="Head office">Siège</dt><dd data-en="Montesson, near Paris, France">Montesson, Yvelines</dd></div>
-    <div><dt data-en="Registration">Immatriculation</dt><dd data-en="Versailles trade register, 944 798 545">RCS Versailles 944 798 545</dd></div>
+    <div><dt data-en="Registration">Immatriculation</dt><dd data-en="Versailles trade register, 944 798 545">RCS Versailles 944 798 545</dd></div>
     <div><dt>Contact</dt><dd><a href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a></dd></div>
   </dl>
 </div></section>
 
-<style>
-footer{background:var(--tilleul);padding:34px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:baseline}
-footer p{margin:0;font-size:15.5px}footer .n{font:400 24px/1 "Young Serif",Georgia,serif}
-</style>
-<footer><div class="in"><p class="n">Tilleul</p><p data-en="A service in preparation by Bluevolt Technology, SASU, registered in Versailles under number 944 798 545.">Un service en préparation de Bluevolt Technology, SASU, RCS Versailles 944 798 545.</p><p><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></p><p><a href="#haut" data-en="Back to top">Retour en haut</a></p></div></footer>
+<footer><div class="in"><p class="n">Tilleul</p><p data-en="A service in preparation by Bluevolt Technology, SASU, registered in Versailles under number 944 798 545.">Un service en préparation de Bluevolt Technology, SASU, RCS Versailles 944 798 545.</p><p class="p"><a data-p href="tableau.html" data-en="Software">Logiciel</a><a data-p href="donnees.html" data-en="Data">Données</a><a data-p href="entreprise.html" data-en="Company">Entreprise</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a><a href="#haut" data-en="Back to top">Retour en haut</a></p></div></footer>
 
 <script>
 {
 const MAIL = 'contact@bluevolt.fr';
-const $ = s => document.querySelector(s);
-const L = () => document.documentElement.lang === 'en' ? 1 : 0;
 
 // Tilleul derrière la fenêtre et trous du cadran
 const F = [[36,40,60,-20,'#4f7f35'],[84,34,66,14,'#6c9c40'],[130,44,56,-10,'#8fb650'],[60,92,62,24,'#5d8d3a'],[112,100,60,-26,'#7aa846'],[170,64,58,18,'#5d8d3a'],[214,86,56,-14,'#8fb650'],[40,140,58,8,'#7aa846'],[96,142,54,30,'#4f7f35'],[222,28,52,30,'#6c9c40'],[190,112,46,-30,'#a5c653'],[136,146,44,6,'#a5c653']];
@@ -311,7 +287,6 @@ const AUTRES = [
   [['M. Karim Belkacem, 74 ans','Mr Karim Belkacem, 74'],['Va bien','Fine'],'',['Remercie pour le rendez-vous de lundi.','Says thank you for Monday’s appointment.']]
 ];
 let hist = ['debut'], dits = [];
-const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = x; return e; };
 function appel(){
   const l = L(), fil = $('#fil'), rep = $('#rep'), n = N[hist.at(-1)];
   fil.replaceChildren(...hist.flatMap((k,i) => { const o = []; if (i && !N[k].s) o.push(el('p','m',dits[i-1][l])); o.push(N[k].s ? el('p','s',N[k].s[l]) : el('p','',N[k].v[l])); return o; }));
@@ -322,11 +297,8 @@ function appel(){
   const moi = n.f || [['En ligne','On the line'],'c',['Appel en cours.','Call in progress.']];
   $('#liste').replaceChildren(...AUTRES.map(a => { const d = a || [['Mme Madeleine Perrin, 82 ans','Mrs Madeleine Perrin, 82'],...moi], r = el('div', a ? 'r' : 'r moi',''); r.append(el('b','',d[0][l]), el('span','st '+d[2],d[1][l]), el('span','d',d[3][l])); return r; }));
 }
-function langue(en){
-  document.documentElement.lang = en ? 'en' : 'fr';
-  document.querySelectorAll('[data-en]').forEach(e => { e.fr ??= e.innerHTML; e.innerHTML = en ? e.dataset.en : e.fr; });
-  document.title = en ? 'Tilleul, care check-in calls' : 'Tilleul, appels des CCAS';
-  $('#lang').textContent = en ? 'Français' : 'English';
+document.addEventListener('langue', () => {
+  const en = L();
   const loc = en ? 'en-GB' : 'fr-FR', d = new Date(), f = o => d.toLocaleDateString(loc, o);
   $('#mois').textContent = f({month:'long'}); $('#jour').textContent = d.getDate(); $('#sem').textContent = f({weekday:'long'});
   $('#mois12').innerHTML = Array.from({length:12}, (_,i) => `<span${i === d.getMonth() ? ' class="now"' : ''}>${new Date(2026,i,1).toLocaleDateString(loc,{month:'narrow'})}</span>`).join('');
@@ -334,10 +306,8 @@ function langue(en){
   const a = el('a','btn',MAIL); a.href = 'mailto:' + MAIL;
   c.append(el('span','',en ? 'To talk about it, write to us:' : 'Pour en parler, écrivez-nous :'), a);
   appel();
-}
-$('#lang').onclick = () => langue(!L());
+});
 $('#tel').onclick = () => $('#demo').scrollIntoView();
-langue(location.hash === '#en');
 }
 </script>
 </body>
