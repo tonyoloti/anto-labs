@@ -33,6 +33,7 @@ p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-
 .hero{background:var(--tilleul);padding:0 max(5vw,18px)}
 nav{display:flex;align-items:center;gap:26px;padding:18px 0;flex-wrap:wrap}
 nav .logo{display:flex;align-items:center;gap:8px;font:400 25px/1 "Young Serif",Georgia,serif;text-decoration:none;margin-right:auto}
+nav .logo small{display:block;font:500 13.5px/1.2 "Hanken Grotesk",system-ui,sans-serif;margin-top:3px}
 nav a:not(.logo){text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}nav a:not(.logo):hover{text-decoration:underline}
 #lang{min-height:44px;padding:8px 16px;font-size:16px}
 .hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,60px);align-items:end}
@@ -45,7 +46,7 @@ nav a:not(.logo){text-decoration:none;font-weight:600;font-size:16px;padding:10p
 </style>
 <header class="hero"><div class="in">
 <nav aria-label="Navigation principale">
-  <a class="logo" href="#haut" id="haut"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M6 1C16 6 19 20 12 34 2 26-1 10 6 1Z" fill="#4f7f35"/><path d="M8 5c3 8 4 16 4 25" fill="none" stroke="#e4e97f" stroke-width="1.4"/><path d="M11 13c6 2 9 5 11 9M17 16c5 0 7 1 9 4" fill="none" stroke="#2b2459" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="25" r="3.2" fill="#2b2459"/><circle cx="27" cy="22" r="2.6" fill="#2b2459"/></svg>Tilleul</a>
+  <a class="logo" href="#haut" id="haut"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M6 1C16 6 19 20 12 34 2 26-1 10 6 1Z" fill="#4f7f35"/><path d="M8 5c3 8 4 16 4 25" fill="none" stroke="#e4e97f" stroke-width="1.4"/><path d="M11 13c6 2 9 5 11 9M17 16c5 0 7 1 9 4" fill="none" stroke="#2b2459" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="25" r="3.2" fill="#2b2459"/><circle cx="27" cy="22" r="2.6" fill="#2b2459"/></svg><span>Tilleul<small data-en="by Bluevolt Technology">par Bluevolt Technology</small></span></a>
   <a class="l" href="#demo" data-en="Demo">Démonstration</a>
   <a class="l" href="#annee" data-en="All year round">Toute l’année</a>
   <a class="l" href="#techno" data-en="Technology">Technologie</a>
@@ -255,10 +256,29 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:
 </div></section>
 
 <style>
+#societe{background:var(--pale)}#societe .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.fiche{margin:0;border-top:3px solid var(--encre)}.fiche div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-bottom:1px solid #2b245933}
+.fiche dt{color:var(--gris)}.fiche dd{margin:0;font-weight:600}
+@media(max-width:860px){#societe .g{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.fiche div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="societe" class="band"><div class="in g">
+  <div><h2 data-en="Who makes Tilleul">Qui fait Tilleul</h2>
+  <p class="lead" style="margin-top:20px" data-en="Tilleul is designed and published by Bluevolt Technology, a French company founded in 2025 by Antoine Mardon, an AI engineer. Bluevolt is the company, Tilleul is its service: that is why you are on bluevolt.fr.">Tilleul est conçu et édité par Bluevolt Technology, une société française fondée en 2025 par Antoine Mardon, ingénieur IA. Bluevolt est l’entreprise, Tilleul est son service : c’est pour cela que vous êtes sur bluevolt.fr.</p>
+  <p data-en="The company also publishes Mapdex, a mobile app available &lt;a href='https://play.google.com/store/apps/details?id=com.bluevolt.mapdex'&gt;on Google Play&lt;/a&gt;.">La société publie aussi Mapdex, une application mobile disponible <a href="https://play.google.com/store/apps/details?id=com.bluevolt.mapdex">sur Google Play</a>.</p></div>
+  <dl class="fiche">
+    <div><dt data-en="Company">Société</dt><dd>Bluevolt Technology, SASU</dd></div>
+    <div><dt data-en="Founder and president">Fondateur et président</dt><dd>Antoine Mardon</dd></div>
+    <div><dt data-en="Head office">Siège</dt><dd data-en="Montesson, near Paris, France">Montesson, Yvelines</dd></div>
+    <div><dt data-en="Registration">Immatriculation</dt><dd data-en="Versailles trade register, 944 798 545">RCS Versailles 944 798 545</dd></div>
+    <div><dt>Contact</dt><dd><a href="mailto:contact@bluevolt.fr">contact@bluevolt.fr</a></dd></div>
+  </dl>
+</div></section>
+
+<style>
 footer{background:var(--tilleul);padding:34px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:baseline}
 footer p{margin:0;font-size:15.5px}footer .n{font:400 24px/1 "Young Serif",Georgia,serif}
 </style>
-<footer><div class="in"><p class="n">Tilleul</p><p data-en="A service in preparation by Bluevolt Technology, SAS, registered in Versailles under number 944 798 545.">Un service en préparation de Bluevolt Technology, SAS, RCS Versailles 944 798 545.</p><p><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></p><p><a href="#haut" data-en="Back to top">Retour en haut</a></p></div></footer>
+<footer><div class="in"><p class="n">Tilleul</p><p data-en="A service in preparation by Bluevolt Technology, SASU, registered in Versailles under number 944 798 545.">Un service en préparation de Bluevolt Technology, SASU, RCS Versailles 944 798 545.</p><p><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></p><p><a href="#haut" data-en="Back to top">Retour en haut</a></p></div></footer>
 
 <script>
 {
