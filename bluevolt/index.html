@@ -337,8 +337,8 @@ const AUTRES = [
   [['Mme Odette Garnier, 91 ans','Mrs Odette Garnier, 91'],['Nouvel essai','Trying again'],'a',['Pas de réponse à 9 h 10. Prochain appel à 11 h.','No answer at 9.10 am. Next call at 11 am.']],
   [['M. Karim Belkacem, 74 ans','Mr Karim Belkacem, 74'],['Va bien','Fine'],'',['Remercie pour le rendez-vous de lundi.','Says thank you for Monday’s appointment.']]
 ];
-// Appel en direct : identifiants publics des agents vocaux, [français, anglais]. Vides, seule la démonstration écrite s'affiche.
-const AGENTS = ['', ''];
+// Appel en direct : identifiants publics des agents vocaux, [français, anglais]. Vide, seule la démonstration écrite s'affiche.
+const AGENTS = ['agent_4501mafr88f9fnkthebkqxpbc49f', 'agent_0901mafrrga3eh2vgqdeetceqbh1'];
 const STATUTS = {va_bien:[['Va bien','Fine'],''], a_traiter:[['À traiter','To do'],'a'], urgent:[['Urgent','Urgent'],'u'], transfere:[['Transféré','Passed on'],'c']};
 let vif = null, hist = ['debut'], dits = [];
 const bouton = (t, clic, c = '') => { const b = el('button', c, t); b.type = 'button'; b.onclick = clic; return b; };
